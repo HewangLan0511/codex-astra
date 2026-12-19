@@ -27,9 +27,9 @@ function buildVirtualArt(){
  const novaPath=(/<path d="M1865 713L1996 712[^"]*" fill="#fff8e6" opacity="\.76" \/>/.exec(src)||[''])[0];
  const moonThreads=(/<g fill="none" stroke-width="1\.05">\s*<path stroke="#8c849c" d="M217 463[^"]*" opacity="\.75" \/>\s*<\/g>/.exec(src)||[''])[0];
  const heroRings=(/<path d="M2214\.84 1485\.6A512 512[\s\S]*?<path d="M2502\.21 713\.31A334 334[^"]*"[^/]*\/>/.exec(src)||[''])[0];
- const glassRings=(/<circle cx="294" cy="924" r="166"[\s\S]*?<path d="M119\.25 1050\.96A216 216[^"]*"[^/]*\/>/.exec(src)||[''])[0];
+ const glassRings=(/<circle cx="294" cy="924" r="166"[\s\S]*?<path d="M119\.25 1050\.96A216 216[^/]*\/>/.exec(src)||[''])[0];
  const moonRing=(/<circle cx="224" cy="244" r="143"[^/]*\/>/.exec(src)||[''])[0];
- const cupArc=(/<path d="M-0\.0 1300\.0A420 420[^"]*"[^/]*\/>/.exec(src)||[''])[0];
+ const cupArc=(/<path d="M-0\.0 1300\.0A420 420[^/]*\/>/.exec(src)||[''])[0];
  const heroGlowRes=[
   /<ellipse cx="2282" cy="984\.8" rx="636"[^/]*\/>/,
   /<ellipse cx="1930" cy="1012" rx="221"[^/]*\/>/,
@@ -179,21 +179,35 @@ function launch(exe,args,allowed,log,check){
      t.styleSheetId=created.styleSheetId;
      await t.call('CSS.setStyleSheetText',{styleSheetId:t.styleSheetId,text:css});
     }
-    log('暮星主题已送达（分层视口锁定 + GPU 位图缓存 + 兼容 Skydive）');
+    log('暮星 v9.6.4 · 黑曜月银（二级页纯星夜贯通 + 新聊天分屏 + 右栏顶条毛玻璃 + 兼容Skydive）已送达');
     delivered=true;
     try{
      const result=await t.call('Runtime.evaluate',{expression:scene,returnByValue:true});
      if(result.exceptionDetails)log('动效图层异常，保留静态背景');
     }catch{log('动效初始化超时，保留静态背景')}
     const probe=`(()=>{
+      const fmtRect=e=>{
+       if(!e)return '-';
+       const r=e.getBoundingClientRect();
+       return Math.round(r.x)+','+Math.round(r.y)+','+Math.round(r.width)+'x'+Math.round(r.height);
+      };
+      const tBtn=document.getElementById('astra-theme-toggle');
+      const btnState=tBtn?'就绪('+fmtRect(tBtn)+',state='+(tBtn.dataset.state||'-')+(tBtn.hasAttribute('data-compact')?',compact':'')+(tBtn.hasAttribute('data-hidden')?',hidden':'')+')':'未挂载';
+      if(document.documentElement.getAttribute('data-astra-off')==='1')return '已处于原版模式 / 切换按钮 '+btnState;
       const el=Array.from(document.querySelectorAll('[data-app-shell-main-pane] .thread-scroll-container[data-mcp-app-scroll-host="true"],[data-app-shell-main-pane] [role="main"][class*="[container-name:home-main-content]"],[data-app-shell-main-pane] main.thread-pane:has(.messaging-root:not(.dot-call-transcript-panel):not([data-floating]) .messages-scroll[data-role="messages-scroll"])')).find(e=>e.offsetWidth&&e.offsetHeight&&!e.closest('[data-app-shell-focus-area="right-panel"],[data-app-shell-active-page="false"],[hidden],[inert],[aria-hidden="true"]'));
-      if(!el)return '等待聊天区';
+      if(!el){
+        const subWall=document.querySelector('[data-astra-sub-host="1"] > .astra-sub-wall');
+        if(subWall)return '二级页纯星夜已匹配 / 切换按钮 '+btnState;
+        return '等待聊天区';
+      }
       const style=getComputedStyle(el),mode=style.getPropertyValue('--astra-fallback').trim();
       const holder=el.closest('.astra-holder');
       const wall=holder?.querySelector(':scope > .astra-wall[data-ready]');
       if(mode==='no'&&wall){
+        const footer=el.querySelector('[data-thread-scroll-footer]')?.parentElement;
         const head=document.querySelector('.astra-title');
         const win=head?.querySelector(':scope > .astra-window');
+        const clear=(e,p)=>{const v=getComputedStyle(e,p);return v.display==='none'||v.content==='none'||(v.backgroundImage==='none'&&v.backgroundColor==='rgba(0, 0, 0, 0)')};
         const clipSky=win?.querySelector(':scope > .astra-sky'),sky=wall.querySelector(':scope > .astra-sky');
         const clipDec=win?.querySelector(':scope > .astra-decor'),dec=wall.querySelector(':scope > .astra-decor');
         const maxD=(a,b)=>a&&b?Math.max(...['top','left','width','height'].map(k=>Math.abs(a.getBoundingClientRect()[k]-b.getBoundingClientRect()[k]))):null;
@@ -201,11 +215,60 @@ function launch(exe,args,allowed,log,check){
         const delta=dSky==null&&dDec==null?null:Math.max(dSky??0,dDec??0);
         const stars=wall.querySelectorAll('.astra-star');
         const active=Array.from(stars).filter(e=>e.getAnimations().some(a=>a.playState==='running')).length;
+        const dustCanvas=sky?.querySelector(':scope > canvas.astra-sky-dust');
+        const dustState=dustCanvas?dustCanvas.width+'x'+dustCanvas.height:'无';
         const bmpState=document.documentElement.dataset.astraBmpState||'pending';
         const bmpSky=document.documentElement.getAttribute('data-astra-bmp-sky')==='1';
-        return '动态图层已匹配 '+active+'/'+stars.length+' 亮星 / 位图 '+bmpState+(bmpSky?'(天穹位图✓)':'(天穹矢量兜底)')+' / 标题裁切 '+(delta==null?'未找到':delta.toFixed(2)+'px');
+        const wallCount=document.querySelectorAll('.astra-wall').length;
+        const mainWallCount=document.querySelectorAll('[data-app-shell-main-pane] .astra-wall').length;
+        const rpWallCount=document.querySelectorAll('[data-app-shell-focus-area="right-panel"] .astra-wall').length;
+        const getRegion=e=>{
+         if(!e)return '未找到';
+         const cs=getComputedStyle(e);
+         return cs.webkitAppRegion||cs.getPropertyValue('-webkit-app-region').trim()||cs.getPropertyValue('app-region').trim()||'none';
+        };
+        const headTag=head?head.tagName+(head.hasAttribute('data-app-shell-main-titlebar')?'[main-tb]':head.hasAttribute('data-app-shell-header-toolbar')?'[toolbar]':''):'-';
+        const headPos=head?getComputedStyle(head).position:'-';
+        const headRegion=getRegion(head);
+        const winRegion=getRegion(win);
+        const winInert=win?String(win.inert||win.hasAttribute('inert')):'-';
+        const winContain=win?(getComputedStyle(win).contain||'none'):'-';
+        const appMenuBar=!!document.querySelector('[data-app-shell-application-menu-bar="true"]');
+        let topDrag=null;
+        try{topDrag=document.querySelector('.\\\\[-webkit-app-region\\\\:drag\\\\]');}catch{}
+        const body=holder.querySelector('[data-composer-surface-variant]:not([data-composer-surface-variant="inline"]) [data-composer-body]');
+        const frost=body?getComputedStyle(body,'::before').backdropFilter:'未找到';
+        const fallback=document.documentElement.getAttribute('data-glass-fallback')==='1'?'无霜回退':'硬件真模糊';
+        const moving=document.documentElement.getAttribute('data-astra-moving')==='1'?'1':'0';
+        const paneAnim=document.documentElement.getAttribute('data-astra-pane-anim')==='1'?'1':'0';
+        const blockers=[];
+        if(getComputedStyle(holder).isolation==='isolate')blockers.push('HOLDER:iso');
+        for(let n=body;n&&n!==holder;n=n.parentElement){
+         const cs=getComputedStyle(n);
+         if(cs.backdropFilter&&cs.backdropFilter!=='none')blockers.push(n.tagName+':bf');
+         if(cs.filter&&cs.filter!=='none')blockers.push(n.tagName+':flt');
+         if(cs.isolation==='isolate')blockers.push(n.tagName+':iso');
+         if(Number(cs.opacity)<0.999)blockers.push(n.tagName+':op='+cs.opacity);
+         if(/(?:opacity|filter|backdrop-filter|clip-path|mask)/.test(cs.willChange||''))blockers.push(n.tagName+':wc='+cs.willChange);
+         if(cs.maskImage&&cs.maskImage!=='none')blockers.push(n.tagName+':mask');
+         if(cs.clipPath&&cs.clipPath!=='none')blockers.push(n.tagName+':clip');
+         if(/(?:paint|strict|content)/.test(cs.contain||''))blockers.push(n.tagName+':contain='+cs.contain);
+        }
+        const rpAside=Array.from(document.querySelectorAll('aside[data-app-shell-focus-area="right-panel"]')).find(a=>!a.hasAttribute('inert')&&a.getAttribute('aria-hidden')!=='true'&&a.offsetWidth>=20&&!a.closest('[data-app-shell-active-page="false"]'));
+        const rpOpen=!!rpAside;
+        const rp=document.querySelector('[data-astra-rp-clip="1"] > [data-astra-rp-glass="1"]');
+        const rpWall=document.querySelector('[data-astra-rp-clip="1"] > .astra-pane-wall');
+        const rpHead=document.querySelector('[data-astra-rp-head="1"] > .astra-rp-head-wall');
+        const rpStars=rpWall?rpWall.querySelectorAll('.astra-star').length:0;
+        const rpFrost=rp?getComputedStyle(rp,'::before').backdropFilter+(rpHead?'+顶条✓':''):(rpOpen?'未挂载':'未开启');
+        const lpAside=Array.from(document.querySelectorAll('aside.app-shell-left-panel')).find(a=>!a.hasAttribute('inert')&&a.getAttribute('aria-hidden')!=='true'&&a.offsetWidth>=20&&!a.closest('[data-app-shell-active-page="false"]'));
+        const lpOpen=!!(lpAside&&!lpAside.hasAttribute('inert')&&lpAside.getAttribute('aria-hidden')!=='true'&&lpAside.offsetWidth>=20);
+        const lpWall=document.querySelector('[data-astra-lp-clip="1"] > .astra-left-wall');
+        const lpStars=lpWall?lpWall.querySelectorAll('.astra-star').length:0;
+        const lpState=lpWall?'透星暗纱('+lpStars+'星)':(lpOpen?'未挂载':'已收起');
+        return '动态图层已匹配 '+active+'/'+stars.length+' 亮星(静星画布 '+dustState+') / 位图 '+bmpState+(bmpSky?'(天穹位图✓)':'(天穹矢量兜底)')+' / 主舞台墙 '+mainWallCount+'(总'+wallCount+',右误挂'+rpWallCount+') / 标题裁切 '+(delta==null?'未找到':delta.toFixed(2)+'px')+' / 顶栏拖动 tag='+headTag+',headRect='+fmtRect(head)+',winRect='+fmtRect(win)+',pos='+headPos+',title='+headRegion+',win='+winRegion+',inert='+winInert+',contain='+winContain+',menuBar='+appMenuBar+',topDrag='+fmtRect(topDrag)+' / 外层底栏 '+(!footer?'未找到':clear(footer,'::before')&&clear(footer,'::after')?'透明':'有遮挡')+' / 输入框霜 '+fallback+'('+frost+',moving='+moving+',paneAnim='+paneAnim+') / 阻断层 '+(blockers.length?blockers.join(','):'无')+' / 右侧分屏 '+rpFrost+(rpWall?'('+rpStars+'星)':'')+' / 左侧边栏 '+lpState+' / 切换按钮 '+btnState;
       }
-      if(mode==='yes'&&style.backgroundImage.includes('data:image/svg+xml'))return '静态背景已匹配';
+      if(mode==='yes'&&style.backgroundImage.includes('data:image/svg+xml'))return '静态背景已匹配 / 切换按钮 '+btnState;
       return '尚未匹配暗色样式';
     })()`;
     let last='',timeouts=0;
@@ -218,11 +281,11 @@ function launch(exe,args,allowed,log,check){
       timeouts=0;
      }catch{
       timeouts++;
-      if(timeouts>=3){log('样式检查超时（主题已送达，停止轮询）');break}
+      if(timeouts>=3){log('样式检查超时（若刚升级 Codex 可能正在首次解包，主题已送达，停止轮询）');break}
       continue;
      }
      if(state && state!==last){log(state);last=state}
-     if(state?.startsWith('动态图层已匹配')||(state==='静态背景已匹配'&&i>=24)){if(check)await check(t.call);break}
+     if(state?.startsWith('动态图层已匹配')||state?.startsWith('已处于原版模式')||(state?.startsWith('静态背景已匹配')&&i>=24)){if(check)await check(t.call);break}
     }
    }catch(e){if(!delivered)t.loaded=null;log('样式检查未完成 '+e.message)}
   },400);
@@ -239,3 +302,4 @@ if(require.main===module){
  fs.writeFileSync(file,'');
  launch(exe,['--remote-debugging-pipe'],url=>url.startsWith('app://-/'),msg=>fs.appendFileSync(file,new Date().toLocaleString()+' '+msg+'\n'));
 }
+

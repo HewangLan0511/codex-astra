@@ -1,5 +1,47 @@
-:root:not([data-theme="light"]) {
- /* Original SVG vector art sources (<1.1MB each; @sky-pure.svg sits directly on .astra-sky to stay clear of Blink's 2MB CSS custom property cap) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) {
+ /* Main Chat Composer L2 Glass (preserved exact color & frost) */
+ --astra-glass-fill: rgba(18, 19, 24, 0.54);
+ --astra-glass-fill-fallback: rgba(18, 19, 24, 0.95);
+ --astra-glass-sheen: linear-gradient(180deg, rgba(226, 230, 242, 0.11) 0%, rgba(180, 186, 204, 0.032) 38%, rgba(150, 156, 176, 0.008) 100%);
+ --astra-glass-frost: blur(14px) saturate(1.22) brightness(1.02) contrast(1.02);
+ --astra-glass-border: rgba(150, 160, 183, 0.24);
+ --astra-glass-shadow:
+  inset 0 1px 0 rgba(232, 236, 246, 0.18),
+  inset 0 -1px 0 rgba(150, 160, 183, 0.08),
+  inset 0 0 0 0.5px rgba(150, 160, 183, 0.12),
+  0 16px 40px -12px rgba(4, 4, 8, 0.72);
+
+ /* Deep Obsidian Charcoal Glass for Popovers, Menus & Meter */
+ --astra-menu-glass-fill: rgba(10, 11, 16, 0.78);
+ --astra-menu-sheen: linear-gradient(180deg, rgba(226, 230, 242, 0.085) 0%, rgba(180, 186, 204, 0.024) 38%, rgba(150, 156, 176, 0.005) 100%);
+ --astra-menu-frost: blur(16px) saturate(1.18) brightness(1.0) contrast(1.02);
+ --astra-menu-border: rgba(150, 160, 183, 0.22);
+ --astra-menu-shadow:
+  inset 0 1px 0 rgba(232, 236, 246, 0.14),
+  inset 0 -1px 0 rgba(150, 160, 183, 0.07),
+  inset 0 0 0 0.5px rgba(150, 160, 183, 0.10),
+  0 18px 44px -12px rgba(4, 4, 8, 0.84),
+  0 4px 14px -4px rgba(4, 4, 8, 0.56);
+
+ /* Deep Obsidian Charcoal Glass for Right Split Pane */
+ --astra-pane-glass-fill: rgba(10, 11, 16, 0.80);
+ --astra-pane-sheen: linear-gradient(180deg, rgba(226, 230, 242, 0.075) 0%, rgba(180, 186, 204, 0.020) 38%, rgba(150, 156, 176, 0.004) 100%);
+ --astra-pane-frost: blur(16px) saturate(1.18) brightness(1.0) contrast(1.02);
+ --astra-pane-shadow:
+  inset 1px 0 0 rgba(232, 236, 246, 0.10),
+  inset 0 1px 0 rgba(232, 236, 246, 0.12),
+  inset 0 -1px 0 rgba(150, 160, 183, 0.06),
+  -12px 0 32px -12px rgba(4, 4, 8, 0.74);
+
+ /* Fallback & Moving fills for deepened surfaces (Popovers, Right Pane, Meter) */
+ --astra-deep-fill-fallback: rgba(10, 11, 16, 0.96);
+ --astra-pane-fill-moving: rgba(11, 12, 17, 0.87);
+ --astra-deep-fill-moving: rgba(11, 12, 17, 0.88);
+ --astra-deep-shadow-moving:
+  inset 0 1px 0 rgba(232, 236, 246, 0.12),
+  inset 0 0 0 0.5px rgba(150, 160, 183, 0.10);
+
+ /* Original SVG vector art sources (<1.1MB each, safe under Blink 2MB CSSVariableData cap; @sky-pure.svg sits directly on .astra-sky) */
  --astra-src-girl: url("执笔.svg");
  --astra-src-hero-halo: url("@hero-halo.svg");
  --astra-src-lamp: url("提灯.svg");
@@ -7,64 +49,236 @@
  --astra-src-moon-ring: url("@moon-ring.svg");
  --astra-src-glass: url("@glass.svg");
  --astra-src-cup: url("@cup.svg");
+
+ /* Unified Obsidian top 36px application menu bar, shell under-surface & sidebar divider (native drag untouched) */
+ --app-color-background-surface-under: #0a0b10;
+ --codex-titlebar-tint: #0a0b10;
+ --app-shell-sidebar-divider: rgba(150, 160, 183, 0.14);
 }
 
-/* Native dark bubble & composer palette (preserves original theme appearance without frosted glass) */
-:root:not([data-theme="light"]) [data-app-shell-main-pane] .thread-scroll-container[data-mcp-app-scroll-host="true"] [data-user-message-bubble] {
- background-color: rgb(44 42 54 / .92) !important;
- color: #f0eff6 !important;
-}
-:root:not([data-theme="light"]) [data-app-shell-main-pane] .thread-scroll-container[data-mcp-app-scroll-host="true"] [data-composer-surface-variant] {
- background-color: rgb(42 41 48 / .96) !important;
- border-color: #46444f !important;
-}
-:root:not([data-theme="light"]) [data-app-shell-main-pane] .thread-scroll-container[data-mcp-app-scroll-host="true"] [data-thread-user-message-navigation-content] pre {
- background-color: rgb(24 23 30 / .93) !important;
-}
-:root:not([data-theme="light"]) [data-app-shell-main-pane] .thread-scroll-container[data-mcp-app-scroll-host="true"] [data-thread-user-message-navigation-content] {
- color: #f0eff6;
- text-shadow: 0 1px 4px #08080e;
+/* Subtle bottom hairline on native 36px Windows application menu bar (preserves native drag / no-drag untouched) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-frame][data-app-shell-application-menu-bar="true"] > .h-toolbar-sm {
+ box-shadow: inset 0 -1px 0 rgba(150, 160, 183, 0.10);
 }
 
-/* Blend underlying main surface & New Chat split top header when an active stage is mounted */
-:root:not([data-theme="light"]) main[data-app-shell-main-surface="default"]:has([data-app-shell-main-pane] :is(.astra-active, [data-astra-active="1"])) {
- background-color: #0b0b10 !important;
+/* ============================================================================
+ * Main Stage Chat Backdrop-Root Sanitizer, Bubbles & Main Composer
+ * Strictly scoped to [data-app-shell-main-pane] (never leaks to Right Panel)
+ * ============================================================================ */
+
+/* Backdrop-Root sanitizer stamped dynamically from main composer body up to .astra-holder (never touches transform) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] [data-astra-glass-clear="1"] {
+ -webkit-backdrop-filter: none !important;
+ backdrop-filter: none !important;
+ filter: none !important;
+ -webkit-mask-image: none !important;
+ mask-image: none !important;
+ clip-path: none !important;
+ isolation: auto !important;
+ mix-blend-mode: normal !important;
+ will-change: auto !important;
 }
-:root:not([data-theme="light"]) [data-app-shell-main-pane] :is(.astra-holder, [data-astra-holder="1"]) > header[class*="@container/header-center-actions"],
-:root:not([data-theme="light"]) [data-app-shell-main-pane] .astra-holder :is(.ComposerRegion-KpSX5K, .ComposerPosition-v9YzHJ) {
+/* Keep [container-name:home-main-content] and @container/* container-type intact while clearing contain on all other ancestors */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] [data-astra-glass-clear="1"]:not([class*="[container-name:home-main-content]"]):not([class*="@container/"]) {
+ contain: none !important;
+}
+
+/* Main stage user message bubbles: Obsidian Charcoal sheen + hairline rim (zero blur in scroll list for 120fps) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .thread-scroll-container[data-mcp-app-scroll-host="true"] [data-user-message-bubble] {
+ background-color: rgba(26, 27, 34, 0.76) !important;
+ background-image: linear-gradient(180deg, rgba(220, 224, 236, 0.06), rgba(150, 160, 183, 0.015)) !important;
+ border: 1px solid rgba(150, 160, 183, 0.16) !important;
+ box-shadow: inset 0 1px 0 rgba(230, 234, 244, 0.12), 0 6px 18px -8px rgba(4, 4, 8, 0.58) !important;
+ color: #f0f1f6 !important;
+}
+
+/* Main composer outer wrapper: transparent & non-isolating so ::before frost samples the starry backdrop cleanly */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .thread-scroll-container[data-mcp-app-scroll-host="true"] [data-composer-surface-variant],
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-holder [data-composer-surface-variant]:not(.reply-chain-focus-panel *) {
+ --composer-layout-surface-background: transparent;
+ --composer-layout-surface-fill: transparent;
+ --composer-layout-surface-backdrop-filter: none;
+ --composer-layout-surface-shadow: none;
+ --color-background-composer-primary: #e6e8f0;
+ --color-text-composer-primary: #121318;
+ background: transparent !important;
+ border-color: transparent !important;
+ box-shadow: none !important;
+ -webkit-backdrop-filter: none !important;
+ backdrop-filter: none !important;
+ filter: none !important;
+ -webkit-mask-image: none !important;
+ mask-image: none !important;
+ isolation: auto !important;
+}
+
+/* Main composer ancestor Backdrop-Root sanitizer (incl. .thread-composer-column & ClippedBody will-change:opacity) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-holder :is(.footer-A8ZvKV, [data-thread-scroll-footer], .thread-composer-column, [data-thread-composer-backdrop]) {
+ -webkit-backdrop-filter: none !important;
+ backdrop-filter: none !important;
+ filter: none !important;
+ -webkit-mask-image: none !important;
+ mask-image: none !important;
+ clip-path: none !important;
+ isolation: auto !important;
+ mix-blend-mode: normal !important;
+ will-change: auto !important;
+ contain: none !important;
+}
+
+/* Main composer rounded body: permanently locked 5-layer L2 Frosted Glass (identical across default / :hover / :focus-within) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-holder [data-composer-surface-variant]:not([data-composer-surface-variant="inline"]):not(.reply-chain-focus-panel *) :is([data-composer-body], [data-composer-body]:hover, [data-composer-body]:focus-within) {
+ position: relative !important;
+ z-index: 2 !important;
+ background-color: var(--astra-glass-fill) !important;
+ background-image: var(--astra-glass-sheen) !important;
+ border: 1px solid var(--astra-glass-border) !important;
+ outline: none !important;
+ opacity: 1 !important;
+ box-shadow: var(--astra-glass-shadow) !important;
+ -webkit-backdrop-filter: none !important;
+ backdrop-filter: none !important;
+ -webkit-mask-image: none !important;
+ mask-image: none !important;
+ clip-path: none !important;
+ filter: none !important;
+ isolation: auto !important;
+ mix-blend-mode: normal !important;
+ will-change: auto !important;
+ contain: none !important;
+ transition: none !important;
+}
+
+/* Sole frost carrier on ::before (no descendants => never traps fixed popups / menus) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-holder [data-composer-surface-variant]:not([data-composer-surface-variant="inline"]):not(.reply-chain-focus-panel *) [data-composer-body]::before {
+ content: "" !important;
+ position: absolute !important;
+ inset: 0 !important;
+ z-index: -1 !important;
+ border-radius: inherit !important;
+ pointer-events: none !important;
+ transform: translateZ(0) !important;
+ -webkit-backface-visibility: hidden !important;
+ backface-visibility: hidden !important;
+ -webkit-backdrop-filter: var(--astra-glass-frost) !important;
+ backdrop-filter: var(--astra-glass-frost) !important;
+}
+
+/* Keep inner editor/form transparent so the 5-layer glass shines through evenly */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-holder [data-composer-body] :is(form, textarea, [contenteditable="true"], [role="textbox"]) {
  background: transparent !important;
  background-color: transparent !important;
  background-image: none !important;
 }
 
+/* Harmonize primary send/voice pill button: steady matte moon-white without hover flash */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-holder [data-composer-body] :is(.bg-composer-primary, .bg-composer-primary:not(:disabled):not([aria-disabled="true"]):hover) {
+ background-color: #e6e8f0 !important;
+ color: #121318 !important;
+ box-shadow: 0 2px 6px rgba(4, 4, 8, 0.42) !important;
+}
+
+/* Composer utility rail ("此计算机 | 选择项目"): seamless obsidian eave (zero nested blur, zero hover flash) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-holder [data-composer-rail] {
+ --color-background-composer-action-bar: rgba(12, 13, 19, 0.72);
+ --color-background-secondary-ghost-hover: rgba(218, 224, 240, 0.055);
+ border-color: rgba(150, 160, 183, 0.18) !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-holder :is([data-composer-utility-rail], [data-composer-utility-rail]:hover, [data-composer-utility-rail]:focus-within) {
+ background-color: rgba(12, 13, 19, 0.72) !important;
+ background-image: linear-gradient(180deg, rgba(226, 230, 242, 0.075) 0%, rgba(150, 160, 183, 0.012) 100%) !important;
+ border: 1px solid rgba(150, 160, 183, 0.18) !important;
+ box-shadow: inset 0 1px 0 rgba(232, 236, 246, 0.12) !important;
+ -webkit-backdrop-filter: none !important;
+ backdrop-filter: none !important;
+ transition: none !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-holder [data-composer-rail-placement="above"] :is([data-composer-utility-rail], [data-composer-utility-rail]:hover, [data-composer-utility-rail]:focus-within) {
+ border-bottom-color: transparent !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-holder [data-composer-rail-placement="below"] :is([data-composer-utility-rail], [data-composer-utility-rail]:hover, [data-composer-utility-rail]:focus-within) {
+ border-top-color: transparent !important;
+}
+@media (width >= 40rem) {
+ :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-holder [data-composer-rail-placement="responsive"] :is([data-composer-utility-rail], [data-composer-utility-rail]:hover, [data-composer-utility-rail]:focus-within) {
+  border-top-color: transparent !important;
+ }
+}
+@media (width < 40rem) {
+ :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-holder [data-composer-rail-placement="responsive"] :is([data-composer-utility-rail], [data-composer-utility-rail]:hover, [data-composer-utility-rail]:focus-within) {
+  border-bottom-color: transparent !important;
+ }
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-holder [data-composer-utility-rail] :is(button, [role="button"]):is(:hover, :focus-visible) {
+ background-color: rgba(218, 224, 240, 0.06) !important;
+}
+
+/* Blend underlying main surface to obsidian night when an active skinned stage or secondary page is mounted */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) main[data-app-shell-main-surface="default"]:has([data-app-shell-main-pane] :is(.astra-active, [data-astra-active="1"])),
+:root:not([data-theme="light"]):not([data-astra-off="1"]) main[data-app-shell-main-surface="default"]:has([data-astra-sub-host="1"]) {
+ background-color: #0a0b10 !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] :is(.astra-holder, [data-astra-holder="1"]) > header[class*="@container/header-center-actions"] {
+ background: transparent !important;
+ background-color: transparent !important;
+ background-image: none !important;
+}
+
+/* Home ("新聊天") docked composer backdrop clear & greeting legibility (leaves .Feed-RUPDJF / .Enterprise-eJOqT3 intact) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-holder :is(.ComposerRegion-KpSX5K, .ComposerPosition-v9YzHJ) {
+ background: transparent !important;
+ background-color: transparent !important;
+ background-image: none !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-holder [data-feature="game-source"] {
+ text-shadow: 0 2px 10px rgba(6, 7, 14, 0.72);
+}
+
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .thread-scroll-container[data-mcp-app-scroll-host="true"] [data-thread-user-message-navigation-content] pre {
+ background-color: rgba(13, 14, 18, 0.88) !important;
+ border: 1px solid rgba(150, 160, 183, 0.14) !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .thread-scroll-container[data-mcp-app-scroll-host="true"] [data-thread-user-message-navigation-content] {
+ color: #f0eff6;
+ text-shadow: 0 1px 4px #08080e;
+}
+
 /* ============================================================================
- * Main Stage Starfield & Dragon Girl Wallpaper (Thread + New Chat + Dot)
+ * Main Stage Starfield & Dragon Girl Wallpaper (strictly scoped to active main pane: Thread + New Chat + Dot)
  * ============================================================================ */
-:root:not([data-theme="light"]) [data-app-shell-main-pane] .thread-scroll-container[data-mcp-app-scroll-host="true"]:not(.astra-active):not([data-astra-active="1"]):not([data-app-shell-active-page="false"] *),
-:root:not([data-theme="light"]) [data-app-shell-main-pane] [role="main"][class*="[container-name:home-main-content]"]:not(.astra-active):not([data-astra-active="1"]):not([data-app-shell-active-page="false"] *),
-:root:not([data-theme="light"]) [data-app-shell-main-pane] main.thread-pane:where(:has(.messaging-root:not(.dot-call-transcript-panel):not([data-floating]) .messages-scroll[data-role="messages-scroll"])):not(.astra-active):not([data-astra-active="1"]):not([data-app-shell-active-page="false"] *) {
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .thread-scroll-container[data-mcp-app-scroll-host="true"]:not(.astra-active):not([data-astra-active="1"]):not([data-app-shell-active-page="false"] *),
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] [role="main"][class*="[container-name:home-main-content]"]:not(.astra-active):not([data-astra-active="1"]):not([data-app-shell-active-page="false"] *),
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] main.thread-pane:where(:has(.messaging-root:not(.dot-call-transcript-panel):not([data-floating]) .messages-scroll[data-role="messages-scroll"])):not(.astra-active):not([data-astra-active="1"]):not([data-app-shell-active-page="false"] *) {
  background: #0b0b10 url("静态保底.svg") right bottom/100% 100% no-repeat !important;
  --astra-fallback: yes;
 }
-:root:not([data-theme="light"]) [data-app-shell-main-pane] .thread-scroll-container [data-thread-scroll-footer],
-:root:not([data-theme="light"]) [data-app-shell-main-pane] .thread-scroll-container [data-thread-scroll-footer]::before,
-:root:not([data-theme="light"]) [data-app-shell-main-pane] .thread-scroll-container [data-thread-scroll-footer]::after,
-:root:not([data-theme="light"]) [data-app-shell-main-pane] .thread-scroll-container [data-thread-composer-backdrop] {
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .thread-scroll-container [data-thread-scroll-footer],
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .thread-scroll-container [data-thread-scroll-footer]::before,
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .thread-scroll-container [data-thread-scroll-footer]::after,
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .thread-scroll-container [data-thread-composer-backdrop] {
  background: transparent !important;
 }
-:is(.astra-holder, [data-astra-holder="1"]) { isolation: isolate !important; }
+:is(.astra-holder, [data-astra-holder="1"]) { z-index: 0 !important; isolation: auto !important; }
 :is(.astra-holder.astra-static-position, [data-astra-holder="1"][data-astra-static-pos="1"]) { position: relative !important; }
 .astra-wall { display: none !important; }
-:root:not([data-theme="light"]) [data-app-shell-main-pane] :is(.astra-holder, [data-astra-holder="1"]) .thread-scroll-container[data-mcp-app-scroll-host="true"]:is(.astra-active, [data-astra-active="1"]):not([data-app-shell-active-page="false"] *),
-:root:not([data-theme="light"]) [data-app-shell-main-pane] :is(.astra-holder, [data-astra-holder="1"]) [role="main"][class*="[container-name:home-main-content]"]:is(.astra-active, [data-astra-active="1"]):not([data-app-shell-active-page="false"] *),
-:root:not([data-theme="light"]) [data-app-shell-main-pane] :is(.astra-holder, [data-astra-holder="1"]) main.thread-pane:is(.astra-active, [data-astra-active="1"]):not([data-app-shell-active-page="false"] *) {
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] :is(.astra-holder, [data-astra-holder="1"]) .thread-scroll-container[data-mcp-app-scroll-host="true"]:is(.astra-active, [data-astra-active="1"]):not([data-app-shell-active-page="false"] *),
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] :is(.astra-holder, [data-astra-holder="1"]) [role="main"][class*="[container-name:home-main-content]"]:is(.astra-active, [data-astra-active="1"]):not([data-app-shell-active-page="false"] *),
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] :is(.astra-holder, [data-astra-holder="1"]) main.thread-pane:is(.astra-active, [data-astra-active="1"]):not([data-app-shell-active-page="false"] *) {
  background: transparent !important;
+ -webkit-mask-image: none !important;
+ mask-image: none !important;
+ clip-path: none !important;
+ filter: none !important;
+ isolation: auto !important;
+ mix-blend-mode: normal !important;
+ will-change: auto !important;
  --astra-fallback: no;
 }
 
-/* Dot transparent shell & footer clearing */
-:root:not([data-theme="light"]) [data-app-shell-main-pane] :is(.astra-holder, [data-astra-holder="1"]) main.thread-pane:is(.astra-active, [data-astra-active="1"]) .messaging-root:not(.dot-call-transcript-panel):not([data-floating]),
-:root:not([data-theme="light"]) [data-app-shell-main-pane] :is(.astra-holder, [data-astra-holder="1"]) main.thread-pane:is(.astra-active, [data-astra-active="1"]) .messaging-root:not(.dot-call-transcript-panel):not([data-floating]) :is(
+/* Dot ("dot" / .messaging-root) transparent shell, footer clearing & obsidian bubble harmonization
+ * Preserves .messages-scroll .headerFade-HT4wWP pure-alpha top fade and .reply-chain-focus-panel overlays */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] :is(.astra-holder, [data-astra-holder="1"]) main.thread-pane:is(.astra-active, [data-astra-active="1"]) .messaging-root:not(.dot-call-transcript-panel):not([data-floating]),
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] :is(.astra-holder, [data-astra-holder="1"]) main.thread-pane:is(.astra-active, [data-astra-active="1"]) .messaging-root:not(.dot-call-transcript-panel):not([data-floating]) :is(
  .workspace,
  .thread-pane,
  .conversation-viewport,
@@ -72,7 +286,7 @@
  .message-avatar,
  .message-avatar-placeholder
 ),
-:root:not([data-theme="light"]) [data-app-shell-main-pane] :is(.astra-holder, [data-astra-holder="1"]) main.thread-pane:is(.astra-active, [data-astra-active="1"]) > .conversation-footer :is(
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] :is(.astra-holder, [data-astra-holder="1"]) main.thread-pane:is(.astra-active, [data-astra-active="1"]) > .conversation-footer :is(
  .composer-disclaimer,
  .composer-disclaimer-above,
  .typing-indicator:not(:empty),
@@ -85,8 +299,30 @@
  background-color: transparent !important;
  background-image: none !important;
 }
-
-:root:not([data-theme="light"]) [data-app-shell-main-pane] :is(.astra-holder, [data-astra-holder="1"]) > .astra-wall {
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] :is(.astra-holder, [data-astra-holder="1"]) main.thread-pane:is(.astra-active, [data-astra-active="1"]) > .conversation-footer .composer-wrap:not([data-has-composer-surface]) {
+ border-bottom-color: transparent !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] :is(.astra-holder, [data-astra-holder="1"]) main.thread-pane:is(.astra-active, [data-astra-active="1"]) .messaging-root:not(.dot-call-transcript-panel):not([data-floating]) .messages-scroll[data-role="messages-scroll"] :is(
+ .incoming-message-surface,
+ .message-row:not(.self):not(.assistant) .message-bubble
+) {
+ background-color: rgba(22, 23, 32, 0.78) !important;
+ background-image: linear-gradient(180deg, rgba(220, 224, 236, 0.055), rgba(150, 160, 183, 0.012)) !important;
+ border: 1px solid rgba(150, 160, 183, 0.16) !important;
+ box-shadow: inset 0 1px 0 rgba(230, 234, 244, 0.10), 0 6px 18px -8px rgba(4, 4, 8, 0.56) !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] :is(.astra-holder, [data-astra-holder="1"]) main.thread-pane:is(.astra-active, [data-astra-active="1"]) .messaging-root:not(.dot-call-transcript-panel):not([data-floating]) .messages-scroll[data-role="messages-scroll"] .message-row.self:not(.assistant) .message-bubble {
+ box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 6px 18px -8px rgba(4, 14, 32, 0.56) !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] :is(.astra-holder, [data-astra-holder="1"]) main.thread-pane:is(.astra-active, [data-astra-active="1"]) .messaging-root:not(.dot-call-transcript-panel):not([data-floating]) .messages-scroll[data-role="messages-scroll"] :is(.guided-connection-card, .attachment-card, [data-dot-link-card], [data-dot-file-card]) {
+ background-color: rgba(16, 17, 25, 0.84) !important;
+ border-color: rgba(150, 160, 183, 0.16) !important;
+ box-shadow: inset 0 1px 0 rgba(230, 234, 244, 0.08), 0 6px 18px -10px rgba(4, 4, 8, 0.54) !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] :is(.astra-holder, [data-astra-holder="1"]) main.thread-pane:is(.astra-active, [data-astra-active="1"]) .messaging-root:not(.dot-call-transcript-panel):not([data-floating]) .messages-scroll[data-role="messages-scroll"] :is(time, .message-timestamp, [data-message-divider]) {
+ text-shadow: 0 1px 4px rgba(6, 7, 14, 0.82);
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] :is(.astra-holder, [data-astra-holder="1"]) > .astra-wall {
  display: block !important;
  position: absolute !important;
  inset: 0;
@@ -98,13 +334,13 @@
  background: #0b0b10;
 }
 
-/* L1: Full-viewport locked starfield & central astrolabe (GPU WebP upgraded via [data-astra-bmp-sky="1"]) */
+/* L1: Full-viewport fixed starfield & central astrolabe (direct vector avoids Blink 2MB custom-prop cap; upgraded via [data-astra-bmp-sky="1"]) */
 .astra-sky {
  position: absolute; left: 0; top: 0; right: auto; bottom: auto; pointer-events: none;
  background: url("@sky-pure.svg") center/100% 100% no-repeat;
  will-change: transform;
 }
-:root:not([data-theme="light"])[data-astra-bmp-sky="1"] .astra-sky {
+:root:not([data-theme="light"]):not([data-astra-off="1"])[data-astra-bmp-sky="1"] .astra-sky {
  background-image: var(--astra-bmp-sky);
 }
 .astra-sky > * { position: absolute; display: block; pointer-events: none; }
@@ -113,7 +349,7 @@
  pointer-events: none; display: block;
 }
 
-/* L2: Chat-anchored movable & responsive ornament stage */
+/* L2: Chat-anchored movable & responsive ornament stage (pure CSS 0-frame width fit) */
 .astra-decor {
  position: absolute; left: 0; right: 0; bottom: 0; top: var(--astra-decor-top, 0px);
  pointer-events: none;
@@ -129,7 +365,7 @@
  transition: opacity 180ms ease;
 }
 
-/* Top-left moon pendant */
+/* Top-left moon pendant (static dashed gold halo + gently swaying moon) */
 .astra-moon-unit {
  left: clamp(8px, 2.76cqw, 68px); top: 0;
  height: min(39.5cqh, 28cqw); aspect-ratio: 310/680;
@@ -153,7 +389,7 @@
 }
 @keyframes astra-sway { 0%, 100% { transform: rotate(-.55deg); } 50% { transform: rotate(.55deg); } }
 
-/* Left-middle winged hourglass + falling gold dust */
+/* Left-middle winged hourglass + triple rings + falling gold dust */
 .astra-glass-unit {
  left: clamp(10px, 2.76cqw, 74px); top: 53.7cqh;
  transform: translateY(-50%);
@@ -169,7 +405,7 @@
 }
 @keyframes astra-drop { 0% { opacity: 0; } 40% { opacity: .88; } 100% { transform: translateY(550%); opacity: 0; } }
 
-/* Bottom-left dragon teacup + rising steam */
+/* Bottom-left dragon teacup + silver arc + rising steam */
 .astra-cup-unit {
  left: 0; bottom: 0;
  height: min(29cqh, 21cqw); aspect-ratio: 460/500;
@@ -183,7 +419,7 @@
 }
 @keyframes astra-rise { 0% { opacity: 0; } 35% { opacity: .8; transform: translate(-80%, -330%); } 100% { opacity: 0; transform: translate(140%, -850%); } }
 
-/* Bottom-right unified hero unit (halo + rings + rotating orbits + dragon girl) */
+/* Bottom-right unified hero unit (halo + rings + quill dust + rotating orbits + dragon girl) */
 .astra-hero-unit {
  right: 0; bottom: 0;
  height: min(
@@ -206,7 +442,7 @@
 }
 @keyframes astra-rest { 0%, 100% { transform: rotate(-.15deg) scaleY(1); } 50% { transform: rotate(.17deg) scaleY(1.0035); } }
 
-/* Hero-bound rotating dual orbits */
+/* Hero-bound rotating dual orbits (concentric with hero halo at 2282, 984.8) */
 .astra-orbit {
  left: 73.739%; top: 46.725%; width: 98.11%; aspect-ratio: 1;
  translate: -50% -50%;
@@ -231,13 +467,13 @@
 .astra-orbit.inner::before { opacity: .65; }
 @keyframes astra-turn { to { transform: rotate(360deg); } }
 
-/* Chat-fitted double hairline frame */
+/* Chat-fitted double hairline gold/silver frame (non-scaling-stroke) */
 .astra-frame {
  inset: 0;
  background: url("@frame.svg") center/100% 100% no-repeat;
 }
 
-/* Fixed sky meteors, central astrolabe arc, and primary twinkling stars */
+/* Fixed sky meteors, central astrolabe arc, and 91 twinkling stars */
 .astra-meteor { left: 41%; top: 2%; width: 11%; height: 1px; background: linear-gradient(90deg, #fff2c3, transparent); opacity: 0; transform-origin: left; animation: astra-pass 19s linear infinite; }
 .astra-meteor.second { left: 80%; animation-delay: -10s; }
 @keyframes astra-pass { 0% { opacity: 0; transform: rotate(-23deg); } 2% { opacity: .77; } 7%, 100% { transform: rotate(-23deg) translateX(-250%); opacity: 0; } }
@@ -256,14 +492,30 @@
  content: ""; position: absolute; inset: 12%; background: #fff6d5;
  clip-path: polygon(50% 0, 55% 44%, 90% 50%, 55% 56%, 50% 100%, 45% 56%, 10% 50%, 45% 44%);
 }
+.astra-star.astra-ice, .astra-star.astra-trace { animation-name: astra-twinkle; }
+.astra-star.astra-ice::before, .astra-star.astra-trace::before {
+ inset: 6%;
+ clip-path: polygon(50% 0, 56% 38%, 64% 45%, 94% 50%, 63% 56%, 56% 64%, 50% 100%, 44% 64%, 37% 56%, 6% 50%, 37% 44%, 44% 37%);
+}
+.astra-star.astra-ice {
+ background: radial-gradient(closest-side, #fff, #aecaff80 26%, #91acff28 54%, transparent);
+}
+.astra-star.astra-ice::before { background: #e0eaff; }
+@keyframes astra-twinkle {
+ 0%, 100% { opacity: .025; transform: scale(.46); }
+ 24% { opacity: .21; transform: scale(.72); }
+ 43% { opacity: .96; transform: scale(1.18); }
+ 62% { opacity: .23; transform: scale(.76); }
+ 82% { opacity: .07; transform: scale(.57); }
+}
 @keyframes astra-breathe {
  0%, 100% { opacity: .025; transform: scale(.55); }
  50% { opacity: .52; transform: scale(1.02); }
 }
 
-/* Pause decorative animations during active drag / resize / pane spring slide for silky frame pacing */
-html:is([data-astra-moving="1"], [data-astra-pane-anim="1"]) :is(.astra-wall, .astra-window),
-html:is([data-astra-moving="1"], [data-astra-pane-anim="1"]) :is(.astra-wall, .astra-window) * {
+/* Pause decorative animations & cancel opacity transitions during active drag / resize / pane spring slide / still mode */
+html:is([data-astra-moving="1"], [data-astra-pane-anim="1"], [data-astra-still="1"]) :is(.astra-wall, .astra-window, .astra-pane-wall, .astra-rp-head-wall, .astra-left-wall),
+html:is([data-astra-moving="1"], [data-astra-pane-anim="1"], [data-astra-still="1"]) :is(.astra-wall, .astra-window, .astra-pane-wall, .astra-rp-head-wall, .astra-left-wall) * {
  animation-play-state: paused !important;
 }
 html:is([data-astra-moving="1"], [data-astra-pane-anim="1"]) .astra-prop {
@@ -274,42 +526,60 @@ html:is([data-astra-moving="1"], [data-astra-pane-anim="1"]) .astra-prop {
  :is(.astra-star, .astra-orbit, .astra-arc) { display: none !important; }
 }
 
-/* Main stage footer & fade transparency */
-:root:not([data-theme="light"]) [data-app-shell-main-pane]:has(.thread-scroll-container[data-mcp-app-scroll-host="true"]) :is(
+/* Main stage footer & fade transparency (strictly scoped to [data-app-shell-main-pane]) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane]:has(.thread-scroll-container[data-mcp-app-scroll-host="true"]) :is(
  [data-thread-footer-background], [data-thread-scroll-footer], .background-uNUrfY[aria-hidden="true"],
  [data-thread-scroll-footer] [class*="background-"][aria-hidden="true"].pointer-events-none,
  [data-thread-footer-background] > [aria-hidden="true"], .astra-through
 ) { background-color: transparent !important; background-image: none !important; }
-:root:not([data-theme="light"]) [data-app-shell-main-pane] .astra-through::before,
-:root:not([data-theme="light"]) [data-app-shell-main-pane] .astra-through::after {
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-through::before,
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-through::after {
  background-color: transparent !important; background-image: none !important;
 }
-:root:not([data-theme="light"]) [data-app-shell-main-pane]:has(.astra-active) [data-app-shell-fade] {
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane]:has(.astra-active) [data-app-shell-fade] {
  background: transparent !important; opacity: 0 !important;
 }
-:root:not([data-theme="light"]) [data-app-shell-main-pane]:has(.thread-scroll-container[data-mcp-app-scroll-host="true"]) [data-thread-scroll-footer]::before,
-:root:not([data-theme="light"]) [data-app-shell-main-pane]:has(.thread-scroll-container[data-mcp-app-scroll-host="true"]) [data-thread-scroll-footer]::after {
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane]:has(.thread-scroll-container[data-mcp-app-scroll-host="true"]) [data-thread-scroll-footer]::before,
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane]:has(.thread-scroll-container[data-mcp-app-scroll-host="true"]) [data-thread-scroll-footer]::after {
  background: transparent !important;
 }
 
-/* Main titlebar seamless sky window (native drag untouched) */
-:root:not([data-theme="light"]) :is(.astra-title, [data-astra-title="1"], :is(.astra-title, [data-astra-title="1"]) [data-app-shell-header-toolbar], :is(.astra-title, [data-astra-title="1"]) [data-pane-header-placement]) {
+/* Main composer footer outer shell transparency */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .thread-scroll-container[data-mcp-app-scroll-host="true"] :is(.footer-A8ZvKV, *:has(> [data-thread-scroll-footer])) {
+ background-color: transparent !important; background-image: none !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .thread-scroll-container[data-mcp-app-scroll-host="true"] :is(.footer-A8ZvKV, *:has(> [data-thread-scroll-footer]))::before,
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .thread-scroll-container[data-mcp-app-scroll-host="true"] :is(.footer-A8ZvKV, *:has(> [data-thread-scroll-footer]))::after {
+ content: none !important; display: none !important; background: none !important; box-shadow: none !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-holder .footer-A8ZvKV::before,
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-holder .footer-A8ZvKV::after {
+ content: none !important; display: none !important; background: none !important;
+}
+
+/* ============================================================================
+ * Main Titlebar Seamless Sky Window (HEAD-safe isolation; native drag only)
+ * Defers all window dragging entirely to native Codex rules.
+ * Mirrors class markers with data-astra-* attributes to survive framework className rewrites.
+ * ============================================================================ */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) :is(.astra-title, [data-astra-title="1"], :is(.astra-title, [data-astra-title="1"]) [data-app-shell-header-toolbar], :is(.astra-title, [data-astra-title="1"]) [data-pane-header-placement]) {
  background: transparent !important;
  -webkit-backdrop-filter: none !important;
  backdrop-filter: none !important;
 }
-:root:not([data-theme="light"]) :is(.astra-title, [data-astra-title="1"]) { text-shadow: 0 1px 4px #08080e; }
-:root:not([data-theme="light"]) :is(.astra-title, [data-astra-title="1"])::before,
-:root:not([data-theme="light"]) :is(.astra-title, [data-astra-title="1"])::after {
+:root:not([data-theme="light"]):not([data-astra-off="1"]) :is(.astra-title, [data-astra-title="1"]) { text-shadow: 0 1px 4px #08080e; }
+:root:not([data-theme="light"]):not([data-astra-off="1"]) :is(.astra-title, [data-astra-title="1"])::before,
+:root:not([data-theme="light"]):not([data-astra-off="1"]) :is(.astra-title, [data-astra-title="1"])::after {
  background: transparent !important; box-shadow: none !important;
 }
+
 .astra-window { display: none !important; }
-:root:not([data-theme="light"]) :is(.astra-title.astra-has-window, [data-astra-title="1"][data-astra-has-window="1"]) {
+:root:not([data-theme="light"]):not([data-astra-off="1"]) :is(.astra-title.astra-has-window, [data-astra-title="1"][data-astra-has-window="1"]) {
  isolation: isolate !important;
  text-shadow: 0 1px 3px #08080f, 0 0 6px #08080f !important;
 }
-:root:not([data-theme="light"]) :is(.astra-title.astra-relative, [data-astra-title="1"][data-astra-relative="1"]) { position: relative !important; }
-:root:not([data-theme="light"]) :is(.astra-title, [data-astra-title="1"]) > .astra-window {
+:root:not([data-theme="light"]):not([data-astra-off="1"]) :is(.astra-title.astra-relative, [data-astra-title="1"][data-astra-relative="1"]) { position: relative !important; }
+:root:not([data-theme="light"]):not([data-astra-off="1"]) :is(.astra-title, [data-astra-title="1"]) > .astra-window {
  display: block !important;
  position: absolute !important;
  inset: 0;
@@ -322,23 +592,1052 @@ html:is([data-astra-moving="1"], [data-astra-pane-anim="1"]) .astra-prop {
  background-color: #0b0b10;
 }
 
-/* Original quota meter hover card */
-.astra-native-tip { opacity: 0 !important; pointer-events: none !important; }
+/* ============================================================================
+ * Quota Meter Tooltip Card (Deep Obsidian Charcoal 5-layer Glass)
+ * ============================================================================ */
+:root:not([data-astra-off="1"]) .astra-native-tip,
+:root:not([data-astra-off="1"]) .astra-native-tip[data-radix-popper-content-wrapper],
+:root:not([data-theme="light"]):not([data-astra-off="1"]) .astra-native-tip[data-radix-popper-content-wrapper] {
+ opacity: 0 !important;
+ pointer-events: none !important;
+}
+html[data-astra-off="1"] .astra-meter { display: none !important; }
 .astra-meter, .astra-meter * { box-sizing: border-box; }
 .astra-meter[hidden], .astra-meter [hidden] { display: none !important; }
 .astra-meter {
  position: fixed !important; z-index: 2147483646 !important; pointer-events: none !important; user-select: none;
  min-width: 0; width: min(256px, calc(100vw - 16px)); padding: 13px 15px 11px;
- border: 1px solid #4d4c55; border-radius: 16px; background: #26252b; color: #f2f2f7;
- box-shadow: 0 14px 30px #00000073;
+ border: 1px solid var(--astra-menu-border, rgba(150, 160, 183, 0.22)); border-radius: 16px;
+ background-color: var(--astra-menu-glass-fill, rgba(10, 11, 16, 0.78));
+ background-image: var(--astra-menu-sheen, linear-gradient(180deg, rgba(226, 230, 242, 0.085) 0%, rgba(180, 186, 204, 0.024) 38%, rgba(150, 156, 176, 0.005) 100%));
+ color: #f2f2f7;
+ box-shadow: var(--astra-menu-shadow, inset 0 1px 0 rgba(232, 236, 246, 0.14), inset 0 -1px 0 rgba(150, 160, 183, 0.07), inset 0 0 0 0.5px rgba(150, 160, 183, 0.10), 0 18px 44px -12px rgba(4, 4, 8, 0.84));
+ -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
  font: 14px/1.4 "Segoe UI", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums;
+}
+.astra-meter::before {
+ content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+ transform: translateZ(0);
+ -webkit-backface-visibility: hidden; backface-visibility: hidden;
+ -webkit-backdrop-filter: var(--astra-menu-frost, blur(16px) saturate(1.18) brightness(1.0) contrast(1.02));
+ backdrop-filter: var(--astra-menu-frost, blur(16px) saturate(1.18) brightness(1.0) contrast(1.02));
 }
 .astra-quota { display: grid; grid-template-columns: 42px minmax(20px, 1fr) 46px; gap: 7px; row-gap: 4px; align-items: center; min-height: 30px; }
 .astra-quota + .astra-quota { margin-top: 11px; }
-.astra-track { border-radius: 10px; height: 8px; overflow: hidden; background: #46464f; }
+.astra-track { border-radius: 10px; height: 8px; overflow: hidden; background: rgba(180, 196, 238, 0.18); }
 .astra-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #61d46b, #91e95c); }
 .astra-fill.weekly { background: linear-gradient(90deg, #efab44, #f8d557); }
 .astra-percent { text-align: right; font-weight: 500; }
-.astra-reset { grid-column: 1/-1; display: flex; align-items: baseline; justify-content: space-between; gap: 4px; color: #c6c5d1; font-size: 12px; line-height: 1.5; white-space: nowrap; }
-.astra-count { color: #d5d4e1; }
-.astra-meter-note { font-size: 12px; line-height: 1.4; text-align: center; color: #c4c2cc; border-top: 1px solid #43434b; margin-top: 11px; padding-top: 8px; }
+.astra-reset { grid-column: 1/-1; display: flex; align-items: baseline; justify-content: space-between; gap: 4px; color: #c6c9da; font-size: 12px; line-height: 1.5; white-space: nowrap; }
+.astra-count { color: #dce0f2; }
+.astra-meter-note { font-size: 12px; line-height: 1.4; text-align: center; color: #c4c7d8; border-top: 1px solid rgba(200, 212, 244, 0.16); margin-top: 11px; padding-top: 8px; }
+
+/* ============================================================================
+ * Popovers & Dropdown Menus (Model Picker Slider, Model List, Radix Menus)
+ * Frame-0 locked Deep Obsidian Charcoal 5-layer Frosted Glass (frost on ::before)
+ * ============================================================================ */
+
+/* Popover / Radix ancestor Backdrop-Root sanitizer (NEVER touch transform — Radix positions via transform; never touch .astra-native-tip or tooltips) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) :is(
+ [data-astra-popper-clear="1"]:not(.astra-native-tip),
+ [data-radix-popper-content-wrapper]:not(.astra-native-tip):not(:has([role="tooltip"], [data-tooltip], [data-slot="tooltip-content"], [data-radix-tooltip-content]))
+) {
+ -webkit-backdrop-filter: none !important;
+ backdrop-filter: none !important;
+ filter: none !important;
+ -webkit-mask-image: none !important;
+ mask-image: none !important;
+ clip-path: none !important;
+ isolation: auto !important;
+ mix-blend-mode: normal !important;
+ will-change: auto !important;
+ contain: none !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) :is(
+ [data-astra-popper-clear="1"]:not(.astra-native-tip),
+ [data-radix-popper-content-wrapper]:not(.astra-native-tip):not(:has([role="tooltip"], [data-tooltip], [data-slot="tooltip-content"], [data-radix-tooltip-content]))
+):not([data-exiting]):not([data-exiting-active]):not([inert]):not([aria-hidden="true"]):not(:has(> [data-state="closed"])):not(:is(.Menu-XroMTp, .Menu-qJLIqS, .Menu-Y3EFto, .Menu-nTdaUw, .Menu-xdJez5, .Transition-okInqV):is([data-exiting], [data-exiting-active]) *) {
+ opacity: 1 !important;
+}
+
+/* Suppress frame-0 entering opacity/scale backdrop-root truncation on Codex transition wrappers (never touch wrapper transform) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) :is(
+ :is(.Menu-XroMTp, .Menu-qJLIqS, .Menu-Y3EFto, .Menu-nTdaUw, .Menu-xdJez5):is([data-entering], [data-entering-active]),
+ .Transition-okInqV:is([data-entering], [data-entering-active])
+) {
+ opacity: 1 !important;
+ transition: none !important;
+ animation: none !important;
+ will-change: auto !important;
+ contain: none !important;
+ filter: none !important;
+ isolation: auto !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) :is(
+ :is(.Menu-XroMTp, .Menu-qJLIqS):is([data-entering], [data-entering-active]) :is(.MenuList-phbU3U, .MenuList-pstN7s):not([data-stacked]),
+ :is(.Menu-Y3EFto, .Menu-nTdaUw, .Menu-xdJez5):is([data-entering], [data-entering-active]) :is(.MenuList-gjezMA, .MenuList-ZegexX, .MenuList-bO37Ku),
+ .Transition-okInqV:is([data-entering], [data-entering-active]) .Popover-DoOisf,
+ :is(.Popover-L4KKPp, .Popover-z3JOpa):not([data-instant]):not([data-exiting]):not([data-exiting-active])
+) {
+ opacity: 1 !important;
+ transform: none !important;
+ transition: none !important;
+ animation: none !important;
+ will-change: auto !important;
+ contain: none !important;
+}
+
+/* Popover & menu body: locked Deep Obsidian Charcoal across default / :hover / :focus-within / [data-translucent] */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) :is(
+ .ModelPickerDropdownContent-BBm8p1,
+ .MenuList-phbU3U:not([data-stacked]),
+ .MenuList-pstN7s:not([data-stacked]),
+ .MenuList-gjezMA,
+ .MenuList-ZegexX,
+ .MenuList-bO37Ku,
+ .Popover-DoOisf,
+ .Popover-L4KKPp,
+ .Popover-z3JOpa,
+ .popover-wOJgau,
+ [data-radix-popper-content-wrapper] > :is(
+  [role="menu"],
+  [role="listbox"],
+  [role="dialog"],
+  [data-radix-menu-content],
+  [data-radix-popover-content],
+  [class*="shadow-(--shadow-dropdown-overlay)"]
+ ):not(.astra-meter):not([role="tooltip"]):not([data-tooltip]):not([data-stacked])
+):is(*, :hover, :focus-within) {
+ position: relative !important;
+ z-index: 0 !important;
+ --menu-background-color: transparent !important;
+ --menu-backdrop-filter: none !important;
+ --menu-box-shadow: none !important;
+ --model-picker-background: transparent !important;
+ --color-background-secondary-ghost-hover: rgba(218, 224, 240, 0.055) !important;
+ --menu-item-background-color: rgba(218, 224, 240, 0.055) !important;
+ --menu-separator-background-color: rgba(150, 160, 183, 0.14) !important;
+ background-color: var(--astra-menu-glass-fill) !important;
+ background-image: var(--astra-menu-sheen) !important;
+ border: 1px solid var(--astra-menu-border) !important;
+ box-shadow: var(--astra-menu-shadow) !important;
+ -webkit-backdrop-filter: none !important;
+ backdrop-filter: none !important;
+ -webkit-mask-image: none !important;
+ mask-image: none !important;
+ clip-path: none !important;
+ filter: none !important;
+ isolation: auto !important;
+ mix-blend-mode: normal !important;
+ will-change: auto !important;
+ contain: none !important;
+}
+
+/* Lock frame-0 steady opacity/transform/no-entering-transition on active (non-exiting) popovers & menus */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) :is(
+ .ModelPickerDropdownContent-BBm8p1,
+ .MenuList-phbU3U:not([data-stacked]),
+ .MenuList-pstN7s:not([data-stacked]),
+ .MenuList-gjezMA,
+ .MenuList-ZegexX,
+ .MenuList-bO37Ku,
+ .Popover-DoOisf,
+ .Popover-L4KKPp,
+ .Popover-z3JOpa,
+ .popover-wOJgau,
+ [data-radix-popper-content-wrapper] > :is(
+  [role="menu"],
+  [role="listbox"],
+  [role="dialog"],
+  [data-radix-menu-content],
+  [data-radix-popover-content],
+  [class*="shadow-(--shadow-dropdown-overlay)"]
+ ):not(.astra-meter):not([role="tooltip"]):not([data-tooltip]):not([data-stacked])
+):not([data-exiting]):not([data-exiting-active]):not([data-state="closed"]):not([inert]):not([aria-hidden="true"]):not([inert] *):not([aria-hidden="true"] *):not(:is(.Menu-XroMTp, .Menu-qJLIqS, .Menu-Y3EFto, .Menu-nTdaUw, .Menu-xdJez5, .Transition-okInqV):is([data-exiting], [data-exiting-active]) *) {
+ opacity: 1 !important;
+ transform: none !important;
+ transition: none !important;
+ animation: none !important;
+}
+
+/* Sole frost carrier on ::before for popovers & menus (:where keeps specificity at 0,2,1 so exit/inert/fallback unload rules always win) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) :where(
+ .ModelPickerDropdownContent-BBm8p1,
+ .MenuList-phbU3U:not([data-stacked]),
+ .MenuList-pstN7s:not([data-stacked]),
+ .MenuList-gjezMA,
+ .MenuList-ZegexX,
+ .MenuList-bO37Ku,
+ .Popover-DoOisf,
+ .Popover-L4KKPp,
+ .Popover-z3JOpa,
+ .popover-wOJgau,
+ [data-radix-popper-content-wrapper] > :is(
+  [role="menu"],
+  [role="listbox"],
+  [role="dialog"],
+  [data-radix-menu-content],
+  [data-radix-popover-content],
+  [class*="shadow-(--shadow-dropdown-overlay)"]
+ ):not(.astra-meter):not([role="tooltip"]):not([data-tooltip]):not([data-stacked])
+)::before {
+ content: "" !important;
+ position: absolute !important;
+ inset: 0 !important;
+ z-index: -1 !important;
+ border-radius: inherit !important;
+ pointer-events: none !important;
+ transform: translateZ(0) !important;
+ -webkit-backface-visibility: hidden !important;
+ backface-visibility: hidden !important;
+ -webkit-backdrop-filter: var(--astra-menu-frost) !important;
+ backdrop-filter: var(--astra-menu-frost) !important;
+}
+
+/* Zero nested backdrop-filter inside popovers & menus (strips native backdrop-blur-sm/lg) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) :is(
+ .ModelPickerDropdownContent-BBm8p1,
+ .MenuList-phbU3U:not([data-stacked]),
+ .MenuList-pstN7s:not([data-stacked]),
+ .MenuList-gjezMA,
+ .MenuList-ZegexX,
+ .MenuList-bO37Ku,
+ .Popover-DoOisf,
+ .Popover-L4KKPp,
+ .Popover-z3JOpa,
+ .popover-wOJgau,
+ [data-radix-popper-content-wrapper] > :is(
+  [role="menu"],
+  [role="listbox"],
+  [role="dialog"],
+  [data-radix-menu-content],
+  [data-radix-popover-content],
+  [class*="shadow-(--shadow-dropdown-overlay)"]
+ ):not(.astra-meter):not([role="tooltip"]):not([data-tooltip]):not([data-stacked])
+) *,
+:root:not([data-theme="light"]):not([data-astra-off="1"]) :is(
+ .ModelPickerDropdownContent-BBm8p1,
+ .MenuList-phbU3U:not([data-stacked]),
+ .MenuList-pstN7s:not([data-stacked]),
+ .MenuList-gjezMA,
+ .MenuList-ZegexX,
+ .MenuList-bO37Ku,
+ .Popover-DoOisf,
+ .Popover-L4KKPp,
+ .Popover-z3JOpa,
+ .popover-wOJgau,
+ [data-radix-popper-content-wrapper] > :is(
+  [role="menu"],
+  [role="listbox"],
+  [role="dialog"],
+  [data-radix-menu-content],
+  [data-radix-popover-content],
+  [class*="shadow-(--shadow-dropdown-overlay)"]
+ ):not(.astra-meter):not([role="tooltip"]):not([data-tooltip]):not([data-stacked])
+) *::before,
+:root:not([data-theme="light"]):not([data-astra-off="1"]) :is(
+ .ModelPickerDropdownContent-BBm8p1,
+ .MenuList-phbU3U:not([data-stacked]),
+ .MenuList-pstN7s:not([data-stacked]),
+ .MenuList-gjezMA,
+ .MenuList-ZegexX,
+ .MenuList-bO37Ku,
+ .Popover-DoOisf,
+ .Popover-L4KKPp,
+ .Popover-z3JOpa,
+ .popover-wOJgau,
+ [data-radix-popper-content-wrapper] > :is(
+  [role="menu"],
+  [role="listbox"],
+  [role="dialog"],
+  [data-radix-menu-content],
+  [data-radix-popover-content],
+  [class*="shadow-(--shadow-dropdown-overlay)"]
+ ):not(.astra-meter):not([role="tooltip"]):not([data-tooltip]):not([data-stacked])
+) *::after {
+ -webkit-backdrop-filter: none !important;
+ backdrop-filter: none !important;
+}
+
+/* Unload menu frost during exit transition / inert close clone to avoid frame-by-frame resample */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) :is(.Menu-XroMTp, .Menu-qJLIqS, .Menu-Y3EFto, .Menu-nTdaUw, .Menu-xdJez5, .Transition-okInqV):is([data-exiting], [data-exiting-active], [inert], [aria-hidden="true"]) :is(
+ .ModelPickerDropdownContent-BBm8p1,
+ .MenuList-phbU3U,
+ .MenuList-pstN7s,
+ .MenuList-gjezMA,
+ .MenuList-ZegexX,
+ .MenuList-bO37Ku,
+ .Popover-DoOisf,
+ .Popover-L4KKPp,
+ .Popover-z3JOpa,
+ .popover-wOJgau
+)::before,
+:root:not([data-theme="light"]):not([data-astra-off="1"]) :is([inert], [aria-hidden="true"]) :is(
+ .ModelPickerDropdownContent-BBm8p1,
+ .MenuList-phbU3U,
+ .MenuList-pstN7s,
+ .MenuList-gjezMA,
+ .MenuList-ZegexX,
+ .MenuList-bO37Ku,
+ .Popover-DoOisf,
+ .Popover-L4KKPp,
+ .Popover-z3JOpa,
+ .popover-wOJgau
+)::before,
+:root:not([data-theme="light"]):not([data-astra-off="1"]) :is(
+ .ModelPickerDropdownContent-BBm8p1,
+ .MenuList-phbU3U,
+ .MenuList-pstN7s,
+ .MenuList-gjezMA,
+ .MenuList-ZegexX,
+ .MenuList-bO37Ku,
+ .Popover-DoOisf,
+ .Popover-L4KKPp,
+ .Popover-z3JOpa,
+ .popover-wOJgau,
+ [data-radix-popper-content-wrapper] > [data-state="closed"]
+):is([data-exiting], [data-exiting-active], [data-state="closed"], [inert], [aria-hidden="true"])::before {
+ -webkit-backdrop-filter: none !important;
+ backdrop-filter: none !important;
+}
+
+/* Model Picker Slider & List interior refinements (zero nested blur, single-layer micro-gray highlight only) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) .Menu-FcZccz {
+ --color-background-secondary-ghost-hover: rgba(218, 224, 240, 0.055) !important;
+ --menu-item-background-color: rgba(218, 224, 240, 0.055) !important;
+ background: transparent !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) .Menu-FcZccz :is(
+ .ViewToggle-pjFOrG:focus:not(:focus-visible):not(:hover):not([data-highlighted]) .ViewToggleContent-W0th2p,
+ .FastModeToggle-qGLhyE:focus:not(:focus-visible):not(:hover):not([data-highlighted]) .FastModeToggleContent-oM5Eti,
+ .ResetToDefault-niy99b:focus:not(:focus-visible):not(:hover):not([data-highlighted]) .ResetToDefaultContent-WfiETy
+) {
+ background: transparent !important;
+ background-color: transparent !important;
+ box-shadow: none !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) .Menu-FcZccz :is(
+ .ViewToggle-pjFOrG:not([data-disabled]):is(:hover, :focus-visible, [data-highlighted]) .ViewToggleContent-W0th2p,
+ .FastModeToggle-qGLhyE:not([data-disabled]):is(:hover, :focus-visible, [data-highlighted]) .FastModeToggleContent-oM5Eti,
+ .ResetToDefault-niy99b:not([data-disabled]):is(:hover, :focus-visible, [data-highlighted]) .ResetToDefaultContent-WfiETy
+) {
+ background: rgba(218, 224, 240, 0.055) !important;
+ box-shadow: none !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) .Menu-FcZccz .Track-eoFI82 {
+ background: rgba(218, 224, 240, 0.10) !important;
+ box-shadow: inset 0 0 0 1px rgba(150, 160, 183, 0.14) !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) .Menu-FcZccz .ModelList-I4a0SH {
+ background: transparent !important;
+ scrollbar-width: thin;
+ scrollbar-color: rgba(150, 160, 183, 0.28) transparent;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) :is(
+ .ModelPickerDropdownContent-BBm8p1,
+ .MenuList-phbU3U,
+ .MenuList-pstN7s,
+ .MenuList-gjezMA,
+ .MenuList-ZegexX,
+ .MenuList-bO37Ku,
+ .Popover-DoOisf,
+ .Popover-L4KKPp,
+ .Popover-z3JOpa,
+ .popover-wOJgau,
+ [data-radix-popper-content-wrapper]
+) :where(
+ :is(.MenuItem-h55bxx, .MenuItem-tpdOl2):not(.ViewToggle-pjFOrG):not(.FastModeToggle-qGLhyE):not(.ResetToDefault-niy99b):not(.SliderKeyboardControl-wao2b_):is([data-highlighted], [data-state="open"]),
+ .itemInteractive-A3p9wI:not(.ViewToggle-pjFOrG):not(.FastModeToggle-qGLhyE):not(.ResetToDefault-niy99b):not(.SliderKeyboardControl-wao2b_):is(:hover, :focus, :focus-visible, [data-highlighted]),
+ [role="menuitem"]:not(.ViewToggle-pjFOrG):not(.FastModeToggle-qGLhyE):not(.ResetToDefault-niy99b):not(.SliderKeyboardControl-wao2b_):is([data-highlighted], :focus-visible),
+ [role="menuitemradio"]:is([data-highlighted], :focus-visible),
+ [role="option"]:is([data-highlighted], :focus-visible)
+) {
+ background-color: rgba(218, 224, 240, 0.055) !important;
+ box-shadow: none !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) .Menu-FcZccz :is(
+ .ViewToggle-pjFOrG,
+ .FastModeToggle-qGLhyE,
+ .ResetToDefault-niy99b,
+ .SliderKeyboardControl-wao2b_
+):is(*, :hover, :focus, :focus-visible, [data-highlighted], [data-state="open"]) {
+ background: transparent !important;
+ background-color: transparent !important;
+ box-shadow: none !important;
+}
+
+/* ============================================================================
+ * Left Sidebar (Hakimi-style Starfield Scrim, ZERO backdrop-filter, native drag untouched)
+ * Preserves #app-shell-sidebar native isolate + [contain:layout_paint] and child click hit-areas
+ * ============================================================================ */
+.astra-left-wall { display: none !important; }
+:root:not([data-theme="light"]):not([data-astra-off="1"]) aside.app-shell-left-panel:has([data-astra-lp-clip="1"]) {
+ background-color: transparent !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-lp-clip="1"] {
+ position: relative !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-lp-clip="1"] > :not(.astra-left-wall) {
+ position: relative !important;
+ z-index: 1 !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-lp-clip="1"] > .astra-left-wall {
+ display: block !important;
+ position: absolute !important;
+ inset: 0 !important;
+ z-index: 0 !important;
+ pointer-events: none !important;
+ user-select: none !important;
+ overflow: hidden !important;
+ contain: strict;
+ background: #0a0b10;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) .astra-left-wall > .astra-left-scrim {
+ position: absolute;
+ inset: 0;
+ pointer-events: none;
+ background: linear-gradient(90deg, rgba(9, 10, 16, 0.85) 0%, rgba(10, 11, 18, 0.79) 74%, rgba(12, 13, 21, 0.72) 100%);
+ box-shadow: inset -1px 0 0 rgba(150, 160, 183, 0.14);
+}
+
+/* Collapsed Floating Left Drawer (solid deep obsidian card, ZERO backdrop-filter) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) aside[data-app-shell-floating-left-panel="true"] {
+ background-color: rgba(11, 12, 18, 0.94) !important;
+ background-image: linear-gradient(180deg, rgba(226, 230, 242, 0.06) 0%, rgba(150, 160, 183, 0.008) 42%, transparent 100%) !important;
+ border: 1px solid rgba(150, 160, 183, 0.18) !important;
+ box-shadow: inset 0 1px 0 rgba(232, 236, 246, 0.12), 0 18px 44px -10px rgba(4, 4, 8, 0.86) !important;
+ -webkit-backdrop-filter: none !important;
+ backdrop-filter: none !important;
+}
+
+/* Left Sidebar Items: Silky Moon-Silver Active Highlight & Restrained Hover (never touches child a/button ::before hit areas) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) #app-shell-sidebar .sidebar-item:not(.sidebar-item .sidebar-item) {
+ transition: background-color 120ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 120ms cubic-bezier(0.22, 1, 0.36, 1), color 120ms ease-out !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]):is([data-astra-sb-scrolling="1"], [data-astra-moving="1"], [data-astra-pane-anim="1"]) #app-shell-sidebar .sidebar-item:not(.sidebar-item .sidebar-item) {
+ transition: none !important;
+}
+/* Strip native tone="inverse" gray fill on outer [data-theme="dark"] ::before only (never touches nested a/button hit-area ::before) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) #app-shell-sidebar .sidebar-item:not(.sidebar-item .sidebar-item)[data-theme="dark"]::before {
+ background: transparent !important;
+ background-color: transparent !important;
+}
+/* Active / Selected row (locked across default & :hover; covers top nav, action nav, active thread, active project folder) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) #app-shell-sidebar .sidebar-item:not(.sidebar-item .sidebar-item):not([data-file-drop-active="true"]):not(.ring-ring):is(
+ [aria-current="page"],
+ [data-app-action-sidebar-thread-selected="true"],
+ :has(> [aria-current="page"])
+):is(*, :hover) {
+ background-color: rgba(154, 168, 210, 0.15) !important;
+ background-image: linear-gradient(90deg, rgba(196, 208, 242, 0.22) 0%, rgba(146, 158, 198, 0.09) 56%, rgba(118, 130, 168, 0.03) 100%) !important;
+ box-shadow:
+  inset 2.5px 0 0 rgba(226, 232, 250, 0.90),
+  inset 0 0 0 1px rgba(178, 190, 222, 0.22),
+  inset 0 1px 0 rgba(240, 244, 255, 0.14),
+  0 4px 14px -4px rgba(4, 5, 10, 0.52) !important;
+ color: #f4f6fc !important;
+ --color-text: #f4f6fc;
+ --color-text-emphasis: #ffffff;
+ text-shadow: 0 1px 2px rgba(4, 5, 10, 0.56);
+}
+/* Non-active restrained Hover & Open Menu state (gated off during 120ms scroll window) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]):not([data-astra-sb-scrolling="1"]) #app-shell-sidebar .sidebar-item:not(.sidebar-item .sidebar-item):not([aria-current="page"]):not([data-app-action-sidebar-thread-selected="true"]):not(:has(> [aria-current="page"])):not([data-file-drop-active="true"]):not(.ring-ring):not([aria-disabled="true"]):not(:disabled):is(
+ :hover,
+ [data-state="open"],
+ :has([aria-haspopup="menu"][aria-expanded="true"])
+) {
+ background-color: rgba(168, 180, 214, 0.075) !important;
+ background-image: linear-gradient(90deg, rgba(190, 200, 232, 0.10) 0%, rgba(148, 158, 192, 0.03) 100%) !important;
+ box-shadow: inset 0 0 0 1px rgba(172, 184, 216, 0.13) !important;
+}
+/* Mute non-active native hover repaints while scrolling for 120fps list scroll */
+:root:not([data-theme="light"]):not([data-astra-off="1"])[data-astra-sb-scrolling="1"] #app-shell-sidebar .sidebar-item:not(.sidebar-item .sidebar-item):not([aria-current="page"]):not([data-app-action-sidebar-thread-selected="true"]):not(:has(> [aria-current="page"])):not([data-state="open"]):not(:has([aria-haspopup="menu"][aria-expanded="true"])):hover {
+ background-color: transparent !important;
+ background-image: none !important;
+ box-shadow: none !important;
+}
+/* Prevent double-nested pill highlight on inner .sidebar-item (placed last & covers hover/active states) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) #app-shell-sidebar .sidebar-item .sidebar-item:is(*, :hover, :focus, :focus-visible, [aria-current="page"]) {
+ background: transparent !important;
+ background-color: transparent !important;
+ background-image: none !important;
+ box-shadow: none !important;
+}
+
+/* Sticky section headings & refined moon-silver scroller scrollbar */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) #app-shell-sidebar :is([data-sidebar-sticky-heading="true"], .heading-z8hCWE) {
+ color: rgba(202, 210, 232, 0.72);
+ text-shadow: 0 1px 3px rgba(6, 7, 14, 0.78);
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) #app-shell-sidebar .threadScroller-deqDIC {
+ scrollbar-width: thin;
+ scrollbar-color: rgba(166, 176, 208, 0.22) transparent;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) #app-shell-sidebar .threadScroller-deqDIC::-webkit-scrollbar {
+ width: 5px;
+ height: 5px;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) #app-shell-sidebar .threadScroller-deqDIC::-webkit-scrollbar-track {
+ background: transparent;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) #app-shell-sidebar .threadScroller-deqDIC::-webkit-scrollbar-thumb {
+ background: rgba(166, 176, 208, 0.22);
+ border-radius: 999px;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) #app-shell-sidebar .threadScroller-deqDIC::-webkit-scrollbar-thumb:hover {
+ background: rgba(166, 176, 208, 0.38);
+}
+
+/* ============================================================================
+ * Secondary Utility Pages (Plugins / Skills / Spaces / Code Review / More / Settings)
+ * Viewport-locked GPU pure starfield + calm obsidian reading scrim (0 dragon girl, 0 backdrop-filter)
+ * Seamlessly extends Left Sidebar starlight across dense management pages without obscuring content
+ * ============================================================================ */
+.astra-sub-wall { display: none !important; }
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] {
+ isolation: isolate !important;
+ background: transparent !important;
+ --color-background-secondary-soft: rgba(16, 18, 28, 0.72);
+ --color-background-secondary-soft-hover: rgba(24, 28, 42, 0.80);
+ --color-background-secondary-ghost-hover: rgba(188, 198, 232, 0.075);
+ --color-border-subtle: rgba(150, 160, 183, 0.14);
+ --color-border-default: rgba(150, 160, 183, 0.22);
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] > .astra-sub-wall {
+ display: block !important;
+ position: absolute !important;
+ inset: 0 !important;
+ z-index: -1 !important;
+ pointer-events: none !important;
+ user-select: none !important;
+ overflow: hidden !important;
+ contain: strict;
+ background: #0a0b10;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) .astra-sub-wall > .astra-sub-scrim {
+ position: absolute;
+ inset: 0;
+ pointer-events: none;
+ background:
+  radial-gradient(ellipse 68% 52% at 58% 14%, rgba(44, 54, 92, 0.16) 0%, transparent 72%),
+  linear-gradient(180deg, rgba(10, 11, 18, 0.72) 0%, rgba(11, 12, 19, 0.78) 52%, rgba(9, 10, 16, 0.84) 100%);
+}
+/* Clear full-pane native gray .bg-surface wrappers at any depth (Code Review / More / Settings) while preserving dialogs/menus */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-app-shell-focus-area="main"] .bg-surface:not(.sticky):not([class*="sticky"]):not([role="dialog"]):not([role="menu"]):not([role="listbox"]) {
+ background-color: transparent !important;
+ background-image: none !important;
+}
+/* Frosted obsidian sticky header on secondary pages (Plugins / Skills / Spaces: [data-sticky="true"]::before) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-app-shell-focus-area="main"] :is(.sticky, [class*="sticky"], header):is(.bg-surface, [class*="bg-surface"]),
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-app-shell-inline-page-header="true"] [data-sticky="true"]::before {
+ background-color: rgba(10, 11, 18, 0.56) !important;
+ background-image: linear-gradient(180deg, rgba(10, 11, 18, 0.72) 0%, rgba(10, 11, 18, 0.36) 100%) !important;
+ -webkit-backdrop-filter: blur(12px) saturate(1.16) !important;
+ backdrop-filter: blur(12px) saturate(1.16) !important;
+ box-shadow: inset 0 -1px 0 rgba(150, 160, 183, 0.14) !important;
+}
+/* Harmonize top content fade gradient with deep obsidian sky */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-app-shell-fade="true"] {
+ color: rgba(10, 11, 18, 0.94) !important;
+}
+/* Harmonize search pills & active filter tabs on secondary pages with cool moon-silver hairline */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] :is(div, label):has(> input[type="search"], > input[placeholder*="搜索"], > [role="searchbox"]) {
+ background-color: rgba(12, 14, 22, 0.72) !important;
+ border-color: rgba(158, 168, 198, 0.22) !important;
+ box-shadow: inset 0 1px 0 rgba(232, 236, 246, 0.08), 0 6px 18px -10px rgba(4, 4, 8, 0.60);
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] :is([role="tab"][aria-selected="true"], [role="tablist"] button[aria-selected="true"], button[aria-pressed="true"]):not([class*="bg-primary"]) {
+ background-color: rgba(168, 180, 218, 0.14) !important;
+ box-shadow: inset 0 1px 0 rgba(236, 240, 255, 0.14), inset 0 0 0 1px rgba(178, 190, 224, 0.24) !important;
+}
+/* Sleek moon-silver scrollbar on secondary pages */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] * {
+ scrollbar-width: thin;
+ scrollbar-color: rgba(166, 176, 208, 0.22) transparent;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] *::-webkit-scrollbar {
+ width: 6px;
+ height: 6px;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] *::-webkit-scrollbar-track {
+ background: transparent;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] *::-webkit-scrollbar-thumb {
+ background: rgba(166, 176, 208, 0.22);
+ border-radius: 999px;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] *::-webkit-scrollbar-thumb:hover {
+ background: rgba(166, 176, 208, 0.38);
+}
+
+/* ============================================================================
+ * Right Split Pane ("+ 新标签页", "侧边聊天", "终端", Diff/Page)
+ * Viewport-locked L1 pure starfield (.astra-pane-wall, zero dragon girl)
+ * + Single deepened Obsidian Charcoal 5-layer frost on [data-astra-rp-glass="1"]::before
+ * ============================================================================ */
+.astra-pane-wall,
+.astra-rp-head-wall { display: none !important; }
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-head="1"] {
+ isolation: isolate !important;
+ background: transparent !important;
+ --app-shell-panel-background: transparent !important;
+ --app-shell-tab-background: rgba(218, 224, 240, 0.075);
+ --color-background-secondary-ghost-hover: rgba(218, 224, 240, 0.06);
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-head="1"] > .astra-rp-head-wall {
+ display: block !important;
+ position: absolute !important;
+ inset: 0 !important;
+ z-index: -1 !important;
+ pointer-events: none !important;
+ user-select: none !important;
+ overflow: hidden !important;
+ contain: strict;
+ background: #0b0b10;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) .astra-rp-head-wall > .astra-rp-head-glass {
+ position: absolute !important;
+ inset: 0 !important;
+ pointer-events: none !important;
+ background-color: var(--astra-pane-glass-fill) !important;
+ background-image: var(--astra-pane-sheen) !important;
+ box-shadow:
+  inset 1px 0 0 rgba(232, 236, 246, 0.10),
+  inset 0 1px 0 rgba(232, 236, 246, 0.12),
+  inset 0 -1px 0 rgba(150, 160, 183, 0.14) !important;
+ transform: translateZ(0) !important;
+ -webkit-backface-visibility: hidden !important;
+ backface-visibility: hidden !important;
+ -webkit-backdrop-filter: var(--astra-pane-frost) !important;
+ backdrop-filter: var(--astra-pane-frost) !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-head="1"] [data-app-shell-tab-row] :is([role="tab"][aria-selected="true"], [data-state="active"], [aria-current="page"]) {
+ background-color: rgba(218, 224, 240, 0.075) !important;
+ box-shadow: inset 0 1px 0 rgba(232, 236, 246, 0.12), inset 0 0 0 1px rgba(150, 160, 183, 0.16) !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-clip="1"] {
+ -webkit-backdrop-filter: none !important;
+ backdrop-filter: none !important;
+ filter: none !important;
+ isolation: auto !important;
+ will-change: auto !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-clip="1"] > .astra-pane-wall {
+ display: block !important;
+ position: absolute !important;
+ inset: 0 !important;
+ z-index: 0 !important;
+ pointer-events: none !important;
+ overflow: hidden !important;
+ contain: strict;
+ background: #0b0b10;
+}
+/* Note: Do NOT override position on [data-astra-rp-glass="1"] (host uses absolute top-0 bottom-0) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-clip="1"] > :is([data-astra-rp-glass="1"], [data-astra-rp-glass="1"]:hover, [data-astra-rp-glass="1"]:focus-within) {
+ z-index: 1 !important;
+ --app-shell-panel-background: transparent !important;
+ --app-shell-tab-background: rgba(218, 224, 240, 0.065);
+ --color-background-secondary-ghost-hover: rgba(218, 224, 240, 0.055);
+ --color-background-secondary-soft-hover: rgba(12, 13, 19, 0.72);
+ background-color: var(--astra-pane-glass-fill) !important;
+ background-image: var(--astra-pane-sheen) !important;
+ border-left-color: rgba(150, 160, 183, 0.20) !important;
+ border-right-color: rgba(150, 160, 183, 0.20) !important;
+ box-shadow: var(--astra-pane-shadow) !important;
+ -webkit-backdrop-filter: none !important;
+ backdrop-filter: none !important;
+ filter: none !important;
+ -webkit-mask-image: none !important;
+ mask-image: none !important;
+ clip-path: none !important;
+ isolation: auto !important;
+ mix-blend-mode: normal !important;
+ will-change: auto !important;
+ contain: none !important;
+ opacity: 1 !important;
+ transition: none !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-clip="1"] > [data-astra-rp-glass="1"]::before {
+ content: "" !important;
+ position: absolute !important;
+ inset: 0 !important;
+ z-index: -1 !important;
+ border-radius: inherit !important;
+ pointer-events: none !important;
+ transform: translateZ(0) !important;
+ -webkit-backface-visibility: hidden !important;
+ backface-visibility: hidden !important;
+ -webkit-backdrop-filter: var(--astra-pane-frost) !important;
+ backdrop-filter: var(--astra-pane-frost) !important;
+}
+
+/* Zero nested backdrop-filter on any descendant inside Right Split Pane */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-glass="1"] *,
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-glass="1"] *::before,
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-glass="1"] *::after {
+ -webkit-backdrop-filter: none !important;
+ backdrop-filter: none !important;
+}
+
+/* Unified transparent tab canvases inside Right Split Pane so every tab sits on the single deepened glass */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-glass="1"] :is(
+ [data-app-shell-tabs],
+ [data-app-shell-tabs] > :first-child,
+ [data-app-shell-pane-content-viewport],
+ [role="tabpanel"],
+ [data-new-tab-scroll-root],
+ .thread-scroll-container,
+ [data-thread-scroll-footer],
+ [data-thread-composer-backdrop],
+ [data-thread-footer-background],
+ [data-thread-footer-background] > [aria-hidden="true"],
+ .background-uNUrfY[aria-hidden="true"],
+ [data-thread-scroll-footer] [class*="background-"][aria-hidden="true"].pointer-events-none,
+ .footer-A8ZvKV,
+ *:has(> [data-thread-scroll-footer])
+) {
+ background: transparent !important;
+ background-color: transparent !important;
+ background-image: none !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-glass="1"] [data-thread-scroll-footer]::before,
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-glass="1"] [data-thread-scroll-footer]::after {
+ background: transparent !important;
+ background-color: transparent !important;
+ background-image: none !important;
+ box-shadow: none !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-glass="1"] :is(.footer-A8ZvKV, *:has(> [data-thread-scroll-footer]))::before,
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-glass="1"] :is(.footer-A8ZvKV, *:has(> [data-thread-scroll-footer]))::after {
+ content: none !important;
+ display: none !important;
+ background: none !important;
+ box-shadow: none !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-glass="1"] [data-codex-terminal] {
+ --color-codex-terminal-background: transparent !important;
+ background: transparent !important;
+ background-color: transparent !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-glass="1"] [data-app-shell-tabs] > :first-child {
+ border-bottom-color: rgba(150, 160, 183, 0.14) !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-glass="1"] [data-app-shell-tabs] [role="tab"][aria-selected="true"] {
+ background-color: rgba(218, 224, 240, 0.065) !important;
+ box-shadow: inset 0 1px 0 rgba(232, 236, 246, 0.10), inset 0 0 0 1px rgba(150, 160, 183, 0.15) !important;
+}
+
+/* Right Pane New Tab: Search Bar (locked deep obsidian across default / :hover / :focus-within, zero ::after wash) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-glass="1"] [data-new-tab-scroll-root] :is(.controlSurface-VUAmap, .controlSurface-VUAmap:hover, .controlSurface-VUAmap:focus-within) {
+ --color-background-viewer-control: transparent;
+ --color-background-secondary-ghost-hover: transparent;
+ background-color: rgba(12, 13, 19, 0.74) !important;
+ background-image: linear-gradient(180deg, rgba(226, 230, 242, 0.06), rgba(150, 160, 183, 0.01)) !important;
+ border: 1px solid rgba(150, 160, 183, 0.20) !important;
+ box-shadow: inset 0 1px 0 rgba(232, 236, 246, 0.10), 0 8px 22px -10px rgba(4, 4, 8, 0.62) !important;
+ transition: none !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-glass="1"] .inputSurface-DKfVc_::after,
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-glass="1"] .inputSurface-DKfVc_:is(:hover, :focus-within, [data-state="active"])::after {
+ content: none !important;
+ background: transparent !important;
+ background-color: transparent !important;
+ opacity: 0 !important;
+}
+
+/* Right Pane New Tab: 4 Shortcut Cards (locked deep obsidian across all states, zero hover jump) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-glass="1"] [data-new-tab-scroll-root] :is(
+ .bg-secondary-soft,
+ .bg-secondary-soft:hover,
+ .bg-secondary-soft:focus-visible,
+ .bg-secondary-soft:focus-within,
+ .hover\:bg-secondary-soft-hover:hover
+) {
+ background-color: rgba(12, 13, 19, 0.72) !important;
+ background-image: linear-gradient(180deg, rgba(226, 230, 242, 0.055), rgba(150, 160, 183, 0.008)) !important;
+ border: 1px solid rgba(150, 160, 183, 0.16) !important;
+ box-shadow: inset 0 1px 0 rgba(232, 236, 246, 0.09), 0 6px 18px -10px rgba(4, 4, 8, 0.54) !important;
+ transition: none !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-glass="1"] :is(.hover\:bg-secondary-ghost-hover:hover, .itemInteractive-A3p9wI:is(:hover, :focus, :focus-visible)) {
+ background-color: rgba(218, 224, 240, 0.055) !important;
+ box-shadow: none !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-glass="1"] [data-new-tab-scroll-root] .divide-border-subtle > * + * {
+ border-color: rgba(150, 160, 183, 0.12) !important;
+}
+
+/* Right Pane Side Chat: L1 Obsidian Sub-Surfaces (strictly ZERO blur / ::before frost, zero hover jump) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-glass="1"] [data-composer-surface-variant] {
+ --composer-layout-surface-background: transparent;
+ --composer-layout-surface-fill: transparent;
+ --composer-layout-surface-backdrop-filter: none;
+ --composer-layout-surface-shadow: none;
+ --color-background-composer-primary: #e6e8f0;
+ --color-text-composer-primary: #121318;
+ background: transparent !important;
+ border-color: transparent !important;
+ box-shadow: none !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-glass="1"] [data-composer-surface-variant]:not([data-composer-surface-variant="inline"]) :is([data-composer-body], [data-composer-body]:hover, [data-composer-body]:focus-within) {
+ background-color: rgba(12, 13, 19, 0.74) !important;
+ background-image: linear-gradient(180deg, rgba(226, 230, 242, 0.06), rgba(150, 160, 183, 0.01)) !important;
+ border: 1px solid rgba(150, 160, 183, 0.22) !important;
+ outline: none !important;
+ opacity: 1 !important;
+ box-shadow: inset 0 1px 0 rgba(232, 236, 246, 0.10), inset 0 -1px 0 rgba(150, 160, 183, 0.06), 0 8px 22px -10px rgba(4, 4, 8, 0.62) !important;
+ transition: none !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-glass="1"] [data-composer-body]::before {
+ content: none !important;
+ -webkit-backdrop-filter: none !important;
+ backdrop-filter: none !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-glass="1"] [data-composer-body] :is(form, textarea, [contenteditable="true"], [role="textbox"]) {
+ background: transparent !important;
+ background-color: transparent !important;
+ background-image: none !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-glass="1"] [data-composer-body] :is(.bg-composer-primary, .bg-composer-primary:not(:disabled):not([aria-disabled="true"]):hover) {
+ background-color: #e6e8f0 !important;
+ color: #121318 !important;
+ box-shadow: 0 2px 6px rgba(4, 4, 8, 0.42) !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-glass="1"] [data-user-message-bubble] {
+ background-color: rgba(16, 17, 24, 0.80) !important;
+ background-image: linear-gradient(180deg, rgba(226, 230, 242, 0.05), rgba(150, 160, 183, 0.01)) !important;
+ border: 1px solid rgba(150, 160, 183, 0.16) !important;
+ box-shadow: inset 0 1px 0 rgba(230, 234, 244, 0.10), 0 6px 18px -8px rgba(4, 4, 8, 0.58) !important;
+ color: #f0f1f6 !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-glass="1"] [data-thread-user-message-navigation-content] pre {
+ background-color: rgba(10, 11, 16, 0.86) !important;
+ border: 1px solid rgba(150, 160, 183, 0.14) !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-glass="1"] [data-thread-user-message-navigation-content] {
+ color: #f0eff6;
+}
+
+/* ============================================================================
+ * Three Frosted-Glass Fallback Legs (incl. Leg 3B Pane Spring Slide)
+ * Leg 1:  @supports not (static capability)
+ * Leg 2:  [data-glass-fallback="1"] (runtime software-raster probe)
+ * Leg 3A: [data-astra-moving="1"] (active split-handle drag / window resize)
+ * Leg 3B: [data-astra-pane-anim="1"] (sidebar / right-pane spring slide)
+ *   Note: Leg 3A/3B intentionally exempt main [data-composer-body] (Hakimi-style)
+ *         to prevent luminance flicker; Leg 1/2 still cover main composer.
+ * ============================================================================ */
+
+/* Leg 1: Static capability fallback */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+ :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-holder [data-composer-surface-variant]:not([data-composer-surface-variant="inline"]) :is([data-composer-body], [data-composer-body]:hover, [data-composer-body]:focus-within) {
+  background-color: var(--astra-glass-fill-fallback, rgba(18, 19, 24, 0.95)) !important;
+ }
+ :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-clip="1"] > :is([data-astra-rp-glass="1"], [data-astra-rp-glass="1"]:hover, [data-astra-rp-glass="1"]:focus-within),
+ :root:not([data-theme="light"]):not([data-astra-off="1"]) .astra-rp-head-wall > .astra-rp-head-glass,
+ :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-app-shell-focus-area="main"] :is(.sticky, [class*="sticky"], header):is(.bg-surface, [class*="bg-surface"]),
+ :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-app-shell-inline-page-header="true"] [data-sticky="true"]::before,
+ :root:not([data-theme="light"]):not([data-astra-off="1"]) :is(.ModelPickerDropdownContent-BBm8p1, .MenuList-phbU3U:not([data-stacked]), .MenuList-pstN7s:not([data-stacked]), .MenuList-gjezMA, .MenuList-ZegexX, .MenuList-bO37Ku, .Popover-DoOisf, .Popover-L4KKPp, .Popover-z3JOpa, .popover-wOJgau, [data-radix-popper-content-wrapper] > :is([role="menu"], [role="listbox"], [role="dialog"], [data-radix-menu-content], [data-radix-popover-content], [class*="shadow-(--shadow-dropdown-overlay)"]):not(.astra-meter):not([role="tooltip"]):not([data-tooltip]):not([data-stacked])):is(*, :hover, :focus-within),
+ html:not([data-astra-off="1"]) .astra-meter {
+  background-color: var(--astra-deep-fill-fallback, rgba(10, 11, 16, 0.96)) !important;
+ }
+ :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-holder [data-composer-surface-variant]:not([data-composer-surface-variant="inline"]) [data-composer-body]::before,
+ :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-clip="1"] > [data-astra-rp-glass="1"]::before,
+ :root:not([data-theme="light"]):not([data-astra-off="1"]) .astra-rp-head-wall > .astra-rp-head-glass,
+ :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-app-shell-focus-area="main"] :is(.sticky, [class*="sticky"], header):is(.bg-surface, [class*="bg-surface"]),
+ :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-app-shell-inline-page-header="true"] [data-sticky="true"]::before,
+ :root:not([data-theme="light"]):not([data-astra-off="1"]) :is(.ModelPickerDropdownContent-BBm8p1, .MenuList-phbU3U:not([data-stacked]), .MenuList-pstN7s:not([data-stacked]), .MenuList-gjezMA, .MenuList-ZegexX, .MenuList-bO37Ku, .Popover-DoOisf, .Popover-L4KKPp, .Popover-z3JOpa, .popover-wOJgau, [data-radix-popper-content-wrapper] > :is([role="menu"], [role="listbox"], [role="dialog"], [data-radix-menu-content], [data-radix-popover-content], [class*="shadow-(--shadow-dropdown-overlay)"]):not(.astra-meter):not([role="tooltip"]):not([data-tooltip]):not([data-stacked]))::before,
+ html:not([data-astra-off="1"]) .astra-meter::before {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+ }
+}
+
+/* Leg 2: Runtime software-raster fallback (html[data-glass-fallback="1"]) */
+:root:not([data-theme="light"]):not([data-astra-off="1"])[data-glass-fallback="1"] [data-app-shell-main-pane] .astra-holder [data-composer-surface-variant]:not([data-composer-surface-variant="inline"]) :is([data-composer-body], [data-composer-body]:hover, [data-composer-body]:focus-within) {
+ background-color: var(--astra-glass-fill-fallback, rgba(18, 19, 24, 0.95)) !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"])[data-glass-fallback="1"] [data-astra-rp-clip="1"] > :is([data-astra-rp-glass="1"], [data-astra-rp-glass="1"]:hover, [data-astra-rp-glass="1"]:focus-within),
+:root:not([data-theme="light"]):not([data-astra-off="1"])[data-glass-fallback="1"] .astra-rp-head-wall > .astra-rp-head-glass,
+:root:not([data-theme="light"]):not([data-astra-off="1"])[data-glass-fallback="1"] [data-astra-sub-host="1"] [data-app-shell-focus-area="main"] :is(.sticky, [class*="sticky"], header):is(.bg-surface, [class*="bg-surface"]),
+:root:not([data-theme="light"]):not([data-astra-off="1"])[data-glass-fallback="1"] [data-astra-sub-host="1"] [data-app-shell-inline-page-header="true"] [data-sticky="true"]::before,
+:root:not([data-theme="light"]):not([data-astra-off="1"])[data-glass-fallback="1"] :is(.ModelPickerDropdownContent-BBm8p1, .MenuList-phbU3U:not([data-stacked]), .MenuList-pstN7s:not([data-stacked]), .MenuList-gjezMA, .MenuList-ZegexX, .MenuList-bO37Ku, .Popover-DoOisf, .Popover-L4KKPp, .Popover-z3JOpa, .popover-wOJgau, [data-radix-popper-content-wrapper] > :is([role="menu"], [role="listbox"], [role="dialog"], [data-radix-menu-content], [data-radix-popover-content], [class*="shadow-(--shadow-dropdown-overlay)"]):not(.astra-meter):not([role="tooltip"]):not([data-tooltip]):not([data-stacked])):is(*, :hover, :focus-within),
+html:not([data-astra-off="1"])[data-glass-fallback="1"] .astra-meter {
+ background-color: var(--astra-deep-fill-fallback, rgba(10, 11, 16, 0.96)) !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"])[data-glass-fallback="1"] [data-app-shell-main-pane] .astra-holder [data-composer-surface-variant]:not([data-composer-surface-variant="inline"]) [data-composer-body]::before,
+:root:not([data-theme="light"]):not([data-astra-off="1"])[data-glass-fallback="1"] [data-astra-rp-clip="1"] > [data-astra-rp-glass="1"]::before,
+:root:not([data-theme="light"]):not([data-astra-off="1"])[data-glass-fallback="1"] .astra-rp-head-wall > .astra-rp-head-glass,
+:root:not([data-theme="light"]):not([data-astra-off="1"])[data-glass-fallback="1"] [data-astra-sub-host="1"] [data-app-shell-focus-area="main"] :is(.sticky, [class*="sticky"], header):is(.bg-surface, [class*="bg-surface"]),
+:root:not([data-theme="light"]):not([data-astra-off="1"])[data-glass-fallback="1"] [data-astra-sub-host="1"] [data-app-shell-inline-page-header="true"] [data-sticky="true"]::before,
+:root:not([data-theme="light"]):not([data-astra-off="1"])[data-glass-fallback="1"] :is(.ModelPickerDropdownContent-BBm8p1, .MenuList-phbU3U:not([data-stacked]), .MenuList-pstN7s:not([data-stacked]), .MenuList-gjezMA, .MenuList-ZegexX, .MenuList-bO37Ku, .Popover-DoOisf, .Popover-L4KKPp, .Popover-z3JOpa, .popover-wOJgau, [data-radix-popper-content-wrapper] > :is([role="menu"], [role="listbox"], [role="dialog"], [data-radix-menu-content], [data-radix-popover-content], [class*="shadow-(--shadow-dropdown-overlay)"]):not(.astra-meter):not([role="tooltip"]):not([data-tooltip]):not([data-stacked]))::before,
+html:not([data-astra-off="1"])[data-glass-fallback="1"] .astra-meter::before {
+ -webkit-backdrop-filter: none !important;
+ backdrop-filter: none !important;
+}
+
+/* Leg 3A/3B: Active drag / window resize / pane spring-slide offload (large right pane, popovers, meter; main composer exempted) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]):is([data-astra-moving="1"], [data-astra-pane-anim="1"]) [data-astra-rp-clip="1"] > :is([data-astra-rp-glass="1"], [data-astra-rp-glass="1"]:hover, [data-astra-rp-glass="1"]:focus-within),
+:root:not([data-theme="light"]):not([data-astra-off="1"]):is([data-astra-moving="1"], [data-astra-pane-anim="1"]) .astra-rp-head-wall > .astra-rp-head-glass,
+:root:not([data-theme="light"]):not([data-astra-off="1"]):is([data-astra-moving="1"], [data-astra-pane-anim="1"]) [data-astra-sub-host="1"] [data-app-shell-focus-area="main"] :is(.sticky, [class*="sticky"], header):is(.bg-surface, [class*="bg-surface"]),
+:root:not([data-theme="light"]):not([data-astra-off="1"]):is([data-astra-moving="1"], [data-astra-pane-anim="1"]) [data-astra-sub-host="1"] [data-app-shell-inline-page-header="true"] [data-sticky="true"]::before {
+ background-color: var(--astra-pane-fill-moving, rgba(11, 12, 17, 0.87)) !important;
+ box-shadow: var(--astra-deep-shadow-moving, inset 0 1px 0 rgba(232, 236, 246, 0.12), inset 0 0 0 0.5px rgba(150, 160, 183, 0.10)) !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]):is([data-astra-moving="1"], [data-astra-pane-anim="1"]) :is(.ModelPickerDropdownContent-BBm8p1, .MenuList-phbU3U:not([data-stacked]), .MenuList-pstN7s:not([data-stacked]), .MenuList-gjezMA, .MenuList-ZegexX, .MenuList-bO37Ku, .Popover-DoOisf, .Popover-L4KKPp, .Popover-z3JOpa, .popover-wOJgau, [data-radix-popper-content-wrapper] > :is([role="menu"], [role="listbox"], [role="dialog"], [data-radix-menu-content], [data-radix-popover-content], [class*="shadow-(--shadow-dropdown-overlay)"]):not(.astra-meter):not([role="tooltip"]):not([data-tooltip]):not([data-stacked])):is(*, :hover, :focus-within),
+html:not([data-astra-off="1"]):is([data-astra-moving="1"], [data-astra-pane-anim="1"]) .astra-meter {
+ background-color: var(--astra-deep-fill-moving, rgba(11, 12, 17, 0.88)) !important;
+ box-shadow: var(--astra-deep-shadow-moving, inset 0 1px 0 rgba(232, 236, 246, 0.12), inset 0 0 0 0.5px rgba(150, 160, 183, 0.10)) !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]):is([data-astra-moving="1"], [data-astra-pane-anim="1"]) [data-astra-rp-clip="1"] > [data-astra-rp-glass="1"]::before,
+:root:not([data-theme="light"]):not([data-astra-off="1"]):is([data-astra-moving="1"], [data-astra-pane-anim="1"]) .astra-rp-head-wall > .astra-rp-head-glass,
+:root:not([data-theme="light"]):not([data-astra-off="1"]):is([data-astra-moving="1"], [data-astra-pane-anim="1"]) [data-astra-sub-host="1"] [data-app-shell-focus-area="main"] :is(.sticky, [class*="sticky"], header):is(.bg-surface, [class*="bg-surface"]),
+:root:not([data-theme="light"]):not([data-astra-off="1"]):is([data-astra-moving="1"], [data-astra-pane-anim="1"]) [data-astra-sub-host="1"] [data-app-shell-inline-page-header="true"] [data-sticky="true"]::before,
+:root:not([data-theme="light"]):not([data-astra-off="1"]):is([data-astra-moving="1"], [data-astra-pane-anim="1"]) :is(.ModelPickerDropdownContent-BBm8p1, .MenuList-phbU3U:not([data-stacked]), .MenuList-pstN7s:not([data-stacked]), .MenuList-gjezMA, .MenuList-ZegexX, .MenuList-bO37Ku, .Popover-DoOisf, .Popover-L4KKPp, .Popover-z3JOpa, .popover-wOJgau, [data-radix-popper-content-wrapper] > :is([role="menu"], [role="listbox"], [role="dialog"], [data-radix-menu-content], [data-radix-popover-content], [class*="shadow-(--shadow-dropdown-overlay)"]):not(.astra-meter):not([role="tooltip"]):not([data-tooltip]):not([data-stacked]))::before,
+html:not([data-astra-off="1"]):is([data-astra-moving="1"], [data-astra-pane-anim="1"]) .astra-meter::before {
+ -webkit-backdrop-filter: none !important;
+ backdrop-filter: none !important;
+}
+
+/* ============================================================================
+ * Top-Right Theme Toggle Pill & Lightweight Toast (Always Visible Across On/Off)
+ * Matches Hakimi pill ergonomics in Codex Astra Obsidian & Moon-Silver palette
+ * Zero backdrop-filter (sits on solid 36px menu bar); single scoped no-drag hit-box
+ * ============================================================================ */
+#astra-theme-toggle {
+ position: fixed;
+ top: 7px;
+ right: 152px;
+ z-index: 2147483645;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ gap: 5px;
+ height: 22px;
+ padding: 0 9px;
+ margin: 0;
+ box-sizing: border-box;
+ border-radius: 999px;
+ border: 1px solid rgba(178, 190, 224, 0.34);
+ background-color: rgba(16, 18, 28, 0.88);
+ background-image: linear-gradient(180deg, rgba(226, 232, 250, 0.13) 0%, rgba(160, 172, 210, 0.03) 100%);
+ box-shadow:
+  inset 0 1px 0 rgba(240, 244, 255, 0.18),
+  inset 0 0 0 0.5px rgba(178, 190, 224, 0.12),
+  0 2px 10px rgba(4, 5, 10, 0.45);
+ color: rgba(232, 236, 250, 0.94);
+ font: 500 11px/1 "Segoe UI", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+ letter-spacing: 0.02em;
+ white-space: nowrap;
+ cursor: pointer;
+ opacity: 0.74;
+ outline: none;
+ user-select: none;
+ -webkit-user-select: none;
+ -webkit-backdrop-filter: none !important;
+ backdrop-filter: none !important;
+ -webkit-app-region: no-drag;
+ app-region: no-drag;
+ transition: opacity 160ms ease, background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+#astra-theme-toggle .astra-toggle-icon {
+ font-size: 11px;
+ line-height: 1;
+ color: #f4dca8;
+ text-shadow: 0 0 6px rgba(244, 220, 168, 0.46);
+ transition: color 160ms ease, text-shadow 160ms ease;
+}
+#astra-theme-toggle[data-still="1"] .astra-toggle-icon {
+ color: #b8c4e6;
+ text-shadow: none;
+}
+#astra-theme-toggle:is(:hover, :focus-visible) {
+ opacity: 1;
+ border-color: rgba(216, 224, 248, 0.64);
+ background-color: rgba(22, 25, 38, 0.94);
+ box-shadow:
+  inset 0 1px 0 rgba(244, 247, 255, 0.24),
+  inset 0 0 0 0.5px rgba(204, 214, 244, 0.22),
+  0 3px 12px rgba(4, 5, 10, 0.56);
+}
+#astra-theme-toggle:active {
+ transform: translateY(0.5px);
+}
+#astra-theme-toggle[data-state="off"] {
+ opacity: 0.68;
+ border-color: rgba(160, 166, 180, 0.24);
+ background-color: rgba(28, 29, 34, 0.74);
+ background-image: none;
+ box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+ color: rgba(206, 210, 220, 0.84);
+}
+#astra-theme-toggle[data-state="off"] .astra-toggle-icon {
+ color: rgba(186, 192, 206, 0.78);
+ text-shadow: none;
+}
+#astra-theme-toggle[data-state="off"]:is(:hover, :focus-visible) {
+ opacity: 1;
+ border-color: rgba(206, 212, 226, 0.48);
+ background-color: rgba(38, 40, 46, 0.90);
+ color: #f0f2f8;
+}
+html[data-theme="light"] #astra-theme-toggle {
+ opacity: 0.72;
+ border-color: rgba(30, 34, 48, 0.16);
+ background-color: rgba(242, 244, 248, 0.88);
+ background-image: none;
+ box-shadow: 0 1px 4px rgba(15, 18, 28, 0.08);
+ color: rgba(34, 38, 52, 0.78);
+}
+html[data-theme="light"] #astra-theme-toggle .astra-toggle-icon {
+ color: rgba(74, 82, 106, 0.82);
+ text-shadow: none;
+}
+html[data-theme="light"] #astra-theme-toggle:is(:hover, :focus-visible) {
+ opacity: 1;
+ border-color: rgba(30, 34, 48, 0.30);
+ background-color: rgba(250, 251, 253, 0.96);
+ color: rgba(20, 24, 36, 0.94);
+}
+#astra-theme-toggle[data-compact="1"] {
+ padding: 0 7px;
+ gap: 0;
+}
+#astra-theme-toggle[data-compact="1"] .astra-toggle-label {
+ display: none;
+}
+#astra-theme-toggle[data-hidden="1"] {
+ display: none !important;
+}
+
+#astra-theme-toast {
+ position: fixed;
+ top: 40px;
+ right: 152px;
+ z-index: 2147483646;
+ pointer-events: none;
+ user-select: none;
+ padding: 5px 11px;
+ border-radius: 999px;
+ border: 1px solid rgba(178, 190, 224, 0.28);
+ background-color: rgba(12, 13, 20, 0.92);
+ background-image: linear-gradient(180deg, rgba(226, 232, 250, 0.09) 0%, rgba(150, 160, 183, 0.01) 100%);
+ box-shadow: inset 0 1px 0 rgba(240, 244, 255, 0.14), 0 10px 26px -6px rgba(4, 5, 10, 0.78);
+ color: rgba(236, 240, 252, 0.94);
+ font: 500 11.5px/1.35 "Segoe UI", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+ white-space: nowrap;
+ opacity: 0;
+ transform: translateY(-4px);
+ transition: opacity 150ms ease, transform 150ms ease;
+}
+#astra-theme-toast[data-show="1"] {
+ opacity: 1;
+ transform: translateY(0);
+}
+html[data-theme="light"] #astra-theme-toast {
+ border-color: rgba(30, 34, 48, 0.16);
+ background-color: rgba(250, 251, 254, 0.95);
+ background-image: none;
+ box-shadow: 0 8px 22px -6px rgba(15, 18, 28, 0.18);
+ color: rgba(24, 28, 42, 0.92);
+}

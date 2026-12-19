@@ -1,32 +1,34 @@
 # 群星 · 暮星 | Codex Astra
 
-Windows 版 Codex 的非官方深色主题。白龙执笔，星光缓慢闪烁，标题栏和对话区共用一片星空。
+Windows 版 Codex 的非官方深色主题。白龙执笔，星光缓慢闪烁，标题栏、对话区、停靠左栏与右侧分栏共用一片烟熏曜石黑 × 冷月银毛玻璃星空。
 
 **[下载 Windows x64 便携包](https://github.com/qq13113013831-web/codex-astra/releases/latest/download/Codex-Astra-Windows.zip)** · [版本记录](https://github.com/qq13113013831-web/codex-astra/releases)
 
 ![暮星壁纸预览](preview.png)
 
-## 渲染与流畅度优化
+## 主要特性（v9.6.4）
 
-- **静态/动态分层 + 视口锁定星空**：内存无损将矢量素材切分为固定星夜天穹（`@sky-pure.svg`）与独立可动挂件层，窗口缩放或开合分栏时背景星轨静止不位移，仅挂件随版面自然避让与渐隐，标题栏通过 `translate3d` 像素对齐。
-- **HiDPI WebP GPU 位图缓存 + 零回流热路径**：异步将重矢量 SVG 烘焙为 HiDPI WebP 位图并随 DPR 自动更新，静星合并为单画布，拖拽与分栏动画期间采用严格读后写热路径并自动暂停装饰动画。
-- **多页面覆盖与包身份兼容**：支持对话页、新聊天空态页（含分屏顶条）与 Dot 页面；优先经 `chatgpt-desktop.exe` AppExecutionAlias 启动以保留 Windows Package Identity（兼容 Skydive 等依赖程序包身份的功能）。
+- **零篡改 CDP 注入 + 保留程序包身份**：优先通过 `chatgpt-desktop.exe` AppExecutionAlias 启动，保持 Microsoft Store 版 Codex 的 Windows Package Identity（兼容 Skydive 等需包身份的功能），不修改任何安装目录文件。
+- **全场景星空与毛玻璃贯通**：覆盖对话页、新聊天分屏（含顶部工具条）、Dot 页面、停靠左栏、右侧分栏及顶部标签页栏（`+ 新标签页`）；切页零黑条闪烁与挂件跳动。
+- **二级功能页纯星夜贯通**：插件、技能、资料空间、代码审查、更多等高密度管理页自动挂载与左栏像素对齐的纯星夜天穹 + 沉稳曜石暗纱与吸顶毛玻璃顶栏，清爽不挡字。
+- **静态/动态分层 + HiDPI GPU 位图缓存**：内存无损拆分矢量星轨与可动挂件并异步烘焙位图，保持窗口拖拽与页面滚动流畅。
+- **右上角 `✦ 暮星` 一键开关**：标题栏胶囊支持零残留实时开关皮肤，随时切回原版外观。
+- **额度悬浮卡片**：鼠标停在左下角官方额度图标上，可查看 5 小时和每周剩余额度与重置时间（移开即隐藏）。
 
 ## 第一次使用
 
-1. 安装 Microsoft Store 版 Codex，登录并切到深色模式。从系统托盘完全退出 Codex。
-2. 下载上方 ZIP，右键「全部解压」到可写文件夹，保留所有文件。
-3. 双击 **Start.cmd**。以后也从这里启动，可以右键给它创建桌面快捷方式。
+1. 安装 Microsoft Store 版 Codex，登录并切到深色模式。
+2. 下载便携包并右键「全部解压」到可写文件夹，保留所有文件。
+3. **创建一键启动图标（推荐）**：双击 **Create-Shortcut.cmd**，自动在桌面和开始菜单生成带自定义图标（`codex-astra.ico`）的 **「Codex · 暮星」** 快捷方式；以后直接双击该图标即可无黑框静默启动并注入皮肤（自动检测已有进程并提示切换，也可右键固定到任务栏）。
+4. 如不想创建快捷方式，可直接双击 **Launch-Astra.vbs**，或退出系统托盘中的 Codex 后双击 **Start.cmd**。
 
-鼠标停在左下角官方额度图标上，可查看 5 小时和每周剩余额度、重置时间。显示取决于客户端语言、账号及接口可用性。移开即隐藏。
-
-**恢复原版**　从托盘退出，再用官方图标打开。删除解压目录即可移除主题。不会自动修改快捷方式或开机启动项。
+**恢复原版 / 卸载快捷方式**　点击右上角 `✦ 暮星` 开关可即时切回原版外观；或从托盘退出 Codex 后直接用官方图标打开。运行 `Create-Shortcut.cmd --remove` 可一键清理桌面与开始菜单快捷方式，删除解压目录即可完全移除主题。不会自动修改开机启动项。
 
 ## 兼容性与排查
 
-以 Windows x64 商店版 `OpenAI.Codex 26.1215.4371.0`（兼容 `26.1212.*`）为适配基准。优先使用客户端或 `CodexPrimaryRuntime` 自带的 Node，无需 npm。两者都没有时请安装 [Node.js LTS](https://nodejs.org/)。仅支持当前目录结构下的 `ChatGPT.exe`。
+以 Windows x64 商店版 `OpenAI.Codex 26.1215.4371.0`（兼容 `26.1212.*`）为适配基准。优先使用客户端或 `CodexPrimaryRuntime` 自带的 Node，无需 npm；两者都没有时请安装 [Node.js LTS](https://nodejs.org/)。仅支持当前目录结构下的 `ChatGPT.exe`。
 
-没有背景时先检查深色模式和托盘进程，再查看同目录的「状态.log」。在解压目录运行 `Start.cmd --check` 可检查运行环境和资源加载。客户端更新可能导致动效退回静态背景或主题失效。请勿为此关闭系统安全保护。
+没有背景时先检查深色模式和托盘进程，再查看同目录的「状态.log」。在解压目录运行 `Start.cmd --check`（或 `powershell -File Launch-Astra.ps1 -DryRun`）可检查运行环境、包身份与资源加载。客户端更新可能导致动效退回静态背景或主题失效，请勿为此关闭系统安全保护。
 
 ## 工作原理与隐私
 
@@ -34,6 +36,6 @@ Windows 版 Codex 的非官方深色主题。白龙执笔，星光缓慢闪烁�
 
 ## 修改与打包
 
-`scene.js` 控制星光、位图缓存与分层布局同步，`暮星.css` 控制样式和动画，`loader.cjs` 负责包身份启动与无损矢量切分，`energy.js` 和 `reset.cjs` 负责额度卡片。安装 Python 3.10+ 与 Node.js 后运行 `python build.py`，输出 `Codex-Astra-Windows.zip`。仓库预览图不进入便携包。
+`scene.js` 控制星光、图层与分栏同步，`暮星.css` 控制布局、毛玻璃和动画，`loader.cjs` 负责包身份启动与无损矢量切分，`energy.js` 和 `reset.cjs` 负责额度卡片，`Launch-Astra.ps1` / `Launch-Astra.vbs` 提供静默启动封装，`Create-Shortcut.cmd` / `Install-Shortcut.ps1` 用于一键生成或移除带 `codex-astra.ico` 的桌面与开始菜单快捷方式。安装 Python 3.10+ 与 Node.js 后运行 `python build.py`，输出 `Codex-Astra-Windows.zip`。仓库预览图不进入便携包。
 
 采用 MIT 许可证。第三方标志和商标归各自权利人所有，许可不授予商标权。本项目与 OpenAI 无隶属关系。
