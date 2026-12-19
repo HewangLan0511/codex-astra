@@ -1,156 +1,344 @@
-:root:not([data-theme="light"]) .thread-scroll-container[data-mcp-app-scroll-host="true"] [data-user-message-bubble] {
-  background-color: rgb(44 42 54 / .92) !important;
-  color:#f0eff6 !important;
-}
-:root:not([data-theme="light"]) .thread-scroll-container[data-mcp-app-scroll-host="true"] [data-composer-surface-variant] {
-  background-color: rgb(42 41 48 / .96) !important;
-  border-color:#46444f !important;
-}
-:root:not([data-theme="light"]) .thread-scroll-container[data-mcp-app-scroll-host="true"] [data-thread-user-message-navigation-content] pre {
-  background-color:rgb(24 23 30 / .93) !important;
-}
-:root:not([data-theme="light"]) .thread-scroll-container[data-mcp-app-scroll-host="true"] [data-thread-user-message-navigation-content] {
-  color:#f0eff6;
-  text-shadow:0 1px 4px #08080e;
+:root:not([data-theme="light"]) {
+ /* Original SVG vector art sources (<1.1MB each; @sky-pure.svg sits directly on .astra-sky to stay clear of Blink's 2MB CSS custom property cap) */
+ --astra-src-girl: url("执笔.svg");
+ --astra-src-hero-halo: url("@hero-halo.svg");
+ --astra-src-lamp: url("提灯.svg");
+ --astra-src-moon-sway: url("@moon-sway.svg");
+ --astra-src-moon-ring: url("@moon-ring.svg");
+ --astra-src-glass: url("@glass.svg");
+ --astra-src-cup: url("@cup.svg");
 }
 
-
-:root:not([data-theme="light"]) .thread-scroll-container[data-mcp-app-scroll-host="true"] {
- background:#0b0b10 url("静态保底.svg") right bottom/100% 100% no-repeat!important;
- --astra-fallback:yes;
+/* Native dark bubble & composer palette (preserves original theme appearance without frosted glass) */
+:root:not([data-theme="light"]) [data-app-shell-main-pane] .thread-scroll-container[data-mcp-app-scroll-host="true"] [data-user-message-bubble] {
+ background-color: rgb(44 42 54 / .92) !important;
+ color: #f0eff6 !important;
 }
-:root:not([data-theme="light"]) .thread-scroll-container [data-thread-scroll-footer],
-:root:not([data-theme="light"]) .thread-scroll-container [data-thread-scroll-footer]::before,
-:root:not([data-theme="light"]) .thread-scroll-container [data-thread-scroll-footer]::after,
-:root:not([data-theme="light"]) .thread-scroll-container [data-thread-composer-backdrop] {
- background:transparent!important;
+:root:not([data-theme="light"]) [data-app-shell-main-pane] .thread-scroll-container[data-mcp-app-scroll-host="true"] [data-composer-surface-variant] {
+ background-color: rgb(42 41 48 / .96) !important;
+ border-color: #46444f !important;
 }
-.astra-holder{isolation:isolate!important}
-.astra-holder.astra-static-position{position:relative!important}
-.astra-wall{display:none!important}
-:root:not([data-theme="light"]) .astra-holder .thread-scroll-container[data-mcp-app-scroll-host="true"].astra-active {
- background:transparent!important;
- --astra-fallback:no;
+:root:not([data-theme="light"]) [data-app-shell-main-pane] .thread-scroll-container[data-mcp-app-scroll-host="true"] [data-thread-user-message-navigation-content] pre {
+ background-color: rgb(24 23 30 / .93) !important;
 }
-:root:not([data-theme="light"]) .astra-holder > .astra-wall {
- display:block!important;position:absolute!important;inset:0;z-index:-1;pointer-events:none!important;
- overflow:hidden;contain:strict;container-type:size;border-radius:inherit;background:#0b0b10;
-}
-.astra-wall > .astra-scene, .astra-window > .astra-scene {
- position:absolute;inset:auto 0 0 auto;width:max(100cqw,147.2093cqh);height:max(100cqh,67.93049cqw);
- background:url("静夜.svg") center/100% 100% no-repeat;
+:root:not([data-theme="light"]) [data-app-shell-main-pane] .thread-scroll-container[data-mcp-app-scroll-host="true"] [data-thread-user-message-navigation-content] {
+ color: #f0eff6;
+ text-shadow: 0 1px 4px #08080e;
 }
 
-.astra-moon,.astra-lamp{top:0;transform-origin:50% 0%;animation:astra-sway 10s ease-in-out infinite;}
-.astra-moon{left:3.949%;width:10.269%;height:39.535%;background:url("月坠.svg") center/100% 100% no-repeat;}
-.astra-lamp{left:78.989%;width:14.218%;height:30.233%;background:url("提灯.svg") center/100% 100% no-repeat;animation-direction:reverse;animation-duration:12s;}
-@keyframes astra-sway {0%,100%{transform:rotate(-.55deg)}50%{transform:rotate(.55deg)}}
-.astra-meteor{left:41%;top:2%;width:11%;height:1px;background:linear-gradient(90deg,#fff2c3,transparent);opacity:0;transform-origin:left;animation:astra-pass 19s linear infinite;}
-.astra-meteor.second{left:80%;animation-delay:-10s;}
-@keyframes astra-pass{0%{opacity:0;transform:rotate(-23deg)}2%{opacity:.77}7%,100%{transform:rotate(-23deg) translateX(-250%);opacity:0}}
-.astra-dust{width:.2%;aspect-ratio:1;border-radius:100%;background:#ffdea4;opacity:0;animation:astra-drop 2.2s ease-in infinite;left:11.5%;top:53.5%}
-@keyframes astra-drop{0%{opacity:0}40%{opacity:.88}100%{transform:translateY(550%);opacity:0}}
-.astra-steam{left:10%;top:79%;width:.5%;aspect-ratio:1;background:radial-gradient(#fff4ca,transparent 70%);animation:astra-rise 7s ease-in-out infinite;opacity:0}
-@keyframes astra-rise{0%{opacity:0}35%{opacity:.8;transform:translate(-80%,-330%)}100%{opacity:0;transform:translate(140%,-850%)}}
-.astra-scene > * {position:absolute;display:block;pointer-events:none;}
-.astra-girl {right:0;bottom:0;width:36.414%;height:64.244%;background:url("执笔.svg") center/100% 100% no-repeat;
- transform-origin:67% 100%; animation:astra-rest 9s ease-in-out infinite;}
-.astra-frame {inset:0;background:url("细边.svg") center/100% 100% no-repeat;}
-@keyframes astra-rest {0%,100%{transform:rotate(-.15deg) scaleY(1)}50%{transform:rotate(.17deg) scaleY(1.0035)}}
-.astra-star {width:2.4%;aspect-ratio:1;translate:-50% -50%;background:radial-gradient(closest-side,#ffefbf,#ffdf9240 36%,transparent);animation:astra-light 16s ease-in-out infinite;}
-.astra-star::before {content:"";position:absolute;inset:12%;background:#fff6d5;clip-path:polygon(50% 0,55% 44%,90% 50%,55% 56%,50% 100%,45% 56%,10% 50%,45% 44%);}
-@keyframes astra-light {0%,100%{opacity:.035}50%{opacity:.44}}
-.astra-orbit {left:90.126%;top:57.209%;width:36.89%;aspect-ratio:1;translate:-50% -50%;animation:astra-turn 44s linear infinite;}
-.astra-orbit::before,.astra-orbit::after {content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(transparent 0deg 66deg,#ffe5a9b0 89.7deg,transparent 90deg);mask:radial-gradient(closest-side,transparent 99.2%,black 99.62%,transparent);}
-.astra-orbit::after {inset:4.5%;animation:astra-turn 23s linear infinite reverse;}
-@keyframes astra-turn {to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.astra-scene>*,.astra-orbit::after{animation:none!important}.astra-star,.astra-orbit{display:none}}
-
-:root:not([data-theme="light"]):has(.thread-scroll-container[data-mcp-app-scroll-host="true"]) :is(
-[data-thread-footer-background], [data-thread-scroll-footer], .background-uNUrfY[aria-hidden="true"],
-[data-thread-scroll-footer] [class*="background-"][aria-hidden="true"].pointer-events-none,
-[data-thread-footer-background] > [aria-hidden="true"], .astra-through
-){background-color:transparent!important;background-image:none!important}
-:root:not([data-theme="light"]):has(.thread-scroll-container[data-mcp-app-scroll-host="true"]) [data-thread-scroll-footer]::before,
-:root:not([data-theme="light"]):has(.thread-scroll-container[data-mcp-app-scroll-host="true"]) [data-thread-scroll-footer]::after{background:transparent!important}
-.astra-ice{background:radial-gradient(closest-side,#e5edff,#7799fc45 42%,transparent);animation-name:astra-shimmer}
-.astra-ice::before{background:#e0eaff}
-@keyframes astra-shimmer{0%,100%{opacity:.035;transform:scale(.65)}50%{opacity:.77;transform:scale(1.08)}}
-.astra-orbit > i{position:absolute;inset:0;transform:rotate(var(--angle))}
-.astra-orbit > i::before{content:"";position:absolute;top:-1.6%;left:48.4%;width:3.2%;aspect-ratio:1;background:radial-gradient(closest-side,#fff7db 4%,#ffe6ae85 21%,transparent 95%)}
-.astra-orbit > i::after{content:"";position:absolute;top:-1.2%;left:48.8%;width:2.4%;aspect-ratio:1;background:#ffebbf;clip-path:polygon(50% 0,58% 40%,100% 50%,58% 60%,50% 100%,42% 60%,0 50%,42% 40%)}
-.astra-orbit.inner{width:33.57%;animation-direction:reverse;animation-duration:52s}
-.astra-orbit::after{display:none}
-.astra-orbit.inner::before{opacity:.65}
-.astra-arc{left:47%;top:47.38%;width:39.97%;aspect-ratio:1;translate:-50% -50%;animation:astra-turn 92s linear infinite}
-.astra-arc:before,.astra-arc:after{content:"";position:absolute;left:49%;top:-1%;width:2%;aspect-ratio:1;background:radial-gradient(closest-side,#f3d7a5,transparent)}
-.astra-arc:after{top:99%}
-@media(prefers-reduced-motion:reduce){.astra-scene>*{animation:none!important}.astra-scene :is(.astra-star,.astra-orbit,.astra-arc){display:none!important}}
-
-
-/* A single wallpaper behind both the pane header and the transcript. */
-:root:not([data-theme="light"]) :is(.astra-title,.astra-title-path,.astra-title [data-app-shell-header-toolbar],.astra-title [data-pane-header-placement]){
- background:transparent!important; backdrop-filter:none!important;
+/* Blend underlying main surface & New Chat split top header when an active stage is mounted */
+:root:not([data-theme="light"]) main[data-app-shell-main-surface="default"]:has([data-app-shell-main-pane] :is(.astra-active, [data-astra-active="1"])) {
+ background-color: #0b0b10 !important;
 }
-:root:not([data-theme="light"]) .astra-title {text-shadow:0 1px 4px #08080e;}
-:root:not([data-theme="light"]) :is(.astra-title,.astra-title-path)::before,
-:root:not([data-theme="light"]) :is(.astra-title,.astra-title-path)::after{
- background:transparent!important;box-shadow:none!important;
-}
-/* The composer anchor is inside the footer. Its OUTER shell paints both strips. */
-:root:not([data-theme="light"]) .thread-scroll-container[data-mcp-app-scroll-host=true] :is(.footer-A8ZvKV,*:has(> [data-thread-scroll-footer])) {
- background-color:transparent!important; background-image:none!important;
-}
-:root:not([data-theme="light"]) .thread-scroll-container[data-mcp-app-scroll-host=true] :is(.footer-A8ZvKV,*:has(> [data-thread-scroll-footer]))::before,
-:root:not([data-theme="light"]) .thread-scroll-container[data-mcp-app-scroll-host=true] :is(.footer-A8ZvKV,*:has(> [data-thread-scroll-footer]))::after{
- content:none!important;display:none!important;background:none!important;box-shadow:none!important;
-}
-:root:not([data-theme="light"]) .astra-holder .footer-A8ZvKV::before,
-:root:not([data-theme="light"]) .astra-holder .footer-A8ZvKV::after{
- content:none!important;display:none!important;background:none!important;
+:root:not([data-theme="light"]) [data-app-shell-main-pane] :is(.astra-holder, [data-astra-holder="1"]) > header[class*="@container/header-center-actions"],
+:root:not([data-theme="light"]) [data-app-shell-main-pane] .astra-holder :is(.ComposerRegion-KpSX5K, .ComposerPosition-v9YzHJ) {
+ background: transparent !important;
+ background-color: transparent !important;
+ background-image: none !important;
 }
 
-.astra-window{display:none!important}
-:root:not([data-theme="light"]) .astra-title.astra-has-window{isolation:isolate!important;text-shadow:0 1px 3px #08080f,0 0 6px #08080f!important}
-:root:not([data-theme="light"]) .astra-title.astra-relative{position:relative!important}
-:root:not([data-theme="light"]) .astra-title>.astra-window{
- display:block!important;position:absolute!important;inset:0;z-index:-1;overflow:hidden!important;
- pointer-events:none!important;contain:strict;border-radius:inherit;background-color:#0b0b10;
+/* ============================================================================
+ * Main Stage Starfield & Dragon Girl Wallpaper (Thread + New Chat + Dot)
+ * ============================================================================ */
+:root:not([data-theme="light"]) [data-app-shell-main-pane] .thread-scroll-container[data-mcp-app-scroll-host="true"]:not(.astra-active):not([data-astra-active="1"]):not([data-app-shell-active-page="false"] *),
+:root:not([data-theme="light"]) [data-app-shell-main-pane] [role="main"][class*="[container-name:home-main-content]"]:not(.astra-active):not([data-astra-active="1"]):not([data-app-shell-active-page="false"] *),
+:root:not([data-theme="light"]) [data-app-shell-main-pane] main.thread-pane:where(:has(.messaging-root:not(.dot-call-transcript-panel):not([data-floating]) .messages-scroll[data-role="messages-scroll"])):not(.astra-active):not([data-astra-active="1"]):not([data-app-shell-active-page="false"] *) {
+ background: #0b0b10 url("静态保底.svg") right bottom/100% 100% no-repeat !important;
+ --astra-fallback: yes;
 }
-.astra-window>.astra-scene{right:auto;bottom:auto;pointer-events:none}
-.astra-scene>.astra-star{animation-name:astra-breathe;transform-origin:center}
-.astra-scene>.astra-ice,.astra-scene>.astra-trace{animation-name:astra-twinkle}
-.astra-scene>.astra-ice::before,.astra-scene>.astra-trace::before{
- inset:6%;clip-path:polygon(50% 0,56% 38%,64% 45%,94% 50%,63% 56%,56% 64%,50% 100%,44% 64%,37% 56%,6% 50%,37% 44%,44% 37%);
+:root:not([data-theme="light"]) [data-app-shell-main-pane] .thread-scroll-container [data-thread-scroll-footer],
+:root:not([data-theme="light"]) [data-app-shell-main-pane] .thread-scroll-container [data-thread-scroll-footer]::before,
+:root:not([data-theme="light"]) [data-app-shell-main-pane] .thread-scroll-container [data-thread-scroll-footer]::after,
+:root:not([data-theme="light"]) [data-app-shell-main-pane] .thread-scroll-container [data-thread-composer-backdrop] {
+ background: transparent !important;
 }
-.astra-scene>.astra-ice{background:radial-gradient(closest-side,#fff,#aecaff80 26%,#91acff28 54%,transparent)}
-@keyframes astra-twinkle{
- 0%,100%{opacity:.025;transform:scale(.46)}
- 24%{opacity:.21;transform:scale(.72)}
- 43%{opacity:.96;transform:scale(1.18)}
- 62%{opacity:.23;transform:scale(.76)}
- 82%{opacity:.07;transform:scale(.57)}
+:is(.astra-holder, [data-astra-holder="1"]) { isolation: isolate !important; }
+:is(.astra-holder.astra-static-position, [data-astra-holder="1"][data-astra-static-pos="1"]) { position: relative !important; }
+.astra-wall { display: none !important; }
+:root:not([data-theme="light"]) [data-app-shell-main-pane] :is(.astra-holder, [data-astra-holder="1"]) .thread-scroll-container[data-mcp-app-scroll-host="true"]:is(.astra-active, [data-astra-active="1"]):not([data-app-shell-active-page="false"] *),
+:root:not([data-theme="light"]) [data-app-shell-main-pane] :is(.astra-holder, [data-astra-holder="1"]) [role="main"][class*="[container-name:home-main-content]"]:is(.astra-active, [data-astra-active="1"]):not([data-app-shell-active-page="false"] *),
+:root:not([data-theme="light"]) [data-app-shell-main-pane] :is(.astra-holder, [data-astra-holder="1"]) main.thread-pane:is(.astra-active, [data-astra-active="1"]):not([data-app-shell-active-page="false"] *) {
+ background: transparent !important;
+ --astra-fallback: no;
 }
-@keyframes astra-breathe{
- 0%,100%{opacity:.025;transform:scale(.55)}
- 50%{opacity:.52;transform:scale(1.02)}
-}
-@media(prefers-reduced-motion:reduce){.astra-scene>.astra-star{display:none!important;animation:none!important}}
 
-.astra-native-tip{opacity:0!important;pointer-events:none!important}
-.astra-meter,.astra-meter *{box-sizing:border-box}
-.astra-meter[hidden],.astra-meter [hidden]{display:none!important}
-.astra-meter{position:fixed!important;z-index:2147483646!important;pointer-events:none!important;user-select:none;min-width:0;width:min(234px,calc(100vw - 16px));padding:12px 14px 10px;border:1px solid #4a4851;border-radius:14px;background:#212125;color:#f2f1f7;box-shadow:0 5px 22px #0005;font:14px/1.4 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
-.astra-quota{display:grid;grid-template-columns:42px minmax(20px,1fr) 46px;gap:7px;align-items:center;min-height:30px}
-.astra-track{border-radius:10px;height:8px;overflow:hidden;background:#46464c}
-.astra-fill{height:100%;border-radius:inherit;background:linear-gradient(90deg,#61d46b,#91e95c)}
-.astra-fill.weekly{background:linear-gradient(90deg,#efab44,#f8d557)}
-.astra-percent{text-align:right;font-weight:500}
-.astra-meter-note{font-size:12px;line-height:1.4;text-align:center;color:#c4c2cc;border-top:1px solid #43434b;margin-top:6px;padding-top:8px}
+/* Dot transparent shell & footer clearing */
+:root:not([data-theme="light"]) [data-app-shell-main-pane] :is(.astra-holder, [data-astra-holder="1"]) main.thread-pane:is(.astra-active, [data-astra-active="1"]) .messaging-root:not(.dot-call-transcript-panel):not([data-floating]),
+:root:not([data-theme="light"]) [data-app-shell-main-pane] :is(.astra-holder, [data-astra-holder="1"]) main.thread-pane:is(.astra-active, [data-astra-active="1"]) .messaging-root:not(.dot-call-transcript-panel):not([data-floating]) :is(
+ .workspace,
+ .thread-pane,
+ .conversation-viewport,
+ .messages-scroll[data-role="messages-scroll"],
+ .message-avatar,
+ .message-avatar-placeholder
+),
+:root:not([data-theme="light"]) [data-app-shell-main-pane] :is(.astra-holder, [data-astra-holder="1"]) main.thread-pane:is(.astra-active, [data-astra-active="1"]) > .conversation-footer :is(
+ .composer-disclaimer,
+ .composer-disclaimer-above,
+ .typing-indicator:not(:empty),
+ .background-uNUrfY[aria-hidden="true"],
+ .surface-nr8PSS,
+ .fade-AcMqqj,
+ .combined-vZM0uN
+) {
+ background: transparent !important;
+ background-color: transparent !important;
+ background-image: none !important;
+}
 
-.astra-meter{width:min(256px,calc(100vw - 16px));padding:13px 15px 11px}
-.astra-quota{row-gap:4px}
-.astra-quota+.astra-quota{margin-top:11px}
-.astra-reset{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:4px;color:#c6c5d1;font-size:12px;line-height:1.5;white-space:nowrap}
-.astra-count{color:#d5d4e1}
-.astra-meter-note{margin-top:11px}
+:root:not([data-theme="light"]) [data-app-shell-main-pane] :is(.astra-holder, [data-astra-holder="1"]) > .astra-wall {
+ display: block !important;
+ position: absolute !important;
+ inset: 0;
+ z-index: -1;
+ pointer-events: none !important;
+ overflow: hidden;
+ contain: strict;
+ border-radius: inherit;
+ background: #0b0b10;
+}
+
+/* L1: Full-viewport locked starfield & central astrolabe (GPU WebP upgraded via [data-astra-bmp-sky="1"]) */
+.astra-sky {
+ position: absolute; left: 0; top: 0; right: auto; bottom: auto; pointer-events: none;
+ background: url("@sky-pure.svg") center/100% 100% no-repeat;
+ will-change: transform;
+}
+:root:not([data-theme="light"])[data-astra-bmp-sky="1"] .astra-sky {
+ background-image: var(--astra-bmp-sky);
+}
+.astra-sky > * { position: absolute; display: block; pointer-events: none; }
+.astra-sky-dust {
+ position: absolute; inset: 0; width: 100%; height: 100%;
+ pointer-events: none; display: block;
+}
+
+/* L2: Chat-anchored movable & responsive ornament stage */
+.astra-decor {
+ position: absolute; left: 0; right: 0; bottom: 0; top: var(--astra-decor-top, 0px);
+ pointer-events: none;
+ overflow: hidden; container-type: size;
+}
+.astra-window > .astra-decor-head {
+ position: absolute; left: 0; right: 0; top: var(--astra-head-dec-top, 0px); bottom: auto;
+ height: var(--astra-head-dec-h, 100vh);
+}
+.astra-decor > * { position: absolute; display: block; pointer-events: none; }
+.astra-prop {
+ opacity: var(--astra-narrow-fade, 1);
+ transition: opacity 180ms ease;
+}
+
+/* Top-left moon pendant */
+.astra-moon-unit {
+ left: clamp(8px, 2.76cqw, 68px); top: 0;
+ height: min(39.5cqh, 28cqw); aspect-ratio: 310/680;
+ opacity: var(--astra-side-fade, 1);
+}
+.astra-moon-ring, .astra-moon-sway { position: absolute; inset: 0; pointer-events: none; }
+.astra-moon-ring { background: var(--astra-bmp-moon-ring, var(--astra-src-moon-ring)) center/100% 100% no-repeat; }
+.astra-moon-sway {
+ background: var(--astra-bmp-moon-sway, var(--astra-src-moon-sway)) center/100% 100% no-repeat;
+ transform-origin: 49.7% 0%;
+ animation: astra-sway 10s ease-in-out infinite;
+}
+
+/* Top-right hanging lantern */
+.astra-lamp-unit {
+ right: clamp(10px, 6.8cqw, 148px); top: 0;
+ height: min(30.2cqh, 22cqw); aspect-ratio: 360/520;
+ transform-origin: 50% 0%;
+ background: var(--astra-bmp-lamp, var(--astra-src-lamp)) center/100% 100% no-repeat;
+ animation: astra-sway 12s ease-in-out infinite reverse;
+}
+@keyframes astra-sway { 0%, 100% { transform: rotate(-.55deg); } 50% { transform: rotate(.55deg); } }
+
+/* Left-middle winged hourglass + falling gold dust */
+.astra-glass-unit {
+ left: clamp(10px, 2.76cqw, 74px); top: 53.7cqh;
+ transform: translateY(-50%);
+ height: min(26cqh, 19cqw); aspect-ratio: 1/1;
+ background: var(--astra-bmp-glass, var(--astra-src-glass)) center/100% 100% no-repeat;
+ opacity: var(--astra-side-fade, 1);
+}
+.astra-dust {
+ position: absolute; width: 1.15%; aspect-ratio: 1; border-radius: 100%;
+ background: #ffdea4; opacity: 0;
+ left: 49.4%; top: 49.2%;
+ animation: astra-drop 2.2s ease-in infinite;
+}
+@keyframes astra-drop { 0% { opacity: 0; } 40% { opacity: .88; } 100% { transform: translateY(550%); opacity: 0; } }
+
+/* Bottom-left dragon teacup + rising steam */
+.astra-cup-unit {
+ left: 0; bottom: 0;
+ height: min(29cqh, 21cqw); aspect-ratio: 460/500;
+ background: var(--astra-bmp-cup, var(--astra-src-cup)) center/100% 100% no-repeat;
+ opacity: var(--astra-side-fade, 1);
+}
+.astra-steam {
+ position: absolute; top: 27.8%; width: 2.75%; aspect-ratio: 1;
+ background: radial-gradient(#fff4ca, transparent 70%);
+ animation: astra-rise 7s ease-in-out infinite; opacity: 0;
+}
+@keyframes astra-rise { 0% { opacity: 0; } 35% { opacity: .8; transform: translate(-80%, -330%); } 100% { opacity: 0; transform: translate(140%, -850%); } }
+
+/* Bottom-right unified hero unit (halo + rings + rotating orbits + dragon girl) */
+.astra-hero-unit {
+ right: 0; bottom: 0;
+ height: min(
+  calc(80.2cqh - 10cqh * var(--astra-right-open, 0)),
+  calc(54cqw - 7cqw * var(--astra-right-open, 0))
+ );
+ aspect-ratio: 952/1380;
+ overflow: visible;
+}
+.astra-hero-unit > * { position: absolute; display: block; pointer-events: none; }
+.astra-hero-halo {
+ inset: 0;
+ background: var(--astra-bmp-hero-halo, var(--astra-src-hero-halo)) center/100% 100% no-repeat;
+}
+.astra-girl {
+ right: 0; bottom: 0; width: 96.849%; height: 80.072%;
+ background: var(--astra-bmp-girl, var(--astra-src-girl)) center/100% 100% no-repeat;
+ transform-origin: 67% 100%;
+ animation: astra-rest 9s ease-in-out infinite;
+}
+@keyframes astra-rest { 0%, 100% { transform: rotate(-.15deg) scaleY(1); } 50% { transform: rotate(.17deg) scaleY(1.0035); } }
+
+/* Hero-bound rotating dual orbits */
+.astra-orbit {
+ left: 73.739%; top: 46.725%; width: 98.11%; aspect-ratio: 1;
+ translate: -50% -50%;
+ animation: astra-turn 44s linear infinite;
+}
+.astra-orbit::before {
+ content: ""; position: absolute; inset: 0; border-radius: 50%;
+ background: repeating-conic-gradient(transparent 0deg 66deg, #ffe5a9b0 89.7deg, transparent 90deg);
+ mask: radial-gradient(closest-side, transparent 99.2%, black 99.62%, transparent);
+}
+.astra-orbit > i { position: absolute; inset: 0; transform: rotate(var(--angle)); }
+.astra-orbit > i::before {
+ content: ""; position: absolute; top: -1.6%; left: 48.4%; width: 3.2%; aspect-ratio: 1;
+ background: radial-gradient(closest-side, #fff7db 4%, #ffe6ae85 21%, transparent 95%);
+}
+.astra-orbit > i::after {
+ content: ""; position: absolute; top: -1.2%; left: 48.8%; width: 2.4%; aspect-ratio: 1;
+ background: #ffebbf;
+ clip-path: polygon(50% 0, 58% 40%, 100% 50%, 58% 60%, 50% 100%, 42% 60%, 0 50%, 42% 40%);
+}
+.astra-orbit.inner { width: 89.28%; animation-direction: reverse; animation-duration: 52s; }
+.astra-orbit.inner::before { opacity: .65; }
+@keyframes astra-turn { to { transform: rotate(360deg); } }
+
+/* Chat-fitted double hairline frame */
+.astra-frame {
+ inset: 0;
+ background: url("@frame.svg") center/100% 100% no-repeat;
+}
+
+/* Fixed sky meteors, central astrolabe arc, and primary twinkling stars */
+.astra-meteor { left: 41%; top: 2%; width: 11%; height: 1px; background: linear-gradient(90deg, #fff2c3, transparent); opacity: 0; transform-origin: left; animation: astra-pass 19s linear infinite; }
+.astra-meteor.second { left: 80%; animation-delay: -10s; }
+@keyframes astra-pass { 0% { opacity: 0; transform: rotate(-23deg); } 2% { opacity: .77; } 7%, 100% { transform: rotate(-23deg) translateX(-250%); opacity: 0; } }
+
+.astra-arc { left: 47%; top: 47.38%; width: 39.97%; aspect-ratio: 1; translate: -50% -50%; animation: astra-turn 92s linear infinite; }
+.astra-arc:before, .astra-arc:after { content: ""; position: absolute; left: 49%; top: -1%; width: 2%; aspect-ratio: 1; background: radial-gradient(closest-side, #f3d7a5, transparent); }
+.astra-arc:after { top: 99%; }
+
+.astra-star {
+ width: 2.4%; aspect-ratio: 1; translate: -50% -50%;
+ background: radial-gradient(closest-side, #ffefbf, #ffdf9240 36%, transparent);
+ animation: astra-breathe 16s ease-in-out infinite;
+ transform-origin: center;
+}
+.astra-star::before {
+ content: ""; position: absolute; inset: 12%; background: #fff6d5;
+ clip-path: polygon(50% 0, 55% 44%, 90% 50%, 55% 56%, 50% 100%, 45% 56%, 10% 50%, 45% 44%);
+}
+@keyframes astra-breathe {
+ 0%, 100% { opacity: .025; transform: scale(.55); }
+ 50% { opacity: .52; transform: scale(1.02); }
+}
+
+/* Pause decorative animations during active drag / resize / pane spring slide for silky frame pacing */
+html:is([data-astra-moving="1"], [data-astra-pane-anim="1"]) :is(.astra-wall, .astra-window),
+html:is([data-astra-moving="1"], [data-astra-pane-anim="1"]) :is(.astra-wall, .astra-window) * {
+ animation-play-state: paused !important;
+}
+html:is([data-astra-moving="1"], [data-astra-pane-anim="1"]) .astra-prop {
+ transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+ :is(.astra-sky, .astra-decor, .astra-hero-unit, .astra-moon-unit) > * { animation: none !important; }
+ :is(.astra-star, .astra-orbit, .astra-arc) { display: none !important; }
+}
+
+/* Main stage footer & fade transparency */
+:root:not([data-theme="light"]) [data-app-shell-main-pane]:has(.thread-scroll-container[data-mcp-app-scroll-host="true"]) :is(
+ [data-thread-footer-background], [data-thread-scroll-footer], .background-uNUrfY[aria-hidden="true"],
+ [data-thread-scroll-footer] [class*="background-"][aria-hidden="true"].pointer-events-none,
+ [data-thread-footer-background] > [aria-hidden="true"], .astra-through
+) { background-color: transparent !important; background-image: none !important; }
+:root:not([data-theme="light"]) [data-app-shell-main-pane] .astra-through::before,
+:root:not([data-theme="light"]) [data-app-shell-main-pane] .astra-through::after {
+ background-color: transparent !important; background-image: none !important;
+}
+:root:not([data-theme="light"]) [data-app-shell-main-pane]:has(.astra-active) [data-app-shell-fade] {
+ background: transparent !important; opacity: 0 !important;
+}
+:root:not([data-theme="light"]) [data-app-shell-main-pane]:has(.thread-scroll-container[data-mcp-app-scroll-host="true"]) [data-thread-scroll-footer]::before,
+:root:not([data-theme="light"]) [data-app-shell-main-pane]:has(.thread-scroll-container[data-mcp-app-scroll-host="true"]) [data-thread-scroll-footer]::after {
+ background: transparent !important;
+}
+
+/* Main titlebar seamless sky window (native drag untouched) */
+:root:not([data-theme="light"]) :is(.astra-title, [data-astra-title="1"], :is(.astra-title, [data-astra-title="1"]) [data-app-shell-header-toolbar], :is(.astra-title, [data-astra-title="1"]) [data-pane-header-placement]) {
+ background: transparent !important;
+ -webkit-backdrop-filter: none !important;
+ backdrop-filter: none !important;
+}
+:root:not([data-theme="light"]) :is(.astra-title, [data-astra-title="1"]) { text-shadow: 0 1px 4px #08080e; }
+:root:not([data-theme="light"]) :is(.astra-title, [data-astra-title="1"])::before,
+:root:not([data-theme="light"]) :is(.astra-title, [data-astra-title="1"])::after {
+ background: transparent !important; box-shadow: none !important;
+}
+.astra-window { display: none !important; }
+:root:not([data-theme="light"]) :is(.astra-title.astra-has-window, [data-astra-title="1"][data-astra-has-window="1"]) {
+ isolation: isolate !important;
+ text-shadow: 0 1px 3px #08080f, 0 0 6px #08080f !important;
+}
+:root:not([data-theme="light"]) :is(.astra-title.astra-relative, [data-astra-title="1"][data-astra-relative="1"]) { position: relative !important; }
+:root:not([data-theme="light"]) :is(.astra-title, [data-astra-title="1"]) > .astra-window {
+ display: block !important;
+ position: absolute !important;
+ inset: 0;
+ z-index: -1;
+ overflow: hidden !important;
+ pointer-events: none !important;
+ user-select: none !important;
+ contain: strict !important;
+ border-radius: inherit;
+ background-color: #0b0b10;
+}
+
+/* Original quota meter hover card */
+.astra-native-tip { opacity: 0 !important; pointer-events: none !important; }
+.astra-meter, .astra-meter * { box-sizing: border-box; }
+.astra-meter[hidden], .astra-meter [hidden] { display: none !important; }
+.astra-meter {
+ position: fixed !important; z-index: 2147483646 !important; pointer-events: none !important; user-select: none;
+ min-width: 0; width: min(256px, calc(100vw - 16px)); padding: 13px 15px 11px;
+ border: 1px solid #4d4c55; border-radius: 16px; background: #26252b; color: #f2f2f7;
+ box-shadow: 0 14px 30px #00000073;
+ font: 14px/1.4 "Segoe UI", "Microsoft YaHei", sans-serif; font-variant-numeric: tabular-nums;
+}
+.astra-quota { display: grid; grid-template-columns: 42px minmax(20px, 1fr) 46px; gap: 7px; row-gap: 4px; align-items: center; min-height: 30px; }
+.astra-quota + .astra-quota { margin-top: 11px; }
+.astra-track { border-radius: 10px; height: 8px; overflow: hidden; background: #46464f; }
+.astra-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #61d46b, #91e95c); }
+.astra-fill.weekly { background: linear-gradient(90deg, #efab44, #f8d557); }
+.astra-percent { text-align: right; font-weight: 500; }
+.astra-reset { grid-column: 1/-1; display: flex; align-items: baseline; justify-content: space-between; gap: 4px; color: #c6c5d1; font-size: 12px; line-height: 1.5; white-space: nowrap; }
+.astra-count { color: #d5d4e1; }
+.astra-meter-note { font-size: 12px; line-height: 1.4; text-align: center; color: #c4c2cc; border-top: 1px solid #43434b; margin-top: 11px; padding-top: 8px; }
