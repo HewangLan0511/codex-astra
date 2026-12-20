@@ -77,11 +77,31 @@ function buildVirtualArt(){
  };
 }
 const virtualArt=buildVirtualArt();
-const css=read('暮星.css').replace(/url\("([^"]+\.svg)"\)/g,(_,name)=>{
+const artMap={
+ sky:'@sky-pure.svg',
+ girl:'执笔.svg',
+ heroHalo:'@hero-halo.svg',
+ lamp:'提灯.svg',
+ moonSway:'@moon-sway.svg',
+ moonRing:'@moon-ring.svg',
+ glass:'@glass.svg',
+ cup:'@cup.svg'
+};
+const artDataUris={};
+for(const [k,name] of Object.entries(artMap)){
+ const art=virtualArt[name];
+ if(!art||/<(?:script|foreignObject|image)\b/i.test(art))throw Error('Unexpected SVG: '+name);
+ artDataUris[k]='data:image/svg+xml;base64,'+Buffer.from(art).toString('base64');
+}
+const rawCss=read('暮星.css').replace(/url\("([^"]+\.svg)"\)/g,(_,name)=>{
  const art=Object.prototype.hasOwnProperty.call(virtualArt,name)?virtualArt[name]:read(name);
  if(/<(?:script|foreignObject|image)\b/i.test(art))throw Error('Unexpected SVG');
  return 'url("data:image/svg+xml;base64,'+Buffer.from(art).toString('base64')+'")';
 });
+const SPLIT_MARK='/* === ASTRA_TOGGLE_CSS_SPLIT === */';
+const splitIdx=rawCss.indexOf(SPLIT_MARK);
+const themeCss=splitIdx>=0?rawCss.slice(0,splitIdx):rawCss;
+const toggleCss=splitIdx>=0?rawCss.slice(splitIdx):'';
 const scene=read('scene.js')+';\n'+read('energy.js');
 function hasAppAlias(p){
  try{fs.lstatSync(p);return true}catch{
@@ -125,6 +145,36 @@ function launch(exe,args,allowed,log,check){
    await target.call('Runtime.evaluate',{expression:'window[Symbol.for("astra.usage.times.v2")]?.('+JSON.stringify(cache)+')',returnByValue:true});
   }catch{log('重置时间暂不可用')}
  }
+ async function sendArt(sid,payload){
+  const target=[...targets.values()].find(t=>t.sid===sid);
+  if(!target||!target.call)return;
+  let req;
+  try{req=JSON.parse(payload||'{}')}catch{req={}}
+  const keys=Array.isArray(req.keys)&&req.keys.length?req.keys:Object.keys(artDataUris);
+  const token=Number(req.token)||0;
+  try{
+   const frame=(await target.call('Page.getFrameTree')).frameTree.frame;
+   if(!allowed(frame.url))return;
+   for(const k of keys){
+    const uri=artDataUris[k];
+    if(!uri)continue;
+    const cur=(await target.call('Page.getFrameTree')).frameTree.frame;
+    if(!allowed(cur.url)||cur.loaderId!==frame.loaderId)return;
+    await target.call('Runtime.evaluate',{
+     expression:'window[Symbol.for("astra.art.bake.v1")]?.('+JSON.stringify(k)+','+JSON.stringify(uri)+','+token+')',
+     awaitPromise:true,
+     returnByValue:true
+    });
+   }
+  }catch{log('位图素材按需下发中断')}
+ }
+ async function syncFallbackCss(sid,payload){
+  const target=[...targets.values()].find(t=>t.sid===sid);
+  if(!target||!target.call||!target.useCdpCss||!target.themeStyleSheetId)return;
+  try{
+   await target.call('CSS.setStyleSheetText',{styleSheetId:target.themeStyleSheetId,text:payload==='1'?themeCss:''});
+  }catch{}
+ }
  const input=app.stdio[3],output=app.stdio[4],pending=new Map(),targets=new Map();
  let buf='',seq=0,done=false;
  function finish(){if(done)return;done=true;log('已结束');process.exit(0)}
@@ -144,6 +194,8 @@ function launch(exe,args,allowed,log,check){
    const m=JSON.parse(buf.slice(0,i));buf=buf.slice(i+1);
    if(m.id){pending.get(m.id)?.(m);pending.delete(m.id);continue}
    if(m.method==='Runtime.bindingCalled'&&m.params.name==='astraRequestResetV2'&&m.params.payload==='')resetTimes(m.sessionId);
+   if(m.method==='Runtime.bindingCalled'&&m.params.name==='astraRequestArtV1')sendArt(m.sessionId,m.params.payload);
+   if(m.method==='Runtime.bindingCalled'&&m.params.name==='astraToggleCssV1')syncFallbackCss(m.sessionId,m.params.payload);
    if(m.method==='Target.targetDestroyed')targets.delete(m.params.targetId);
    if(m.method==='Target.targetCreated'||m.method==='Target.targetInfoChanged')watch(m.params.targetInfo);
    if(m.method==='Page.loadEventFired')for(const t of targets.values())if(t.sid===m.sessionId)apply(t);
@@ -155,8 +207,13 @@ function launch(exe,args,allowed,log,check){
   try{
    t.sid=(await send('Target.attachToTarget',{targetId:info.targetId,flatten:true})).sessionId;
    t.call=(k,p)=>send(k,p,t.sid);
-   try{await t.call('Runtime.enable');await t.call('Runtime.addBinding',{name:'astraRequestResetV2'})}catch{log('重置时间功能未连接')}
-   await t.call('Page.enable');await t.call('DOM.enable');await t.call('CSS.enable');
+   try{
+    await t.call('Runtime.enable');
+    await t.call('Runtime.addBinding',{name:'astraRequestResetV2'});
+    await t.call('Runtime.addBinding',{name:'astraRequestArtV1'});
+    await t.call('Runtime.addBinding',{name:'astraToggleCssV1'});
+   }catch{log('绑定能力未完全连接')}
+   await t.call('Page.enable');
    await apply(t);
   }catch(e){log('未加载 '+e.message)}
  }
@@ -168,18 +225,54 @@ function launch(exe,args,allowed,log,check){
     const {frameTree:{frame}}=await t.call('Page.getFrameTree');
     if(!allowed(frame.url)||t.loaded===frame.loaderId)return;
     t.loaded=frame.loaderId;
-    if(!t.styleSheetId){
-     const created=await t.call('CSS.createStyleSheet',{frameId:frame.id});
-     t.styleSheetId=created.styleSheetId;
-    }
+    t.useCdpCss=false;
+    t.themeStyleSheetId=null;
+    t.toggleStyleSheetId=null;
+    let styleMode='dom';
     try{
-     await t.call('CSS.setStyleSheetText',{styleSheetId:t.styleSheetId,text:css});
-    }catch{
-     const created=await t.call('CSS.createStyleSheet',{frameId:frame.id});
-     t.styleSheetId=created.styleSheetId;
-     await t.call('CSS.setStyleSheetText',{styleSheetId:t.styleSheetId,text:css});
+     const injectRes=await t.call('Runtime.evaluate',{
+      expression:`(()=>{
+       const payload={themeCss:${JSON.stringify(themeCss)},toggleCss:${JSON.stringify(toggleCss)},mode:'dom'};
+       window[Symbol.for('astra.css.payload.v1')]=payload;
+       const head=document.head||document.documentElement;
+       if(!head)return false;
+       let tg=document.getElementById('astra-toggle-style');
+       if(!tg){tg=document.createElement('style');tg.id='astra-toggle-style';head.append(tg)}
+       tg.textContent=payload.toggleCss;
+       let th=document.getElementById('astra-theme-style');
+       let enabled=true;
+       try{const v=localStorage.getItem('astra_theme_enabled_v1');if(v==='0')enabled=false}catch{}
+       if(enabled){
+        if(!th){th=document.createElement('style');th.id='astra-theme-style';head.append(th)}
+        th.textContent=payload.themeCss;
+       }else if(th){
+        th.remove();
+       }
+       const ok=!!(tg.sheet&&tg.sheet.cssRules&&tg.sheet.cssRules.length>0);
+       if(!ok){tg.remove();if(th)th.remove();payload.mode='cdp';return false}
+       return true;
+      })()`,
+      returnByValue:true
+     });
+     if(!injectRes.result?.value)styleMode='cdp';
+    }catch{styleMode='cdp'}
+    if(styleMode==='cdp'){
+     t.useCdpCss=true;
+     await t.call('DOM.enable');await t.call('CSS.enable');
+     const c1=await t.call('CSS.createStyleSheet',{frameId:frame.id});
+     t.toggleStyleSheetId=c1.styleSheetId;
+     await t.call('CSS.setStyleSheetText',{styleSheetId:t.toggleStyleSheetId,text:toggleCss});
+     const c2=await t.call('CSS.createStyleSheet',{frameId:frame.id});
+     t.themeStyleSheetId=c2.styleSheetId;
+     let enabled=true;
+     try{
+      const en=await t.call('Runtime.evaluate',{expression:`(()=>{try{return localStorage.getItem('astra_theme_enabled_v1')!=='0'}catch{return true}})()`,returnByValue:true});
+      enabled=!!en.result?.value;
+     }catch{}
+     await t.call('CSS.setStyleSheetText',{styleSheetId:t.themeStyleSheetId,text:enabled?themeCss:''});
+     await t.call('Runtime.evaluate',{expression:`(()=>{const p=window[Symbol.for('astra.css.payload.v1')];if(p)p.mode='cdp'})()`,returnByValue:true});
     }
-    log('暮星 v9.6.4 · 黑曜月银（二级页纯星夜贯通 + 新聊天分屏 + 右栏顶条毛玻璃 + 兼容Skydive）已送达');
+    log('暮星 v9.7.0 · 极速滚动零残留版（CSS '+Math.round(themeCss.length/1024)+'KB+'+Math.round(toggleCss.length/1024)+'KB / '+styleMode.toUpperCase()+' / 按需GPU位图GC释放 / 零滚动重排）已送达');
     delivered=true;
     try{
      const result=await t.call('Runtime.evaluate',{expression:scene,returnByValue:true});
@@ -297,7 +390,7 @@ module.exports=launch;
 if(require.main===module){
  const exe=process.argv[2];
  if(!/^[A-Z]:\\(?:Program Files\\)?WindowsApps\\OpenAI\.Codex_[\d.]+_x64__2p2nqsd0c76g0\\app\\ChatGPT\.exe$/i.test(exe))throw Error('Unexpected path');
- if(process.argv[3]==='--check'){console.log('Astra OK',process.version,css.length);process.exit(0)}
+ if(process.argv[3]==='--check'){console.log('Astra OK',process.version,'themeCss='+themeCss.length,'toggleCss='+toggleCss.length,'artCount='+Object.keys(artDataUris).length);process.exit(0)}
  const file=path.join(__dirname,'状态.log');
  fs.writeFileSync(file,'');
  launch(exe,['--remote-debugging-pipe'],url=>url.startsWith('app://-/'),msg=>fs.appendFileSync(file,new Date().toLocaleString()+' '+msg+'\n'));

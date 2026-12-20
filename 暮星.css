@@ -41,15 +41,6 @@
   inset 0 1px 0 rgba(232, 236, 246, 0.12),
   inset 0 0 0 0.5px rgba(150, 160, 183, 0.10);
 
- /* Original SVG vector art sources (<1.1MB each, safe under Blink 2MB CSSVariableData cap; @sky-pure.svg sits directly on .astra-sky) */
- --astra-src-girl: url("执笔.svg");
- --astra-src-hero-halo: url("@hero-halo.svg");
- --astra-src-lamp: url("提灯.svg");
- --astra-src-moon-sway: url("@moon-sway.svg");
- --astra-src-moon-ring: url("@moon-ring.svg");
- --astra-src-glass: url("@glass.svg");
- --astra-src-cup: url("@cup.svg");
-
  /* Unified Obsidian top 36px application menu bar, shell under-surface & sidebar divider (native drag untouched) */
  --app-color-background-surface-under: #0a0b10;
  --codex-titlebar-tint: #0a0b10;
@@ -214,8 +205,7 @@
 }
 
 /* Blend underlying main surface to obsidian night when an active skinned stage or secondary page is mounted */
-:root:not([data-theme="light"]):not([data-astra-off="1"]) main[data-app-shell-main-surface="default"]:has([data-app-shell-main-pane] :is(.astra-active, [data-astra-active="1"])),
-:root:not([data-theme="light"]):not([data-astra-off="1"]) main[data-app-shell-main-surface="default"]:has([data-astra-sub-host="1"]) {
+:root:not([data-theme="light"]):not([data-astra-off="1"]) main[data-app-shell-main-surface="default"][data-astra-surface-night="1"] {
  background-color: #0a0b10 !important;
 }
 :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] :is(.astra-holder, [data-astra-holder="1"]) > header[class*="@container/header-center-actions"] {
@@ -247,9 +237,8 @@
  * Main Stage Starfield & Dragon Girl Wallpaper (strictly scoped to active main pane: Thread + New Chat + Dot)
  * ============================================================================ */
 :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .thread-scroll-container[data-mcp-app-scroll-host="true"]:not(.astra-active):not([data-astra-active="1"]):not([data-app-shell-active-page="false"] *),
-:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] [role="main"][class*="[container-name:home-main-content]"]:not(.astra-active):not([data-astra-active="1"]):not([data-app-shell-active-page="false"] *),
-:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] main.thread-pane:where(:has(.messaging-root:not(.dot-call-transcript-panel):not([data-floating]) .messages-scroll[data-role="messages-scroll"])):not(.astra-active):not([data-astra-active="1"]):not([data-app-shell-active-page="false"] *) {
- background: #0b0b10 url("静态保底.svg") right bottom/100% 100% no-repeat !important;
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] [role="main"][class*="[container-name:home-main-content]"]:not(.astra-active):not([data-astra-active="1"]):not([data-app-shell-active-page="false"] *) {
+ background: #0b0b10 !important;
  --astra-fallback: yes;
 }
 :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .thread-scroll-container [data-thread-scroll-footer],
@@ -334,14 +323,15 @@
  background: #0b0b10;
 }
 
-/* L1: Full-viewport fixed starfield & central astrolabe (direct vector avoids Blink 2MB custom-prop cap; upgraded via [data-astra-bmp-sky="1"]) */
+/* L1: Full-viewport fixed starfield & central astrolabe (baked on-demand into GPU WebP blob URLs, 0 SVG resident in CSSOM) */
 .astra-sky {
  position: absolute; left: 0; top: 0; right: auto; bottom: auto; pointer-events: none;
- background: url("@sky-pure.svg") center/100% 100% no-repeat;
+ background-color: #0b0b10;
+ background-image: var(--astra-bmp-sky, none);
+ background-position: center;
+ background-size: 100% 100%;
+ background-repeat: no-repeat;
  will-change: transform;
-}
-:root:not([data-theme="light"]):not([data-astra-off="1"])[data-astra-bmp-sky="1"] .astra-sky {
- background-image: var(--astra-bmp-sky);
 }
 .astra-sky > * { position: absolute; display: block; pointer-events: none; }
 .astra-sky-dust {
@@ -372,9 +362,9 @@
  opacity: var(--astra-side-fade, 1);
 }
 .astra-moon-ring, .astra-moon-sway { position: absolute; inset: 0; pointer-events: none; }
-.astra-moon-ring { background: var(--astra-bmp-moon-ring, var(--astra-src-moon-ring)) center/100% 100% no-repeat; }
+.astra-moon-ring { background: var(--astra-bmp-moon-ring, none) center/100% 100% no-repeat; }
 .astra-moon-sway {
- background: var(--astra-bmp-moon-sway, var(--astra-src-moon-sway)) center/100% 100% no-repeat;
+ background: var(--astra-bmp-moon-sway, none) center/100% 100% no-repeat;
  transform-origin: 49.7% 0%;
  animation: astra-sway 10s ease-in-out infinite;
 }
@@ -384,7 +374,7 @@
  right: clamp(10px, 6.8cqw, 148px); top: 0;
  height: min(30.2cqh, 22cqw); aspect-ratio: 360/520;
  transform-origin: 50% 0%;
- background: var(--astra-bmp-lamp, var(--astra-src-lamp)) center/100% 100% no-repeat;
+ background: var(--astra-bmp-lamp, none) center/100% 100% no-repeat;
  animation: astra-sway 12s ease-in-out infinite reverse;
 }
 @keyframes astra-sway { 0%, 100% { transform: rotate(-.55deg); } 50% { transform: rotate(.55deg); } }
@@ -394,7 +384,7 @@
  left: clamp(10px, 2.76cqw, 74px); top: 53.7cqh;
  transform: translateY(-50%);
  height: min(26cqh, 19cqw); aspect-ratio: 1/1;
- background: var(--astra-bmp-glass, var(--astra-src-glass)) center/100% 100% no-repeat;
+ background: var(--astra-bmp-glass, none) center/100% 100% no-repeat;
  opacity: var(--astra-side-fade, 1);
 }
 .astra-dust {
@@ -409,7 +399,7 @@
 .astra-cup-unit {
  left: 0; bottom: 0;
  height: min(29cqh, 21cqw); aspect-ratio: 460/500;
- background: var(--astra-bmp-cup, var(--astra-src-cup)) center/100% 100% no-repeat;
+ background: var(--astra-bmp-cup, none) center/100% 100% no-repeat;
  opacity: var(--astra-side-fade, 1);
 }
 .astra-steam {
@@ -432,11 +422,11 @@
 .astra-hero-unit > * { position: absolute; display: block; pointer-events: none; }
 .astra-hero-halo {
  inset: 0;
- background: var(--astra-bmp-hero-halo, var(--astra-src-hero-halo)) center/100% 100% no-repeat;
+ background: var(--astra-bmp-hero-halo, none) center/100% 100% no-repeat;
 }
 .astra-girl {
  right: 0; bottom: 0; width: 96.849%; height: 80.072%;
- background: var(--astra-bmp-girl, var(--astra-src-girl)) center/100% 100% no-repeat;
+ background: var(--astra-bmp-girl, none) center/100% 100% no-repeat;
  transform-origin: 67% 100%;
  animation: astra-rest 9s ease-in-out infinite;
 }
@@ -513,7 +503,9 @@
  50% { opacity: .52; transform: scale(1.02); }
 }
 
-/* Pause decorative animations & cancel opacity transitions during active drag / resize / pane spring slide / still mode */
+/* Pause decorative animations locally (zero root-attribute style recalc on scroll / blur) */
+:is(.astra-wall, .astra-window).astra-paused,
+:is(.astra-wall, .astra-window).astra-paused *,
 html:is([data-astra-moving="1"], [data-astra-pane-anim="1"], [data-astra-still="1"]) :is(.astra-wall, .astra-window, .astra-pane-wall, .astra-rp-head-wall, .astra-left-wall),
 html:is([data-astra-moving="1"], [data-astra-pane-anim="1"], [data-astra-still="1"]) :is(.astra-wall, .astra-window, .astra-pane-wall, .astra-rp-head-wall, .astra-left-wall) * {
  animation-play-state: paused !important;
@@ -526,8 +518,8 @@ html:is([data-astra-moving="1"], [data-astra-pane-anim="1"]) .astra-prop {
  :is(.astra-star, .astra-orbit, .astra-arc) { display: none !important; }
 }
 
-/* Main stage footer & fade transparency (strictly scoped to [data-app-shell-main-pane]) */
-:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane]:has(.thread-scroll-container[data-mcp-app-scroll-host="true"]) :is(
+/* Main stage footer & fade transparency (zero :has(), strictly driven by scene.js data-* flags) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane][data-astra-has-thread="1"] :is(
  [data-thread-footer-background], [data-thread-scroll-footer], .background-uNUrfY[aria-hidden="true"],
  [data-thread-scroll-footer] [class*="background-"][aria-hidden="true"].pointer-events-none,
  [data-thread-footer-background] > [aria-hidden="true"], .astra-through
@@ -536,20 +528,20 @@ html:is([data-astra-moving="1"], [data-astra-pane-anim="1"]) .astra-prop {
 :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-through::after {
  background-color: transparent !important; background-image: none !important;
 }
-:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane]:has(.astra-active) [data-app-shell-fade] {
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane][data-astra-has-stage="1"] [data-app-shell-fade] {
  background: transparent !important; opacity: 0 !important;
 }
-:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane]:has(.thread-scroll-container[data-mcp-app-scroll-host="true"]) [data-thread-scroll-footer]::before,
-:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane]:has(.thread-scroll-container[data-mcp-app-scroll-host="true"]) [data-thread-scroll-footer]::after {
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane][data-astra-has-thread="1"] [data-thread-scroll-footer]::before,
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane][data-astra-has-thread="1"] [data-thread-scroll-footer]::after {
  background: transparent !important;
 }
 
-/* Main composer footer outer shell transparency */
-:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .thread-scroll-container[data-mcp-app-scroll-host="true"] :is(.footer-A8ZvKV, *:has(> [data-thread-scroll-footer])) {
+/* Main composer footer outer shell transparency (zero *:has() wildcard) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .thread-scroll-container[data-mcp-app-scroll-host="true"] :is(.footer-A8ZvKV, [data-astra-footer-wrap="1"]) {
  background-color: transparent !important; background-image: none !important;
 }
-:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .thread-scroll-container[data-mcp-app-scroll-host="true"] :is(.footer-A8ZvKV, *:has(> [data-thread-scroll-footer]))::before,
-:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .thread-scroll-container[data-mcp-app-scroll-host="true"] :is(.footer-A8ZvKV, *:has(> [data-thread-scroll-footer]))::after {
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .thread-scroll-container[data-mcp-app-scroll-host="true"] :is(.footer-A8ZvKV, [data-astra-footer-wrap="1"])::before,
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .thread-scroll-container[data-mcp-app-scroll-host="true"] :is(.footer-A8ZvKV, [data-astra-footer-wrap="1"])::after {
  content: none !important; display: none !important; background: none !important; box-shadow: none !important;
 }
 :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-holder .footer-A8ZvKV::before,
@@ -637,11 +629,8 @@ html[data-astra-off="1"] .astra-meter { display: none !important; }
  * Frame-0 locked Deep Obsidian Charcoal 5-layer Frosted Glass (frost on ::before)
  * ============================================================================ */
 
-/* Popover / Radix ancestor Backdrop-Root sanitizer (NEVER touch transform — Radix positions via transform; never touch .astra-native-tip or tooltips) */
-:root:not([data-theme="light"]):not([data-astra-off="1"]) :is(
- [data-astra-popper-clear="1"]:not(.astra-native-tip),
- [data-radix-popper-content-wrapper]:not(.astra-native-tip):not(:has([role="tooltip"], [data-tooltip], [data-slot="tooltip-content"], [data-radix-tooltip-content]))
-) {
+/* Popover / Radix ancestor Backdrop-Root sanitizer (NEVER touch transform — Radix positions via transform; zero :has()) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-popper-clear="1"]:not(.astra-native-tip) {
  -webkit-backdrop-filter: none !important;
  backdrop-filter: none !important;
  filter: none !important;
@@ -653,10 +642,7 @@ html[data-astra-off="1"] .astra-meter { display: none !important; }
  will-change: auto !important;
  contain: none !important;
 }
-:root:not([data-theme="light"]):not([data-astra-off="1"]) :is(
- [data-astra-popper-clear="1"]:not(.astra-native-tip),
- [data-radix-popper-content-wrapper]:not(.astra-native-tip):not(:has([role="tooltip"], [data-tooltip], [data-slot="tooltip-content"], [data-radix-tooltip-content]))
-):not([data-exiting]):not([data-exiting-active]):not([inert]):not([aria-hidden="true"]):not(:has(> [data-state="closed"])):not(:is(.Menu-XroMTp, .Menu-qJLIqS, .Menu-Y3EFto, .Menu-nTdaUw, .Menu-xdJez5, .Transition-okInqV):is([data-exiting], [data-exiting-active]) *) {
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-popper-clear="1"]:not(.astra-native-tip):not([data-exiting]):not([data-exiting-active]):not([inert]):not([aria-hidden="true"]):not(:is(.Menu-XroMTp, .Menu-qJLIqS, .Menu-Y3EFto, .Menu-nTdaUw, .Menu-xdJez5, .Transition-okInqV):is([data-exiting], [data-exiting-active]) *) {
  opacity: 1 !important;
 }
 
@@ -794,67 +780,10 @@ html[data-astra-off="1"] .astra-meter { display: none !important; }
  backdrop-filter: var(--astra-menu-frost) !important;
 }
 
-/* Zero nested backdrop-filter inside popovers & menus (strips native backdrop-blur-sm/lg) */
-:root:not([data-theme="light"]):not([data-astra-off="1"]) :is(
- .ModelPickerDropdownContent-BBm8p1,
- .MenuList-phbU3U:not([data-stacked]),
- .MenuList-pstN7s:not([data-stacked]),
- .MenuList-gjezMA,
- .MenuList-ZegexX,
- .MenuList-bO37Ku,
- .Popover-DoOisf,
- .Popover-L4KKPp,
- .Popover-z3JOpa,
- .popover-wOJgau,
- [data-radix-popper-content-wrapper] > :is(
-  [role="menu"],
-  [role="listbox"],
-  [role="dialog"],
-  [data-radix-menu-content],
-  [data-radix-popover-content],
-  [class*="shadow-(--shadow-dropdown-overlay)"]
- ):not(.astra-meter):not([role="tooltip"]):not([data-tooltip]):not([data-stacked])
-) *,
-:root:not([data-theme="light"]):not([data-astra-off="1"]) :is(
- .ModelPickerDropdownContent-BBm8p1,
- .MenuList-phbU3U:not([data-stacked]),
- .MenuList-pstN7s:not([data-stacked]),
- .MenuList-gjezMA,
- .MenuList-ZegexX,
- .MenuList-bO37Ku,
- .Popover-DoOisf,
- .Popover-L4KKPp,
- .Popover-z3JOpa,
- .popover-wOJgau,
- [data-radix-popper-content-wrapper] > :is(
-  [role="menu"],
-  [role="listbox"],
-  [role="dialog"],
-  [data-radix-menu-content],
-  [data-radix-popover-content],
-  [class*="shadow-(--shadow-dropdown-overlay)"]
- ):not(.astra-meter):not([role="tooltip"]):not([data-tooltip]):not([data-stacked])
-) *::before,
-:root:not([data-theme="light"]):not([data-astra-off="1"]) :is(
- .ModelPickerDropdownContent-BBm8p1,
- .MenuList-phbU3U:not([data-stacked]),
- .MenuList-pstN7s:not([data-stacked]),
- .MenuList-gjezMA,
- .MenuList-ZegexX,
- .MenuList-bO37Ku,
- .Popover-DoOisf,
- .Popover-L4KKPp,
- .Popover-z3JOpa,
- .popover-wOJgau,
- [data-radix-popper-content-wrapper] > :is(
-  [role="menu"],
-  [role="listbox"],
-  [role="dialog"],
-  [data-radix-menu-content],
-  [data-radix-popover-content],
-  [class*="shadow-(--shadow-dropdown-overlay)"]
- ):not(.astra-meter):not([role="tooltip"]):not([data-tooltip]):not([data-stacked])
-) *::after {
+/* Zero nested backdrop-filter inside popovers & menus (targeted to blur utilities; eliminates global * descendant scan) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-pop-body="1"] :is([class*="backdrop-blur"], [style*="backdrop-filter"]),
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-pop-body="1"] :is([class*="backdrop-blur"], [style*="backdrop-filter"])::before,
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-pop-body="1"] :is([class*="backdrop-blur"], [style*="backdrop-filter"])::after {
  -webkit-backdrop-filter: none !important;
  backdrop-filter: none !important;
 }
@@ -971,7 +900,7 @@ html[data-astra-off="1"] .astra-meter { display: none !important; }
  * Preserves #app-shell-sidebar native isolate + [contain:layout_paint] and child click hit-areas
  * ============================================================================ */
 .astra-left-wall { display: none !important; }
-:root:not([data-theme="light"]):not([data-astra-off="1"]) aside.app-shell-left-panel:has([data-astra-lp-clip="1"]) {
+:root:not([data-theme="light"]):not([data-astra-off="1"]) aside.app-shell-left-panel[data-astra-lp-aside="1"] {
  background-color: transparent !important;
 }
 :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-lp-clip="1"] {
@@ -1014,7 +943,8 @@ html[data-astra-off="1"] .astra-meter { display: none !important; }
 :root:not([data-theme="light"]):not([data-astra-off="1"]) #app-shell-sidebar .sidebar-item:not(.sidebar-item .sidebar-item) {
  transition: background-color 120ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 120ms cubic-bezier(0.22, 1, 0.36, 1), color 120ms ease-out !important;
 }
-:root:not([data-theme="light"]):not([data-astra-off="1"]):is([data-astra-sb-scrolling="1"], [data-astra-moving="1"], [data-astra-pane-anim="1"]) #app-shell-sidebar .sidebar-item:not(.sidebar-item .sidebar-item) {
+:root:not([data-theme="light"]):not([data-astra-off="1"]) #app-shell-sidebar[data-astra-sb-scrolling="1"] .sidebar-item:not(.sidebar-item .sidebar-item),
+:root:not([data-theme="light"]):not([data-astra-off="1"]):is([data-astra-moving="1"], [data-astra-pane-anim="1"]) #app-shell-sidebar .sidebar-item:not(.sidebar-item .sidebar-item) {
  transition: none !important;
 }
 /* Strip native tone="inverse" gray fill on outer [data-theme="dark"] ::before only (never touches nested a/button hit-area ::before) */
@@ -1040,8 +970,8 @@ html[data-astra-off="1"] .astra-meter { display: none !important; }
  --color-text-emphasis: #ffffff;
  text-shadow: 0 1px 2px rgba(4, 5, 10, 0.56);
 }
-/* Non-active restrained Hover & Open Menu state (gated off during 120ms scroll window) */
-:root:not([data-theme="light"]):not([data-astra-off="1"]):not([data-astra-sb-scrolling="1"]) #app-shell-sidebar .sidebar-item:not(.sidebar-item .sidebar-item):not([aria-current="page"]):not([data-app-action-sidebar-thread-selected="true"]):not(:has(> [aria-current="page"])):not([data-file-drop-active="true"]):not(.ring-ring):not([aria-disabled="true"]):not(:disabled):is(
+/* Non-active restrained Hover & Open Menu state (gated off during 120ms scroll window; scoped to #app-shell-sidebar) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) #app-shell-sidebar:not([data-astra-sb-scrolling="1"]) .sidebar-item:not(.sidebar-item .sidebar-item):not([aria-current="page"]):not([data-app-action-sidebar-thread-selected="true"]):not(:has(> [aria-current="page"])):not([data-file-drop-active="true"]):not(.ring-ring):not([aria-disabled="true"]):not(:disabled):is(
  :hover,
  [data-state="open"],
  :has([aria-haspopup="menu"][aria-expanded="true"])
@@ -1051,7 +981,7 @@ html[data-astra-off="1"] .astra-meter { display: none !important; }
  box-shadow: inset 0 0 0 1px rgba(172, 184, 216, 0.13) !important;
 }
 /* Mute non-active native hover repaints while scrolling for 120fps list scroll */
-:root:not([data-theme="light"]):not([data-astra-off="1"])[data-astra-sb-scrolling="1"] #app-shell-sidebar .sidebar-item:not(.sidebar-item .sidebar-item):not([aria-current="page"]):not([data-app-action-sidebar-thread-selected="true"]):not(:has(> [aria-current="page"])):not([data-state="open"]):not(:has([aria-haspopup="menu"][aria-expanded="true"])):hover {
+:root:not([data-theme="light"]):not([data-astra-off="1"]) #app-shell-sidebar[data-astra-sb-scrolling="1"] .sidebar-item:not(.sidebar-item .sidebar-item):not([aria-current="page"]):not([data-app-action-sidebar-thread-selected="true"]):not(:has(> [aria-current="page"])):not([data-state="open"]):not(:has([aria-haspopup="menu"][aria-expanded="true"])):hover {
  background-color: transparent !important;
  background-image: none !important;
  box-shadow: none !important;
@@ -1271,10 +1201,10 @@ html[data-astra-off="1"] .astra-meter { display: none !important; }
  backdrop-filter: var(--astra-pane-frost) !important;
 }
 
-/* Zero nested backdrop-filter on any descendant inside Right Split Pane */
-:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-glass="1"] *,
-:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-glass="1"] *::before,
-:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-glass="1"] *::after {
+/* Zero nested backdrop-filter inside Right Split Pane (targeted to blur utilities; zero global * scan) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-glass="1"] :is([class*="backdrop-blur"], [style*="backdrop-filter"], [data-composer-body]),
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-glass="1"] :is([class*="backdrop-blur"], [style*="backdrop-filter"], [data-composer-body])::before,
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-glass="1"] :is([class*="backdrop-blur"], [style*="backdrop-filter"], [data-composer-body])::after {
  -webkit-backdrop-filter: none !important;
  backdrop-filter: none !important;
 }
@@ -1294,7 +1224,7 @@ html[data-astra-off="1"] .astra-meter { display: none !important; }
  .background-uNUrfY[aria-hidden="true"],
  [data-thread-scroll-footer] [class*="background-"][aria-hidden="true"].pointer-events-none,
  .footer-A8ZvKV,
- *:has(> [data-thread-scroll-footer])
+ [data-astra-footer-wrap="1"]
 ) {
  background: transparent !important;
  background-color: transparent !important;
@@ -1307,8 +1237,8 @@ html[data-astra-off="1"] .astra-meter { display: none !important; }
  background-image: none !important;
  box-shadow: none !important;
 }
-:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-glass="1"] :is(.footer-A8ZvKV, *:has(> [data-thread-scroll-footer]))::before,
-:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-glass="1"] :is(.footer-A8ZvKV, *:has(> [data-thread-scroll-footer]))::after {
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-glass="1"] :is(.footer-A8ZvKV, [data-astra-footer-wrap="1"])::before,
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-glass="1"] :is(.footer-A8ZvKV, [data-astra-footer-wrap="1"])::after {
  content: none !important;
  display: none !important;
  background: none !important;
@@ -1499,6 +1429,7 @@ html:not([data-astra-off="1"]):is([data-astra-moving="1"], [data-astra-pane-anim
  backdrop-filter: none !important;
 }
 
+/* === ASTRA_TOGGLE_CSS_SPLIT === */
 /* ============================================================================
  * Top-Right Theme Toggle Pill & Lightweight Toast (Always Visible Across On/Off)
  * Matches Hakimi pill ergonomics in Codex Astra Obsidian & Moon-Silver palette

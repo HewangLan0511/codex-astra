@@ -77,7 +77,7 @@
   return limits([el.getAttribute('aria-label')||'',el.getAttribute('aria-description')||''].join(' '));
  }
  function refresh(){
-  if(!anchor?.isConnected||document.hidden){close();return}
+  if(document.documentElement.getAttribute('data-astra-off')==='1'||!anchor?.isConnected||document.hidden){close();return}
   for(const el of document.querySelectorAll(tipSelector)){
    if(el.closest('.thread-scroll-container,[data-turn-key],[role=menu],[role=dialog]'))continue;
    const area=el.getBoundingClientRect(),ar=anchor.getBoundingClientRect();
@@ -95,6 +95,7 @@
   const values=fromButton(anchor);if(values)draw(values);
  }
  function enter(e){
+  if(document.documentElement.getAttribute('data-astra-off')==='1'){if(anchor)close();return}
   const el=e.target.closest?.(q)||e.target.closest?.('button,[role=button]');
   if(!el||el===anchor||el.closest('.thread-scroll-container,[data-turn-key],.astra-meter'))return;
   const label=el.getAttribute('aria-label')||'';
