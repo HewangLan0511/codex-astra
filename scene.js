@@ -6,9 +6,10 @@
  const hostExcludeSel='[data-app-shell-focus-area="right-panel"],[data-app-shell-active-page="false"],[hidden],[inert],[aria-hidden="true"]';
  const titlePrimarySel='[data-app-shell-main-titlebar] [data-app-shell-header-toolbar],[data-app-shell-main-pane] [data-pane-header-placement],[data-app-shell-main-pane] [data-app-shell-header-toolbar],[data-app-shell-main-titlebar]';
  const titleFallbackSel='[data-pane-header-placement],[data-app-shell-header-toolbar]';
- const popoverSelector='[data-radix-popper-content-wrapper],.ModelPickerDropdownContent-BBm8p1,.MenuList-phbU3U:not([data-stacked]),.MenuList-pstN7s:not([data-stacked]),.MenuList-gjezMA,.MenuList-ZegexX,.MenuList-bO37Ku,.Popover-DoOisf,.Popover-L4KKPp,.Popover-z3JOpa,.popover-wOJgau';
+ const popBodyBaseSel='[class^="ModelPickerDropdownContent-"],[class*=" ModelPickerDropdownContent-"],[class^="MenuList-"]:not([data-stacked]),[class*=" MenuList-"]:not([data-stacked]),[class^="Popover-"]:not([role="tooltip"]):not([data-tooltip]),[class*=" Popover-"]:not([role="tooltip"]):not([data-tooltip]),[class^="popover-"]:not([role="tooltip"]):not([data-tooltip]),[class*=" popover-"]:not([role="tooltip"]):not([data-tooltip]),[class^="permissionPopover-"],[class*=" permissionPopover-"],[class^="suggestionMenu-"],[class*=" suggestionMenu-"],[class^="compactSuggestionMenu-"],[class*=" compactSuggestionMenu-"]';
+ const popoverSelector='[data-radix-popper-content-wrapper],'+popBodyBaseSel;
  const popperStopSelector='#root,#app,[data-app-shell-root],[data-app-shell-main-pane],[data-app-shell-focus-area],[data-app-navigation-rail],[data-astra-lp-clip],[data-astra-rp-clip],[data-astra-rp-glass],.astra-holder,[data-app-shell-titlebar],[data-app-shell-main-titlebar],main,aside,header,nav';
- const popperContentSelector=':is([role="menu"],[role="listbox"],[role="dialog"],[data-radix-menu-content],[data-radix-popover-content],[class*="shadow-(--shadow-dropdown-overlay)"],.ModelPickerDropdownContent-BBm8p1,.MenuList-phbU3U,.MenuList-pstN7s,.MenuList-gjezMA,.MenuList-ZegexX,.MenuList-bO37Ku,.Popover-DoOisf,.Popover-L4KKPp,.Popover-z3JOpa,.popover-wOJgau):not(.astra-meter):not([role="tooltip"]):not([data-tooltip]):not([data-stacked])';
+ const popperContentSelector=':is([role="menu"],[role="listbox"],[role="dialog"],[data-radix-menu-content],[data-radix-popover-content],[class*="shadow-(--shadow-dropdown-overlay)"],'+popBodyBaseSel+'):not(.astra-meter):not([role="tooltip"]):not([data-tooltip]):not([data-stacked])';
  const resizeHandleSel='.overlay-rWTixT,.group\\/panel-resizer,[role="separator"][aria-orientation="vertical"],[data-resize-handle],[aria-label*="Resize" i]';
  const AR=2532/1720;
  const ENABLE_KEY='astra_theme_enabled_v1';
@@ -398,7 +399,7 @@
   const prevBusy=busy;
   busy=true;
   try{
-   const keep=new Set(),keepBodies=new Set();
+   const keep=new Set(),rawBodies=new Set(),keepBodies=new Set();
    for(const el of document.querySelectorAll(popoverSelector)){
     if(!el.isConnected||el.classList.contains('astra-native-tip')||el.closest('[data-app-navigation-rail],.astra-native-tip'))continue;
     let bodyEl=el;
@@ -406,11 +407,8 @@
      bodyEl=el.querySelector(popperContentSelector);
      if(!bodyEl)continue;
     }
-    const exiting=!!(el.closest('[data-exiting],[data-exiting-active]')||bodyEl.getAttribute('data-state')==='closed');
-    if(!exiting){
-     keepBodies.add(bodyEl);
-     if(bodyEl.getAttribute('data-astra-pop-body')!=='1')bodyEl.setAttribute('data-astra-pop-body','1');
-    }
+    const exiting=!!(el.closest('[data-exiting],[data-exiting-active]')||bodyEl.getAttribute('data-state')==='closed'||bodyEl.hasAttribute('inert')||bodyEl.getAttribute('aria-hidden')==='true');
+    if(!exiting)rawBodies.add(bodyEl);
     let n=el.matches('[data-radix-popper-content-wrapper]')?el:el.parentElement;
     while(n&&n!==document.body&&n!==document.documentElement){
      if(n.matches(popperStopSelector))break;
@@ -419,6 +417,16 @@
       if(n.getAttribute('data-astra-popper-clear')!=='1')n.setAttribute('data-astra-popper-clear','1');
      }
      n=n.parentElement;
+    }
+   }
+   for(const bodyEl of rawBodies){
+    let nested=false;
+    for(let p=bodyEl.parentElement;p&&p!==document.body;p=p.parentElement){
+     if(rawBodies.has(p)){nested=true;break}
+    }
+    if(!nested){
+     keepBodies.add(bodyEl);
+     if(bodyEl.getAttribute('data-astra-pop-body')!=='1')bodyEl.setAttribute('data-astra-pop-body','1');
     }
    }
    for(const stale of document.querySelectorAll('[data-astra-popper-clear="1"]')){
@@ -1851,7 +1859,7 @@
  }
 
  const layoutAttrs=new Set(['data-app-shell-sidebar-open','data-app-shell-workspace-layout','data-app-shell-trailing-sidebar-visible','data-app-shell-right-panel-full-width','data-pane-header-placement','inert','aria-hidden']);
- const popperAttrs=new Set(['data-entering','data-exiting','data-exiting-active']);
+ const popperAttrs=new Set(['data-entering','data-exiting','data-exiting-active','data-state','hidden']);
  const scrollNoiseSel='[data-turn-key],[data-message-id],[data-user-message-bubble],.messages-scroll,.threadScroller-deqDIC,[data-codex-terminal],.ProseMirror,[contenteditable="true"]';
  function isScrollNoiseTarget(t){
   if(!(t instanceof Element))return false;
@@ -1954,7 +1962,7 @@
   if(themeEnabled){
    mo.observe(document.body,{
     childList:true,subtree:true,attributes:true,
-    attributeFilter:['data-app-shell-sidebar-open','data-app-shell-workspace-layout','data-app-shell-trailing-sidebar-visible','data-app-shell-right-panel-full-width','data-pane-header-placement','data-app-shell-active-page','data-theme','hidden','inert','aria-hidden','data-entering','data-exiting','data-exiting-active']
+    attributeFilter:['data-app-shell-sidebar-open','data-app-shell-workspace-layout','data-app-shell-trailing-sidebar-visible','data-app-shell-right-panel-full-width','data-pane-header-placement','data-app-shell-active-page','data-theme','hidden','inert','aria-hidden','data-entering','data-exiting','data-exiting-active','data-state']
    });
   }else{
    offMo.observe(document.body,{childList:true,subtree:false});
