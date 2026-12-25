@@ -6,7 +6,7 @@
  const hostExcludeSel='[data-app-shell-focus-area="right-panel"],[data-app-shell-active-page="false"],[hidden],[inert],[aria-hidden="true"]';
  const titlePrimarySel='[data-app-shell-main-titlebar] [data-app-shell-header-toolbar],[data-app-shell-main-pane] [data-pane-header-placement],[data-app-shell-main-pane] [data-app-shell-header-toolbar],[data-app-shell-main-titlebar]';
  const titleFallbackSel='[data-pane-header-placement],[data-app-shell-header-toolbar]';
- const popBodyBaseSel='[class^="ModelPickerDropdownContent-"],[class*=" ModelPickerDropdownContent-"],[class^="MenuList-"]:not([data-stacked]),[class*=" MenuList-"]:not([data-stacked]),[class^="Popover-"]:not([role="tooltip"]):not([data-tooltip]),[class*=" Popover-"]:not([role="tooltip"]):not([data-tooltip]),[class^="popover-"]:not([role="tooltip"]):not([data-tooltip]),[class*=" popover-"]:not([role="tooltip"]):not([data-tooltip]),[class^="permissionPopover-"],[class*=" permissionPopover-"],[class^="suggestionMenu-"],[class*=" suggestionMenu-"],[class^="compactSuggestionMenu-"],[class*=" compactSuggestionMenu-"]';
+ const popBodyBaseSel='[class^="ModelPickerDropdownContent-"],[class*=" ModelPickerDropdownContent-"],[class^="MenuList-"]:not([data-stacked]),[class*=" MenuList-"]:not([data-stacked]),[class^="Popover-"]:not([role="tooltip"]):not([data-tooltip]),[class*=" Popover-"]:not([role="tooltip"]):not([data-tooltip]),[class^="popover-"]:not([role="tooltip"]):not([data-tooltip]),[class*=" popover-"]:not([role="tooltip"]):not([data-tooltip]),[class^="permissionPopover-"],[class*=" permissionPopover-"],[class^="suggestionMenu-"],[class*=" suggestionMenu-"],[class^="compactSuggestionMenu-"],[class*=" compactSuggestionMenu-"],.settings-dialog';
  const popoverSelector='[data-radix-popper-content-wrapper],'+popBodyBaseSel;
  const popperStopSelector='#root,#app,[data-app-shell-root],[data-app-shell-main-pane],[data-app-shell-focus-area],[data-app-navigation-rail],[data-astra-lp-clip],[data-astra-rp-clip],[data-astra-rp-glass],.astra-holder,[data-app-shell-titlebar],[data-app-shell-main-titlebar],main,aside,header,nav';
  const popperContentSelector=':is([role="menu"],[role="listbox"],[role="dialog"],[data-radix-menu-content],[data-radix-popover-content],[class*="shadow-(--shadow-dropdown-overlay)"],'+popBodyBaseSel+'):not(.astra-meter):not([role="tooltip"]):not([data-tooltip]):not([data-stacked])';
@@ -1178,6 +1178,7 @@
    subPage.ob?.disconnect();
    subPage.wall?.remove();
    subPage.host?.removeAttribute('data-astra-sub-host');
+   subPage.host?.removeAttribute('data-astra-sub-kind');
    if(!mounted.size){
     const surf=subPage.host?.closest?.('main[data-app-shell-main-surface="default"]');
     surf?.removeAttribute('data-astra-surface-night');
@@ -1221,11 +1222,17 @@
   const target=findSubPageTarget(hasMainHost);
   if(!target){cleanupSubPage();return}
   const surf=target.host.closest('main[data-app-shell-main-surface="default"]');
+  const isSettings=!!target.host.querySelector('[data-settings-panel="true"]');
   if(subPage&&subPage.host===target.host&&subPage.wall.isConnected){
    busy=true;
    try{
     if(target.host.firstElementChild!==subPage.wall)target.host.prepend(subPage.wall);
     if(target.host.getAttribute('data-astra-sub-host')!=='1')target.host.setAttribute('data-astra-sub-host','1');
+    if(isSettings){
+     if(target.host.getAttribute('data-astra-sub-kind')!=='settings')target.host.setAttribute('data-astra-sub-kind','settings');
+    }else{
+     target.host.removeAttribute('data-astra-sub-kind');
+    }
     if(surf&&surf.getAttribute('data-astra-surface-night')!=='1')surf.setAttribute('data-astra-surface-night','1');
    }finally{busy=false}
    placeSubPageFast();
@@ -1237,6 +1244,7 @@
    for(const old of target.host.querySelectorAll(':scope > .astra-sub-wall'))old.remove();
    const {wall,sky}=buildSubWall();
    target.host.setAttribute('data-astra-sub-host','1');
+   if(isSettings)target.host.setAttribute('data-astra-sub-kind','settings');
    if(surf)surf.setAttribute('data-astra-surface-night','1');
    target.host.prepend(wall);
    const ob=new ResizeObserver(()=>{

@@ -1126,8 +1126,9 @@ html[data-astra-off="1"] .astra-meter { display: none !important; }
 
 /* ============================================================================
  * Secondary Utility Pages (Plugins / Skills / Spaces / Code Review / More / Settings)
- * Viewport-locked GPU pure starfield + calm obsidian reading scrim (0 dragon girl, 0 backdrop-filter)
- * Seamlessly extends Left Sidebar starlight across dense management pages without obscuring content
+ * Viewport-locked GPU pure starfield + airy obsidian reading scrim (0 dragon girl)
+ * Settings Panel: seamless starfield + Obsidian glass group cards (0 per-card blur, 120fps)
+ *                 + ::before 5-layer hardware frost on sticky bars & dialogs
  * ============================================================================ */
 .astra-sub-wall { display: none !important; }
 :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] {
@@ -1136,8 +1137,8 @@ html[data-astra-off="1"] .astra-meter { display: none !important; }
  --color-background-secondary-soft: rgba(16, 18, 28, 0.72);
  --color-background-secondary-soft-hover: rgba(24, 28, 42, 0.80);
  --color-background-secondary-ghost-hover: rgba(188, 198, 232, 0.075);
- --color-border-subtle: rgba(150, 160, 183, 0.14);
- --color-border-default: rgba(150, 160, 183, 0.22);
+ --color-border-subtle: rgba(154, 166, 198, 0.14);
+ --color-border-default: rgba(154, 166, 198, 0.22);
 }
 :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] > .astra-sub-wall {
  display: block !important;
@@ -1158,13 +1159,130 @@ html[data-astra-off="1"] .astra-meter { display: none !important; }
   radial-gradient(ellipse 68% 52% at 58% 14%, rgba(44, 54, 92, 0.16) 0%, transparent 72%),
   linear-gradient(180deg, rgba(10, 11, 18, 0.72) 0%, rgba(11, 12, 19, 0.78) 52%, rgba(9, 10, 16, 0.84) 100%);
 }
-/* Clear full-pane native gray .bg-surface wrappers at any depth (Code Review / More / Settings) while preserving dialogs/menus */
-:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-app-shell-focus-area="main"] .bg-surface:not(.sticky):not([class*="sticky"]):not([role="dialog"]):not([role="menu"]):not([role="listbox"]) {
+/* Airy translucent starfield scrim dedicated to Settings (0.40 -> 0.46 -> 0.54 + soft astral glow) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"][data-astra-sub-kind="settings"] > .astra-sub-wall > .astra-sub-scrim {
+ background:
+  radial-gradient(ellipse 66% 46% at 64% 10%, rgba(78, 98, 162, 0.16) 0%, transparent 72%),
+  radial-gradient(ellipse 46% 38% at 22% 84%, rgba(58, 72, 132, 0.12) 0%, transparent 70%),
+  linear-gradient(180deg, rgba(10, 11, 18, 0.40) 0%, rgba(11, 12, 19, 0.46) 52%, rgba(9, 10, 16, 0.54) 100%);
+}
+/* Clear Backdrop-Root isolate on [data-settings-panel] so sticky header ::before samples .astra-sub-wall */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-settings-panel="true"] {
+ isolation: auto !important;
+ background-color: transparent !important;
+ --color-surface-secondary: rgba(12, 14, 22, 0.56);
+ --color-background-surface: transparent;
+ --color-border-subtle: rgba(166, 178, 212, 0.065);
+ --color-border-default: rgba(166, 178, 212, 0.12);
+}
+/* Clear full-pane native gray .bg-surface and electron:bg-surface wrappers while preserving dialogs/menus/sticky */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-app-shell-focus-area="main"] :is(.bg-surface, [class*="electron:bg-surface"]):not(.sticky):not([class*="sticky"]):not([role="dialog"]):not([role="menu"]):not([role="listbox"]) {
  background-color: transparent !important;
  background-image: none !important;
 }
-/* Frosted obsidian sticky header on secondary pages (Plugins / Skills / Spaces: [data-sticky="true"]::before) */
-:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-app-shell-focus-area="main"] :is(.sticky, [class*="sticky"], header):is(.bg-surface, [class*="bg-surface"]),
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-settings-panel="true"] > div[class*="bg-surface"] {
+ border-top-left-radius: 0 !important;
+ box-shadow: none !important;
+}
+
+/* Settings Group Cards: Airy Obsidian Charcoal floating pad (soft rim, generous breathing room, 0 per-card blur = 120fps) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-settings-panel="true"] .group\/settings div[class*="[&>*:not(:last-child)]:after:"] {
+ position: relative;
+ border-radius: 18px !important;
+ background-color: rgba(12, 14, 22, 0.56) !important;
+ background-image: linear-gradient(180deg, rgba(226, 232, 248, 0.042) 0%, rgba(16, 18, 28, 0.008) 38%, rgba(8, 10, 16, 0.03) 100%) !important;
+ box-shadow:
+  inset 0 1px 0 rgba(236, 240, 255, 0.075),
+  inset 0 0 0 0.5px rgba(166, 178, 212, 0.09),
+  0 16px 36px -22px rgba(4, 5, 10, 0.68) !important;
+ overflow: hidden;
+ padding: 6px 10px;
+}
+/* Soften row dividers inside Settings cards so they never look like dense grid lines */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-settings-panel="true"] .group\/settings div[class*="[&>*:not(:last-child)]:after:"] > :not(:last-child)::after {
+ opacity: 0.48 !important;
+ left: 16px !important;
+ right: 16px !important;
+}
+/* Harmonize native rounded-2xl cards (e.g. Usage Plan Limits / Mini-UI preview tiles) without double-wrapping */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-settings-panel="true"] .group\/settings [class*="rounded-2xl"][class*="ring-1"] {
+ background-color: rgba(12, 14, 22, 0.58) !important;
+ background-image: linear-gradient(180deg, rgba(226, 232, 248, 0.045) 0%, rgba(16, 18, 28, 0.008) 42%, rgba(8, 10, 16, 0.03) 100%) !important;
+ box-shadow:
+  inset 0 1px 0 rgba(236, 240, 255, 0.08),
+  inset 0 0 0 0.5px rgba(166, 178, 212, 0.10),
+  0 16px 36px -22px rgba(4, 5, 10, 0.68) !important;
+}
+/* Subtle row hover sheen inside Settings cards */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-settings-panel="true"] [class*="@container/settings-row"] {
+ border-radius: 12px;
+ transition: background-color 140ms ease;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-settings-panel="true"] [class*="@container/settings-row"]:hover {
+ background-color: rgba(198, 210, 244, 0.04);
+}
+
+/* Settings Controls: Inputs, Textareas, Segmented Controls, Tabs, Keycaps, Progress Bars, Switches */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-settings-panel="true"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), textarea):not([class*="bg-transparent"]) {
+ background-color: rgba(10, 12, 20, 0.58) !important;
+ border-color: rgba(166, 178, 212, 0.13) !important;
+ box-shadow: inset 0 1px 2px rgba(4, 5, 10, 0.38) !important;
+ border-radius: 12px;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-settings-panel="true"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), textarea):focus {
+ border-color: rgba(182, 196, 236, 0.36) !important;
+ box-shadow: inset 0 1px 2px rgba(4, 5, 10, 0.38), 0 0 0 2px rgba(146, 168, 228, 0.14) !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-settings-panel="true"] :is([role="tablist"], [role="group"][class*="bg-surface-secondary"]) {
+ background-color: rgba(10, 12, 20, 0.54) !important;
+ box-shadow: inset 0 0 0 0.5px rgba(166, 178, 212, 0.12) !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-settings-panel="true"] kbd {
+ background-color: rgba(196, 208, 242, 0.08) !important;
+ border: 0.5px solid rgba(166, 178, 212, 0.16) !important;
+ box-shadow: inset 0 1px 0 rgba(238, 242, 255, 0.10) !important;
+ color: rgba(236, 240, 252, 0.88) !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-settings-panel="true"] [role="switch"][aria-checked="false"] {
+ background-color: rgba(166, 178, 212, 0.20) !important;
+ box-shadow: inset 0 0 0 0.5px rgba(178, 190, 224, 0.14) !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-settings-panel="true"] [role="img"][class*="rounded-lg"][class*="bg-border"] {
+ background-color: rgba(166, 178, 212, 0.12) !important;
+ box-shadow: inset 0 1px 2px rgba(4, 5, 10, 0.40) !important;
+}
+
+/* Frosted obsidian sticky header on secondary pages (5-layer L2 frost strictly on ::before; frameless mist on Settings to avoid box-in-box clutter) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-app-shell-focus-area="main"] :is(.sticky, [class*="sticky"], header):is(.bg-surface, [class*="bg-surface"]) {
+ position: sticky;
+ z-index: 30;
+ background-color: rgba(10, 11, 18, 0.52) !important;
+ background-image: linear-gradient(180deg, rgba(232, 236, 248, 0.05) 0%, rgba(16, 18, 28, 0.01) 50%, rgba(8, 9, 14, 0.03) 100%) !important;
+ -webkit-backdrop-filter: none !important;
+ backdrop-filter: none !important;
+ box-shadow:
+  inset 0 1px 0 rgba(236, 240, 255, 0.07),
+  inset 0 -1px 0 rgba(166, 178, 212, 0.09),
+  0 12px 28px -20px rgba(4, 5, 10, 0.58) !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-settings-panel="true"] :is(.sticky, [class*="sticky"]):is(.bg-surface, [class*="bg-surface"]) {
+ border-radius: 16px !important;
+ padding: 10px 14px !important;
+ margin-bottom: 8px;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-app-shell-focus-area="main"] :is(.sticky, [class*="sticky"], header):is(.bg-surface, [class*="bg-surface"])::before {
+ content: "" !important;
+ position: absolute !important;
+ inset: 0 !important;
+ z-index: -1 !important;
+ border-radius: inherit !important;
+ pointer-events: none !important;
+ -webkit-backdrop-filter: blur(14px) saturate(1.18) brightness(1.01) contrast(1.02) !important;
+ backdrop-filter: blur(14px) saturate(1.18) brightness(1.01) contrast(1.02) !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-settings-panel="true"] :is(.sticky, [class*="sticky"]):is(.bg-surface, [class*="bg-surface"])::after {
+ display: none !important;
+}
 :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-app-shell-inline-page-header="true"] [data-sticky="true"]::before {
  background-color: rgba(10, 11, 18, 0.56) !important;
  background-image: linear-gradient(180deg, rgba(10, 11, 18, 0.72) 0%, rgba(10, 11, 18, 0.36) 100%) !important;
@@ -1176,34 +1294,45 @@ html[data-astra-off="1"] .astra-meter { display: none !important; }
 :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-app-shell-fade="true"] {
  color: rgba(10, 11, 18, 0.94) !important;
 }
-/* Harmonize search pills & active filter tabs on secondary pages with cool moon-silver hairline */
-:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] :is(div, label):has(> input[type="search"], > input[placeholder*="搜索"], > [role="searchbox"]) {
- background-color: rgba(12, 14, 22, 0.72) !important;
- border-color: rgba(158, 168, 198, 0.22) !important;
- box-shadow: inset 0 1px 0 rgba(232, 236, 246, 0.08), 0 6px 18px -10px rgba(4, 4, 8, 0.60);
+/* Harmonize search pills & active filter tabs on secondary pages with soft moon-silver hairline (zero :has()) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [class*="bg-page-search"] {
+ background-color: rgba(10, 12, 20, 0.54) !important;
+ border-color: rgba(166, 178, 212, 0.14) !important;
+ box-shadow: inset 0 1px 0 rgba(232, 236, 246, 0.05) !important;
 }
 :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] :is([role="tab"][aria-selected="true"], [role="tablist"] button[aria-selected="true"], button[aria-pressed="true"]):not([class*="bg-primary"]) {
  background-color: rgba(168, 180, 218, 0.14) !important;
- box-shadow: inset 0 1px 0 rgba(236, 240, 255, 0.14), inset 0 0 0 1px rgba(178, 190, 224, 0.24) !important;
+ box-shadow: inset 0 1px 0 rgba(236, 240, 255, 0.12), inset 0 0 0 0.5px rgba(178, 190, 224, 0.18) !important;
 }
-/* Sleek moon-silver scrollbar on secondary pages */
-:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] * {
- scrollbar-width: thin;
- scrollbar-color: rgba(166, 176, 208, 0.22) transparent;
+/* Sleek 5px moon-silver arrowless scrollbar on secondary & settings pages (use ::-webkit-scrollbar without scrollbar-width conflict) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] *,
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-settings-panel="true"] .overflow-y-auto {
+ scrollbar-width: auto !important;
 }
-:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] *::-webkit-scrollbar {
- width: 6px;
- height: 6px;
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] *::-webkit-scrollbar,
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-settings-panel="true"] .overflow-y-auto::-webkit-scrollbar {
+ width: 5px !important;
+ height: 5px !important;
 }
-:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] *::-webkit-scrollbar-track {
- background: transparent;
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] *::-webkit-scrollbar-track,
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] *::-webkit-scrollbar-corner,
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-settings-panel="true"] .overflow-y-auto::-webkit-scrollbar-track {
+ background: transparent !important;
 }
-:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] *::-webkit-scrollbar-thumb {
- background: rgba(166, 176, 208, 0.22);
- border-radius: 999px;
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] *::-webkit-scrollbar-button,
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-settings-panel="true"] .overflow-y-auto::-webkit-scrollbar-button {
+ display: none !important;
+ width: 0 !important;
+ height: 0 !important;
 }
-:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] *::-webkit-scrollbar-thumb:hover {
- background: rgba(166, 176, 208, 0.38);
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] *::-webkit-scrollbar-thumb,
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-settings-panel="true"] .overflow-y-auto::-webkit-scrollbar-thumb {
+ background: rgba(174, 186, 218, 0.24) !important;
+ border-radius: 999px !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] *::-webkit-scrollbar-thumb:hover,
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-settings-panel="true"] .overflow-y-auto::-webkit-scrollbar-thumb:hover {
+ background: rgba(196, 208, 238, 0.42) !important;
 }
 
 /* ============================================================================
@@ -1481,7 +1610,7 @@ html[data-astra-off="1"] .astra-meter { display: none !important; }
  :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-holder [data-composer-surface-variant]:not([data-composer-surface-variant="inline"]) [data-composer-body]::before,
  :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-clip="1"] > [data-astra-rp-glass="1"]::before,
  :root:not([data-theme="light"]):not([data-astra-off="1"]) .astra-rp-head-wall > .astra-rp-head-glass,
- :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-app-shell-focus-area="main"] :is(.sticky, [class*="sticky"], header):is(.bg-surface, [class*="bg-surface"]),
+ :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-app-shell-focus-area="main"] :is(.sticky, [class*="sticky"], header):is(.bg-surface, [class*="bg-surface"])::before,
  :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-app-shell-inline-page-header="true"] [data-sticky="true"]::before,
  :root:not([data-theme="light"]):not([data-astra-off="1"]) :is([data-astra-pop-body="1"], [class^="ModelPickerDropdownContent-"], [class*=" ModelPickerDropdownContent-"], [class^="MenuList-"]:not([data-stacked]), [class*=" MenuList-"]:not([data-stacked]), [class^="Popover-"]:not([role="tooltip"]):not([data-tooltip]), [class*=" Popover-"]:not([role="tooltip"]):not([data-tooltip]), [class^="popover-"]:not([role="tooltip"]):not([data-tooltip]), [class*=" popover-"]:not([role="tooltip"]):not([data-tooltip]), [class^="permissionPopover-"], [class*=" permissionPopover-"], [class^="suggestionMenu-"], [class*=" suggestionMenu-"], [class^="compactSuggestionMenu-"], [class*=" compactSuggestionMenu-"], [data-radix-popper-content-wrapper] > :is([role="menu"], [role="listbox"], [role="dialog"], [data-radix-menu-content], [data-radix-popover-content], [class*="shadow-(--shadow-dropdown-overlay)"]):not(.astra-meter):not([role="tooltip"]):not([data-tooltip]):not([data-stacked]))::before,
  html:not([data-astra-off="1"]) .astra-meter::before {
@@ -1505,7 +1634,7 @@ html:not([data-astra-off="1"])[data-glass-fallback="1"] .astra-meter {
 :root:not([data-theme="light"]):not([data-astra-off="1"])[data-glass-fallback="1"] [data-app-shell-main-pane] .astra-holder [data-composer-surface-variant]:not([data-composer-surface-variant="inline"]) [data-composer-body]::before,
 :root:not([data-theme="light"]):not([data-astra-off="1"])[data-glass-fallback="1"] [data-astra-rp-clip="1"] > [data-astra-rp-glass="1"]::before,
 :root:not([data-theme="light"]):not([data-astra-off="1"])[data-glass-fallback="1"] .astra-rp-head-wall > .astra-rp-head-glass,
-:root:not([data-theme="light"]):not([data-astra-off="1"])[data-glass-fallback="1"] [data-astra-sub-host="1"] [data-app-shell-focus-area="main"] :is(.sticky, [class*="sticky"], header):is(.bg-surface, [class*="bg-surface"]),
+:root:not([data-theme="light"]):not([data-astra-off="1"])[data-glass-fallback="1"] [data-astra-sub-host="1"] [data-app-shell-focus-area="main"] :is(.sticky, [class*="sticky"], header):is(.bg-surface, [class*="bg-surface"])::before,
 :root:not([data-theme="light"]):not([data-astra-off="1"])[data-glass-fallback="1"] [data-astra-sub-host="1"] [data-app-shell-inline-page-header="true"] [data-sticky="true"]::before,
 :root:not([data-theme="light"]):not([data-astra-off="1"])[data-glass-fallback="1"] :is([data-astra-pop-body="1"], [class^="ModelPickerDropdownContent-"], [class*=" ModelPickerDropdownContent-"], [class^="MenuList-"]:not([data-stacked]), [class*=" MenuList-"]:not([data-stacked]), [class^="Popover-"]:not([role="tooltip"]):not([data-tooltip]), [class*=" Popover-"]:not([role="tooltip"]):not([data-tooltip]), [class^="popover-"]:not([role="tooltip"]):not([data-tooltip]), [class*=" popover-"]:not([role="tooltip"]):not([data-tooltip]), [class^="permissionPopover-"], [class*=" permissionPopover-"], [class^="suggestionMenu-"], [class*=" suggestionMenu-"], [class^="compactSuggestionMenu-"], [class*=" compactSuggestionMenu-"], [data-radix-popper-content-wrapper] > :is([role="menu"], [role="listbox"], [role="dialog"], [data-radix-menu-content], [data-radix-popover-content], [class*="shadow-(--shadow-dropdown-overlay)"]):not(.astra-meter):not([role="tooltip"]):not([data-tooltip]):not([data-stacked]))::before,
 html:not([data-astra-off="1"])[data-glass-fallback="1"] .astra-meter::before {
@@ -1528,7 +1657,7 @@ html:not([data-astra-off="1"]):is([data-astra-moving="1"], [data-astra-pane-anim
 }
 :root:not([data-theme="light"]):not([data-astra-off="1"]):is([data-astra-moving="1"], [data-astra-pane-anim="1"]) [data-astra-rp-clip="1"] > [data-astra-rp-glass="1"]::before,
 :root:not([data-theme="light"]):not([data-astra-off="1"]):is([data-astra-moving="1"], [data-astra-pane-anim="1"]) .astra-rp-head-wall > .astra-rp-head-glass,
-:root:not([data-theme="light"]):not([data-astra-off="1"]):is([data-astra-moving="1"], [data-astra-pane-anim="1"]) [data-astra-sub-host="1"] [data-app-shell-focus-area="main"] :is(.sticky, [class*="sticky"], header):is(.bg-surface, [class*="bg-surface"]),
+:root:not([data-theme="light"]):not([data-astra-off="1"]):is([data-astra-moving="1"], [data-astra-pane-anim="1"]) [data-astra-sub-host="1"] [data-app-shell-focus-area="main"] :is(.sticky, [class*="sticky"], header):is(.bg-surface, [class*="bg-surface"])::before,
 :root:not([data-theme="light"]):not([data-astra-off="1"]):is([data-astra-moving="1"], [data-astra-pane-anim="1"]) [data-astra-sub-host="1"] [data-app-shell-inline-page-header="true"] [data-sticky="true"]::before,
 :root:not([data-theme="light"]):not([data-astra-off="1"]):is([data-astra-moving="1"], [data-astra-pane-anim="1"]) :is([data-astra-pop-body="1"], [class^="ModelPickerDropdownContent-"], [class*=" ModelPickerDropdownContent-"], [class^="MenuList-"]:not([data-stacked]), [class*=" MenuList-"]:not([data-stacked]), [class^="Popover-"]:not([role="tooltip"]):not([data-tooltip]), [class*=" Popover-"]:not([role="tooltip"]):not([data-tooltip]), [class^="popover-"]:not([role="tooltip"]):not([data-tooltip]), [class*=" popover-"]:not([role="tooltip"]):not([data-tooltip]), [class^="permissionPopover-"], [class*=" permissionPopover-"], [class^="suggestionMenu-"], [class*=" suggestionMenu-"], [class^="compactSuggestionMenu-"], [class*=" compactSuggestionMenu-"], [data-radix-popper-content-wrapper] > :is([role="menu"], [role="listbox"], [role="dialog"], [data-radix-menu-content], [data-radix-popover-content], [class*="shadow-(--shadow-dropdown-overlay)"]):not(.astra-meter):not([role="tooltip"]):not([data-tooltip]):not([data-stacked]))::before,
 html:not([data-astra-off="1"]):is([data-astra-moving="1"], [data-astra-pane-anim="1"]) .astra-meter::before {
