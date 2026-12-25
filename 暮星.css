@@ -140,6 +140,11 @@
  transition: none !important;
 }
 
+/* Preserve native rounded corners across Codex New Chat, Dot & ChatGPT (CSS vars pierce intermediate wrappers; leave JoinedBody intact) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-holder [data-composer-surface-variant]:not([data-composer-surface-variant="inline"]):not(.reply-chain-focus-panel *) :is([data-composer-body], [data-composer-body]:hover, [data-composer-body]:focus-within):not([class*="JoinedBody-"]) {
+ border-radius: var(--composer-surface-border-radius, var(--composer-border-radius, 22px)) !important;
+}
+
 /* Sole frost carrier on ::before (no descendants => never traps fixed popups / menus) */
 :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-holder [data-composer-surface-variant]:not([data-composer-surface-variant="inline"]):not(.reply-chain-focus-panel *) [data-composer-body]::before {
  content: "" !important;
@@ -1411,6 +1416,7 @@ html[data-astra-off="1"] .astra-meter { display: none !important; }
  box-shadow: none !important;
 }
 :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-glass="1"] [data-composer-surface-variant]:not([data-composer-surface-variant="inline"]) :is([data-composer-body], [data-composer-body]:hover, [data-composer-body]:focus-within) {
+ border-radius: var(--composer-surface-border-radius, var(--composer-border-radius, 20px)) !important;
  background-color: rgba(12, 13, 19, 0.74) !important;
  background-image: linear-gradient(180deg, rgba(226, 230, 242, 0.06), rgba(150, 160, 183, 0.01)) !important;
  border: 1px solid rgba(150, 160, 183, 0.22) !important;
