@@ -287,7 +287,7 @@ function launch(exe,args,allowed,log,check){
       const tBtn=document.getElementById('astra-theme-toggle');
       const btnState=tBtn?'就绪('+fmtRect(tBtn)+',state='+(tBtn.dataset.state||'-')+(tBtn.hasAttribute('data-compact')?',compact':'')+(tBtn.hasAttribute('data-hidden')?',hidden':'')+')':'未挂载';
       if(document.documentElement.getAttribute('data-astra-off')==='1')return '已处于原版模式 / 切换按钮 '+btnState;
-      const el=Array.from(document.querySelectorAll('[data-app-shell-main-pane] .thread-scroll-container[data-mcp-app-scroll-host="true"],[data-app-shell-main-pane] [role="main"][class*="[container-name:home-main-content]"],[data-app-shell-main-pane] main.thread-pane:has(.messaging-root:not(.dot-call-transcript-panel):not([data-floating]) .messages-scroll[data-role="messages-scroll"])')).find(e=>e.offsetWidth&&e.offsetHeight&&!e.closest('[data-app-shell-focus-area="right-panel"],[data-app-shell-active-page="false"],[hidden],[inert],[aria-hidden="true"]'));
+      const el=Array.from(document.querySelectorAll('[data-app-shell-main-pane] .thread-scroll-container[data-mcp-app-scroll-host="true"],[data-app-shell-main-pane] [role="main"][class*="[container-name:home-main-content]"],[data-app-shell-main-pane] main.thread-pane:has(.messaging-root:not(.dot-call-transcript-panel):not([data-floating]) .messages-scroll[data-role="messages-scroll"])')).find(e=>e.offsetWidth&&e.offsetHeight&&!e.closest('[data-app-shell-focus-area="right-panel"],[data-app-shell-active-page="false"],[hidden],[inert],[aria-hidden="true"]:not([data-aria-hidden="true"])'));
       if(!el){
         const subWall=document.querySelector('[data-astra-sub-host="1"] > .astra-sub-wall');
         if(subWall)return '二级页纯星夜已匹配 / 切换按钮 '+btnState;
