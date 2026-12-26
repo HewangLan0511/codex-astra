@@ -272,7 +272,7 @@ function launch(exe,args,allowed,log,check){
      await t.call('CSS.setStyleSheetText',{styleSheetId:t.themeStyleSheetId,text:enabled?themeCss:''});
      await t.call('Runtime.evaluate',{expression:`(()=>{const p=window[Symbol.for('astra.css.payload.v1')];if(p)p.mode='cdp'})()`,returnByValue:true});
     }
-    log('暮星 v9.7.0 · 极速滚动零残留版（CSS '+Math.round(themeCss.length/1024)+'KB+'+Math.round(toggleCss.length/1024)+'KB / '+styleMode.toUpperCase()+' / 按需GPU位图GC释放 / 零滚动重排）已送达');
+    log('暮星 v9.7.1 · 全场景黑曜毛玻璃零残留版（CSS '+Math.round(themeCss.length/1024)+'KB+'+Math.round(toggleCss.length/1024)+'KB / '+styleMode.toUpperCase()+' / 按需GPU位图GC释放 / 零滚动重排）已送达');
     delivered=true;
     try{
      const result=await t.call('Runtime.evaluate',{expression:scene,returnByValue:true});
