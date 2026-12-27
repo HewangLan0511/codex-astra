@@ -72,7 +72,7 @@
  will-change: auto !important;
 }
 /* Keep [container-name:home-main-content] and @container/* container-type intact while clearing contain on all other ancestors */
-:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] [data-astra-glass-clear="1"]:not([class*="[container-name:home-main-content]"]):not([class*="@container/"]) {
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] [data-astra-glass-clear="1"]:not([class*="[container-name:home-main-content]"]):not(.\@container):not([class*="@container/"]) {
  contain: none !important;
 }
 
@@ -87,7 +87,8 @@
 
 /* Main composer outer wrapper: transparent & non-isolating so ::before frost samples the starry backdrop cleanly */
 :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .thread-scroll-container[data-mcp-app-scroll-host="true"] [data-composer-surface-variant],
-:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-holder [data-composer-surface-variant]:not(.reply-chain-focus-panel *) {
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-holder [data-composer-surface-variant]:not(.reply-chain-focus-panel *),
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-float-composer="1"] {
  --composer-layout-surface-background: transparent;
  --composer-layout-surface-fill: transparent;
  --composer-layout-surface-backdrop-filter: none;
@@ -105,6 +106,22 @@
  isolation: auto !important;
 }
 
+/* Backdrop-Root sanitizer for floating/image-viewer composers & composer-top banners (never touches transform or @container) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-float-glass-clear="1"] {
+ -webkit-backdrop-filter: none !important;
+ backdrop-filter: none !important;
+ filter: none !important;
+ -webkit-mask-image: none !important;
+ mask-image: none !important;
+ clip-path: none !important;
+ isolation: auto !important;
+ mix-blend-mode: normal !important;
+ will-change: auto !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-float-glass-clear="1"]:not([class*="[container-name:home-main-content]"]):not(.\@container):not([class*="@container/"]):not([class^="container-"]):not([class*=" container-"]) {
+ contain: none !important;
+}
+
 /* Main composer ancestor Backdrop-Root sanitizer (incl. .thread-composer-column & ClippedBody will-change:opacity) */
 :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-holder :is(.footer-A8ZvKV, [data-thread-scroll-footer], .thread-composer-column, [data-thread-composer-backdrop]) {
  -webkit-backdrop-filter: none !important;
@@ -119,8 +136,11 @@
  contain: none !important;
 }
 
-/* Main composer rounded body: permanently locked 5-layer L2 Frosted Glass (identical across default / :hover / :focus-within) */
-:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-holder [data-composer-surface-variant]:not([data-composer-surface-variant="inline"]):not(.reply-chain-focus-panel *) :is([data-composer-body], [data-composer-body]:hover, [data-composer-body]:focus-within) {
+/* Main & floating/image-viewer composer rounded body: permanently locked 5-layer L2 Frosted Glass */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) :is(
+ [data-app-shell-main-pane] .astra-holder [data-composer-surface-variant]:not([data-composer-surface-variant="inline"]):not(.reply-chain-focus-panel *),
+ [data-astra-float-composer="1"]
+) :is([data-composer-body], [data-composer-body]:hover, [data-composer-body]:focus-within) {
  position: relative !important;
  z-index: 2 !important;
  background-color: var(--astra-glass-fill) !important;
@@ -142,15 +162,38 @@
  transition: none !important;
 }
 
-/* Preserve native rounded corners across Codex, New Chat, Dot & ChatGPT
+/* Preserve native rounded corners across Codex, New Chat, Dot, ChatGPT & Image Viewer
  * Note: NEVER read --composer-surface-border-radius here — Codex registers it via
  * @property { inherits: false; initial-value: 0 }, which evaluates to 0px on descendants! */
-:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-holder [data-composer-surface-variant]:not([data-composer-surface-variant="inline"]):not(.reply-chain-focus-panel *) :is([data-composer-body], [data-composer-body]:hover, [data-composer-body]:focus-within):not([class*="JoinedBody-"]) {
+:root:not([data-theme="light"]):not([data-astra-off="1"]) :is(
+ [data-app-shell-main-pane] .astra-holder [data-composer-surface-variant]:not([data-composer-surface-variant="inline"]):not(.reply-chain-focus-panel *),
+ [data-astra-float-composer="1"]
+) :is([data-composer-body], [data-composer-body]:hover, [data-composer-body]:focus-within) {
  border-radius: var(--composer-border-radius, var(--composer-radius, 22px)) !important;
+}
+/* JoinedBody (docked against [data-composer-utility-rail] on New Chat): keep outer corners rounded (never 4 sharp 90deg corners) */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-holder [data-composer-surface-variant]:has([data-composer-rail-placement="above"] [data-composer-utility-rail]) :is([data-composer-body][class*="JoinedBody-"], [data-composer-body][class*="JoinedBody-"]:hover, [data-composer-body][class*="JoinedBody-"]:focus-within) {
+ border-radius: 0 0 var(--composer-border-radius, var(--composer-radius, 22px)) var(--composer-border-radius, var(--composer-radius, 22px)) !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-holder [data-composer-surface-variant]:has([data-composer-rail-placement="below"] [data-composer-utility-rail]) :is([data-composer-body][class*="JoinedBody-"], [data-composer-body][class*="JoinedBody-"]:hover, [data-composer-body][class*="JoinedBody-"]:focus-within) {
+ border-radius: var(--composer-border-radius, var(--composer-radius, 22px)) var(--composer-border-radius, var(--composer-radius, 22px)) 0 0 !important;
+}
+@media (width >= 40rem) {
+ :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-holder [data-composer-surface-variant]:has([data-composer-rail-placement="responsive"] [data-composer-utility-rail]) :is([data-composer-body][class*="JoinedBody-"], [data-composer-body][class*="JoinedBody-"]:hover, [data-composer-body][class*="JoinedBody-"]:focus-within) {
+  border-radius: var(--composer-border-radius, var(--composer-radius, 22px)) var(--composer-border-radius, var(--composer-radius, 22px)) 0 0 !important;
+ }
+}
+@media (width < 40rem) {
+ :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-holder [data-composer-surface-variant]:has([data-composer-rail-placement="responsive"] [data-composer-utility-rail]) :is([data-composer-body][class*="JoinedBody-"], [data-composer-body][class*="JoinedBody-"]:hover, [data-composer-body][class*="JoinedBody-"]:focus-within) {
+  border-radius: 0 0 var(--composer-border-radius, var(--composer-radius, 22px)) var(--composer-border-radius, var(--composer-radius, 22px)) !important;
+ }
 }
 
 /* Sole frost carrier on ::before (no descendants => never traps fixed popups / menus) */
-:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-holder [data-composer-surface-variant]:not([data-composer-surface-variant="inline"]):not(.reply-chain-focus-panel *) [data-composer-body]::before {
+:root:not([data-theme="light"]):not([data-astra-off="1"]) :is(
+ [data-app-shell-main-pane] .astra-holder [data-composer-surface-variant]:not([data-composer-surface-variant="inline"]):not(.reply-chain-focus-panel *),
+ [data-astra-float-composer="1"]
+) [data-composer-body]::before {
  content: "" !important;
  position: absolute !important;
  inset: 0 !important;
@@ -165,8 +208,81 @@
 }
 
 /* Keep inner editor/form transparent so the 5-layer glass shines through evenly */
-:root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-holder [data-composer-body] :is(form, textarea, [contenteditable="true"], [role="textbox"]) {
+:root:not([data-theme="light"]):not([data-astra-off="1"]) :is([data-app-shell-main-pane] .astra-holder, [data-astra-float-composer="1"]) [data-composer-body] :is(form, textarea, [contenteditable="true"], [role="textbox"]) {
  background: transparent !important;
+ background-color: transparent !important;
+ background-image: none !important;
+}
+
+/* Status / Rate-Limit / Recovery notification banners across Thread, New Chat & Image Viewer
+ * Covers all Codex banner siblings:
+ *   1) Beacon:            container-* > aside[role="status"].surface-*
+ *   2) Recovery regular:  aside[role="status"].banner-*
+ *   3) Recovery compact:  aside[role="status"].catalog-*
+ *   4) Generic card:      aside[role="status"][class*="rounded-"] (excludes flat border-b & composerContext)
+ * Strictly excludes nested/scroll/right-pane contexts to keep <= 1 glass layer & 120fps */
+:root:not([data-theme="light"]):not([data-astra-off="1"]) :is(
+ [data-astra-composer-banner="1"],
+ :is([class^="container-"], [class*=" container-"]) > aside[role="status"]:is([class^="surface-"], [class*=" surface-"]),
+ aside[role="status"]:is([class^="banner-"], [class*=" banner-"], [class^="catalog-"], [class*=" catalog-"]),
+ aside[role="status"][class*="rounded-"]:not([class*="composerContext-"]):not([class*="border-b"])
+):not([data-composer-body] *):not([data-astra-rp-glass="1"] *):not([data-settings-panel="true"] *):not(.reply-chain-focus-panel *):not([data-app-navigation-rail] *):not([data-astra-pop-body="1"] *):not([data-astra-modal-body="1"] *):is(*, :hover, :focus-within) {
+ position: relative !important;
+ z-index: 2 !important;
+ outline: none !important;
+ background-color: var(--astra-glass-fill) !important;
+ background-image: var(--astra-glass-sheen) !important;
+ border: 1px solid var(--astra-glass-border) !important;
+ box-shadow: var(--astra-glass-shadow) !important;
+ -webkit-backdrop-filter: none !important;
+ backdrop-filter: none !important;
+ -webkit-mask-image: none !important;
+ mask-image: none !important;
+ clip-path: none !important;
+ filter: none !important;
+ isolation: auto !important;
+ mix-blend-mode: normal !important;
+ will-change: auto !important;
+ transition: none !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) :is(
+ [data-astra-composer-banner="1"],
+ :is([class^="container-"], [class*=" container-"]) > aside[role="status"]:is([class^="surface-"], [class*=" surface-"])
+):is([class^="surface-"], [class*=" surface-"]) {
+ border-radius: 24px !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) :is(
+ [data-astra-composer-banner="1"],
+ :is([class^="container-"], [class*=" container-"]) > aside[role="status"]:is([class^="surface-"], [class*=" surface-"]),
+ aside[role="status"]:is([class^="banner-"], [class*=" banner-"], [class^="catalog-"], [class*=" catalog-"]),
+ aside[role="status"][class*="rounded-"]:not([class*="composerContext-"]):not([class*="border-b"])
+):not(.\@container):not([class*="@container/"]):not([data-composer-body] *):not([data-astra-rp-glass="1"] *):not([data-settings-panel="true"] *):not(.reply-chain-focus-panel *):not([data-app-navigation-rail] *):not([data-astra-pop-body="1"] *):not([data-astra-modal-body="1"] *) {
+ contain: none !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) :is(
+ [data-astra-composer-banner="1"],
+ :is([class^="container-"], [class*=" container-"]) > aside[role="status"]:is([class^="surface-"], [class*=" surface-"]),
+ aside[role="status"]:is([class^="banner-"], [class*=" banner-"], [class^="catalog-"], [class*=" catalog-"]),
+ aside[role="status"][class*="rounded-"]:not([class*="composerContext-"]):not([class*="border-b"])
+):not([data-composer-body] *):not([data-astra-rp-glass="1"] *):not([data-settings-panel="true"] *):not(.reply-chain-focus-panel *):not([data-app-navigation-rail] *):not([data-astra-pop-body="1"] *):not([data-astra-modal-body="1"] *)::before {
+ content: "" !important;
+ position: absolute !important;
+ inset: 0 !important;
+ z-index: -1 !important;
+ border-radius: inherit !important;
+ pointer-events: none !important;
+ transform: translateZ(0) !important;
+ -webkit-backface-visibility: hidden !important;
+ backface-visibility: hidden !important;
+ -webkit-backdrop-filter: var(--astra-glass-frost) !important;
+ backdrop-filter: var(--astra-glass-frost) !important;
+}
+:root:not([data-theme="light"]):not([data-astra-off="1"]) :is(
+ [data-astra-composer-banner="1"],
+ :is([class^="container-"], [class*=" container-"]) > aside[role="status"]:is([class^="surface-"], [class*=" surface-"]),
+ aside[role="status"]:is([class^="banner-"], [class*=" banner-"], [class^="catalog-"], [class*=" catalog-"]),
+ aside[role="status"][class*="rounded-"]:not([class*="composerContext-"]):not([class*="border-b"])
+):not([data-composer-body] *):not([data-astra-rp-glass="1"] *):not([data-settings-panel="true"] *):not(.reply-chain-focus-panel *):not([data-app-navigation-rail] *):not([data-astra-pop-body="1"] *):not([data-astra-modal-body="1"] *) :is([class*="bg-surface"], [class*="bg-elevated"], [class*="bg-secondary"], [class*="bg-token-"]):not(button):not([role="button"]):not(a) {
  background-color: transparent !important;
  background-image: none !important;
 }
@@ -1700,7 +1816,8 @@ html[data-astra-off="1"] .astra-meter { display: none !important; }
 
 /* Leg 1: Static capability fallback */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
- :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-holder [data-composer-surface-variant]:not([data-composer-surface-variant="inline"]) :is([data-composer-body], [data-composer-body]:hover, [data-composer-body]:focus-within) {
+ :root:not([data-theme="light"]):not([data-astra-off="1"]) :is([data-app-shell-main-pane] .astra-holder [data-composer-surface-variant]:not([data-composer-surface-variant="inline"]), [data-astra-float-composer="1"]) :is([data-composer-body], [data-composer-body]:hover, [data-composer-body]:focus-within),
+ :root:not([data-theme="light"]):not([data-astra-off="1"]) :is([data-astra-composer-banner="1"], :is([class^="container-"], [class*=" container-"]) > aside[role="status"]:is([class^="surface-"], [class*=" surface-"]), aside[role="status"]:is([class^="banner-"], [class*=" banner-"], [class^="catalog-"], [class*=" catalog-"]), aside[role="status"][class*="rounded-"]:not([class*="composerContext-"]):not([class*="border-b"])):not([data-composer-body] *):not([data-astra-rp-glass="1"] *):not([data-settings-panel="true"] *):not(.reply-chain-focus-panel *):not([data-app-navigation-rail] *):not([data-astra-pop-body="1"] *):not([data-astra-modal-body="1"] *):is(*, :hover, :focus-within) {
   background-color: var(--astra-glass-fill-fallback, rgba(18, 19, 24, 0.95)) !important;
  }
  :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-clip="1"] > :is([data-astra-rp-glass="1"], [data-astra-rp-glass="1"]:hover, [data-astra-rp-glass="1"]:focus-within),
@@ -1711,7 +1828,8 @@ html[data-astra-off="1"] .astra-meter { display: none !important; }
  html:not([data-astra-off="1"]) .astra-meter {
   background-color: var(--astra-deep-fill-fallback, rgba(10, 11, 16, 0.96)) !important;
  }
- :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-app-shell-main-pane] .astra-holder [data-composer-surface-variant]:not([data-composer-surface-variant="inline"]) [data-composer-body]::before,
+ :root:not([data-theme="light"]):not([data-astra-off="1"]) :is([data-app-shell-main-pane] .astra-holder [data-composer-surface-variant]:not([data-composer-surface-variant="inline"]), [data-astra-float-composer="1"]) [data-composer-body]::before,
+ :root:not([data-theme="light"]):not([data-astra-off="1"]) :is([data-astra-composer-banner="1"], :is([class^="container-"], [class*=" container-"]) > aside[role="status"]:is([class^="surface-"], [class*=" surface-"]), aside[role="status"]:is([class^="banner-"], [class*=" banner-"], [class^="catalog-"], [class*=" catalog-"]), aside[role="status"][class*="rounded-"]:not([class*="composerContext-"]):not([class*="border-b"])):not([data-composer-body] *):not([data-astra-rp-glass="1"] *):not([data-settings-panel="true"] *):not(.reply-chain-focus-panel *):not([data-app-navigation-rail] *):not([data-astra-pop-body="1"] *):not([data-astra-modal-body="1"] *)::before,
  :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-rp-clip="1"] > [data-astra-rp-glass="1"]::before,
  :root:not([data-theme="light"]):not([data-astra-off="1"]) .astra-rp-head-wall > .astra-rp-head-glass,
  :root:not([data-theme="light"]):not([data-astra-off="1"]) [data-astra-sub-host="1"] [data-app-shell-focus-area="main"] :is(.sticky, [class*="sticky"], header):is(.bg-surface, [class*="bg-surface"])::before,
@@ -1724,7 +1842,8 @@ html[data-astra-off="1"] .astra-meter { display: none !important; }
 }
 
 /* Leg 2: Runtime software-raster fallback (html[data-glass-fallback="1"]) */
-:root:not([data-theme="light"]):not([data-astra-off="1"])[data-glass-fallback="1"] [data-app-shell-main-pane] .astra-holder [data-composer-surface-variant]:not([data-composer-surface-variant="inline"]) :is([data-composer-body], [data-composer-body]:hover, [data-composer-body]:focus-within) {
+:root:not([data-theme="light"]):not([data-astra-off="1"])[data-glass-fallback="1"] :is([data-app-shell-main-pane] .astra-holder [data-composer-surface-variant]:not([data-composer-surface-variant="inline"]), [data-astra-float-composer="1"]) :is([data-composer-body], [data-composer-body]:hover, [data-composer-body]:focus-within),
+:root:not([data-theme="light"]):not([data-astra-off="1"])[data-glass-fallback="1"] :is([data-astra-composer-banner="1"], :is([class^="container-"], [class*=" container-"]) > aside[role="status"]:is([class^="surface-"], [class*=" surface-"]), aside[role="status"]:is([class^="banner-"], [class*=" banner-"], [class^="catalog-"], [class*=" catalog-"]), aside[role="status"][class*="rounded-"]:not([class*="composerContext-"]):not([class*="border-b"])):not([data-composer-body] *):not([data-astra-rp-glass="1"] *):not([data-settings-panel="true"] *):not(.reply-chain-focus-panel *):not([data-app-navigation-rail] *):not([data-astra-pop-body="1"] *):not([data-astra-modal-body="1"] *):is(*, :hover, :focus-within) {
  background-color: var(--astra-glass-fill-fallback, rgba(18, 19, 24, 0.95)) !important;
 }
 :root:not([data-theme="light"]):not([data-astra-off="1"])[data-glass-fallback="1"] [data-astra-rp-clip="1"] > :is([data-astra-rp-glass="1"], [data-astra-rp-glass="1"]:hover, [data-astra-rp-glass="1"]:focus-within),
@@ -1735,7 +1854,8 @@ html[data-astra-off="1"] .astra-meter { display: none !important; }
 html:not([data-astra-off="1"])[data-glass-fallback="1"] .astra-meter {
  background-color: var(--astra-deep-fill-fallback, rgba(10, 11, 16, 0.96)) !important;
 }
-:root:not([data-theme="light"]):not([data-astra-off="1"])[data-glass-fallback="1"] [data-app-shell-main-pane] .astra-holder [data-composer-surface-variant]:not([data-composer-surface-variant="inline"]) [data-composer-body]::before,
+:root:not([data-theme="light"]):not([data-astra-off="1"])[data-glass-fallback="1"] :is([data-app-shell-main-pane] .astra-holder [data-composer-surface-variant]:not([data-composer-surface-variant="inline"]), [data-astra-float-composer="1"]) [data-composer-body]::before,
+:root:not([data-theme="light"]):not([data-astra-off="1"])[data-glass-fallback="1"] :is([data-astra-composer-banner="1"], :is([class^="container-"], [class*=" container-"]) > aside[role="status"]:is([class^="surface-"], [class*=" surface-"]), aside[role="status"]:is([class^="banner-"], [class*=" banner-"], [class^="catalog-"], [class*=" catalog-"]), aside[role="status"][class*="rounded-"]:not([class*="composerContext-"]):not([class*="border-b"])):not([data-composer-body] *):not([data-astra-rp-glass="1"] *):not([data-settings-panel="true"] *):not(.reply-chain-focus-panel *):not([data-app-navigation-rail] *):not([data-astra-pop-body="1"] *):not([data-astra-modal-body="1"] *)::before,
 :root:not([data-theme="light"]):not([data-astra-off="1"])[data-glass-fallback="1"] [data-astra-rp-clip="1"] > [data-astra-rp-glass="1"]::before,
 :root:not([data-theme="light"]):not([data-astra-off="1"])[data-glass-fallback="1"] .astra-rp-head-wall > .astra-rp-head-glass,
 :root:not([data-theme="light"]):not([data-astra-off="1"])[data-glass-fallback="1"] [data-astra-sub-host="1"] [data-app-shell-focus-area="main"] :is(.sticky, [class*="sticky"], header):is(.bg-surface, [class*="bg-surface"])::before,
@@ -1779,7 +1899,7 @@ html:not([data-astra-off="1"]):is([data-astra-moving="1"], [data-astra-pane-anim
  position: fixed;
  top: 7px;
  right: 152px;
- z-index: 2147483645;
+ z-index: 40;
  display: inline-flex;
  align-items: center;
  justify-content: center;
